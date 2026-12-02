@@ -1,0 +1,376 @@
+{
+  "collected": "2026-12-02",
+  "method": "Aside 브라우저 에이전트로 수집하고 링크·제목을 curl로 전수 확인함. 설명은 이 연구와의 관계만 적음",
+  "categories": [
+    {
+      "id": "feedforward-gs",
+      "label": "Feed-forward 3DGS"
+    },
+    {
+      "id": "optimization-gs",
+      "label": "최적화 기반 3DGS"
+    },
+    {
+      "id": "fisheye-camera",
+      "label": "어안·서라운드 뷰"
+    },
+    {
+      "id": "dataset",
+      "label": "데이터셋"
+    },
+    {
+      "id": "geometry-foundation",
+      "label": "3D 기하 모델"
+    },
+    {
+      "id": "matching",
+      "label": "특징점 정합"
+    },
+    {
+      "id": "segmentation",
+      "label": "분할"
+    },
+    {
+      "id": "sfm",
+      "label": "SfM·SLAM"
+    }
+  ],
+  "items": [
+    {
+      "id": "storm",
+      "title": "STORM: Spatio-Temporal Reconstruction Model for Large-Scale Outdoor Scenes",
+      "authors": "Jiawei Yang et al.",
+      "venue": "ICLR",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2501.00602",
+      "code": "https://github.com/NVlabs/GaussianSTORM",
+      "category": "feedforward-gs",
+      "relevance": "P4의 기반 모델. 문맥 프레임에서 픽셀별 3DGS와 scene flow를 한 번에 추론함. 공개 코드에 어안 카메라·rig 모듈을 추가해 사용 중",
+      "used": "기반 모델"
+    },
+    {
+      "id": "otf",
+      "title": "On-the-fly Reconstruction for Large-Scale Novel View Synthesis from Unposed Images",
+      "authors": "Andreas Meuleman et al.",
+      "venue": "ACM Transactions on Graphics (SIGGRAPH)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2506.05558",
+      "code": "https://github.com/graphdeco-inria/on-the-fly-nvs",
+      "category": "optimization-gs",
+      "relevance": "P1에서 어안 4대 rig로 확장한 모델. 주행 중 pose와 Gaussian을 함께 갱신함. 탑뷰 SSIM이 AVM보다 낮아 방향을 바꿈",
+      "used": "P1 기반"
+    },
+    {
+      "id": "3dgs",
+      "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+      "authors": "Bernhard Kerbl et al.",
+      "venue": "ACM Transactions on Graphics (SIGGRAPH)",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2308.04079",
+      "code": "https://github.com/graphdeco-inria/gaussian-splatting",
+      "category": "optimization-gs",
+      "relevance": "Gaussian 표현과 실시간 rasterization의 원 논문",
+      "used": "표현 방식"
+    },
+    {
+      "id": "gsplat",
+      "title": "gsplat: An Open-Source Library for Gaussian Splatting",
+      "authors": "Vickie Ye et al.",
+      "venue": "Journal of Machine Learning Research",
+      "year": 2025,
+      "url": "https://jmlr.org/papers/v26/24-1476.html",
+      "code": "https://github.com/nerfstudio-project/gsplat",
+      "category": "optimization-gs",
+      "relevance": "어안 render(3DGUT 경로)와 정사영 탑뷰 render에 쓰는 rasterizer",
+      "used": "렌더러"
+    },
+    {
+      "id": "3dgut",
+      "title": "3DGUT: Enabling Distorted Cameras and Secondary Rays in Gaussian Splatting",
+      "authors": "Qi Wu et al.",
+      "venue": "CVPR",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2412.12507",
+      "code": "https://github.com/nv-tlabs/3dgrut",
+      "category": "fisheye-camera",
+      "relevance": "unscented transform으로 왜곡 카메라를 render함. gsplat의 fisheye 경로가 이 방법을 따름",
+      "used": null
+    },
+    {
+      "id": "avm-slam",
+      "title": "AVM-SLAM: Semantic Visual SLAM with Multi-Sensor Fusion in a Bird's Eye View for Automated Valet Parking",
+      "authors": "Ye Li et al.",
+      "venue": "IEEE/RSJ IROS",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2309.08180",
+      "code": "https://yale-cv.github.io/avm-slam_dataset/",
+      "category": "sfm",
+      "relevance": "실제 주차장 평가 데이터(어안 4대 + 바퀴 속도 + IMU). 3‑A, 4‑B, 2‑T 구간을 여기서 자름",
+      "used": "실데이터"
+    },
+    {
+      "id": "parkrecon3d",
+      "title": "ParkRecon3D: A Surround-View Dataset for Parking-Aware Reconstruction",
+      "authors": "Xiaobao Wei et al.",
+      "venue": "CVPR 2026 (ParkGaussian 벤치마크)",
+      "year": 2026,
+      "url": "https://huggingface.co/datasets/pipa83165/ParkRecon3D",
+      "code": "https://wm-research.github.io/ParkGaussian/",
+      "category": "dataset",
+      "relevance": "AVM-SLAM 녹화를 재구성한 주차장 surround-view 벤치마크",
+      "used": null
+    },
+    {
+      "id": "woodscape",
+      "title": "WoodScape: A Multi-Task, Multi-Camera Fisheye Dataset for Autonomous Driving",
+      "authors": "Senthil Yogamani et al.",
+      "venue": "ICCV",
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1905.01489",
+      "code": "https://github.com/valeoai/WoodScape",
+      "category": "dataset",
+      "relevance": "Blender rig의 장착 높이·각도를 이 데이터셋 보정값의 중앙값으로 정함",
+      "used": "장착값 출처"
+    },
+    {
+      "id": "fb-ssem",
+      "title": "F2BEV: Bird's Eye View Generation from Surround-View Fisheye Camera Images (FB-SSEM 데이터셋)",
+      "authors": "Ekta U. Samani et al.",
+      "venue": "IEEE/RSJ IROS",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2303.03651",
+      "code": "https://github.com/volvo-cars/FB-SSEM-dataset/tree/main/FB-SSEM_dataset",
+      "category": "dataset",
+      "relevance": "Unity 합성 주차장, 어안 4대 + 자세 + BEV 분할·높이. 학습 후보이며 전·후방 카메라 보정값을 고쳐야 함. F2BEV는 render 없이 BEV를 직접 예측하는 비교 기준",
+      "used": "학습 후보"
+    },
+    {
+      "id": "aihub-71576",
+      "title": "실내 자율주차용 데이터",
+      "authors": "강원대학교 외",
+      "venue": "AI Hub · 데이터셋 71576",
+      "year": 2023,
+      "url": "https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&aihubDataSe=data&dataSetSn=71576",
+      "code": null,
+      "category": "dataset",
+      "relevance": "국내 실내 주차장, 전방 핀홀 + LiDAR + GT pose. r1 실험에 사용했으나 어안으로 depth가 전이되지 않음",
+      "used": "보조 학습"
+    },
+    {
+      "id": "unik3d",
+      "title": "UniK3D: Universal Camera Monocular 3D Estimation",
+      "authors": "Luigi Piccinelli et al.",
+      "venue": "CVPR",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2503.16591",
+      "code": "https://github.com/lpiccinelli-eth/UniK3D",
+      "category": "geometry-foundation",
+      "relevance": "P1에서 어안 단안 depth로 사용. 비지면 영역 오차 14–23 %",
+      "used": "P1 depth"
+    },
+    {
+      "id": "vggt",
+      "title": "VGGT: Visual Geometry Grounded Transformer",
+      "authors": "Jianyuan Wang et al.",
+      "venue": "CVPR",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2503.11651",
+      "code": "https://github.com/facebookresearch/vggt",
+      "category": "geometry-foundation",
+      "relevance": "feed-forward로 camera·depth·point map을 추론하는 기하 모델. 비교 후보",
+      "used": null
+    },
+    {
+      "id": "solv3r",
+      "title": "Solv3R: 3D Looped Transformer as a Multi-view Solver",
+      "authors": "Jeong-gi Kwak et al.",
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2611.02857",
+      "code": "https://github.com/ubc-vision/solv3r",
+      "category": "geometry-foundation",
+      "relevance": "반복 블록으로 기존 상태를 이어서 푸는 모델. 2026-11-29 랩 미팅에서 리뷰함",
+      "used": "논문 리뷰"
+    },
+    {
+      "id": "dejaview",
+      "title": "Déjà View: Looping Transformers for Multi-View 3D Reconstruction",
+      "authors": "Alessandro Burzio et al.",
+      "venue": "NeurIPS (Oral)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2605.30215",
+      "code": "https://github.com/nv-tlabs/dvlt",
+      "category": "geometry-foundation",
+      "relevance": "Solv3R의 출발점. 같은 블록을 반복하되 단계 정보를 함께 받음",
+      "used": null
+    },
+    {
+      "id": "pi3",
+      "title": "π³: Permutation-Equivariant Visual Geometry Learning",
+      "authors": "Yifan Wang et al.",
+      "venue": "ICLR",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2507.13347",
+      "code": "https://github.com/yyfz/Pi3",
+      "category": "geometry-foundation",
+      "relevance": "기준 view 없이 pose와 point map을 예측함. 카메라 순서에 무관한 입력 처리 참고",
+      "used": null
+    },
+    {
+      "id": "cut3r",
+      "title": "Continuous 3D Perception Model with Persistent State",
+      "authors": "Qianqian Wang et al.",
+      "venue": "CVPR",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2501.12387",
+      "code": "https://github.com/CUT3R/CUT3R",
+      "category": "geometry-foundation",
+      "relevance": "지속 상태를 프레임마다 갱신하는 streaming 3D 모델. 주행 중 누적 방식 참고",
+      "used": null
+    },
+    {
+      "id": "sam3",
+      "title": "SAM 3: Segment Anything with Concepts",
+      "authors": "Nicolas Carion et al.",
+      "venue": "ICLR",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2511.16719",
+      "code": "https://github.com/facebookresearch/sam3",
+      "category": "segmentation",
+      "relevance": "P3에서 바닥·장애물 분할에 사용. 키프레임 처리 시간의 절반 이상을 차지함",
+      "used": "P3 분할"
+    },
+    {
+      "id": "xfeat",
+      "title": "XFeat: Accelerated Features for Lightweight Image Matching",
+      "authors": "Guilherme Potje et al.",
+      "venue": "CVPR",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2404.19174",
+      "code": "https://github.com/verlab/accelerated_features",
+      "category": "matching",
+      "relevance": "P1 tracker의 특징점. 민무늬 아스팔트에서 정합 정확도 14 %",
+      "used": "P1 정합"
+    },
+    {
+      "id": "lightglue",
+      "title": "LightGlue: Local Feature Matching at Light Speed",
+      "authors": "Philipp Lindenberger et al.",
+      "venue": "ICCV",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2306.13643",
+      "code": "https://github.com/cvg/LightGlue",
+      "category": "matching",
+      "relevance": "P1에서 특징점 정합에 사용",
+      "used": "P1 정합"
+    },
+    {
+      "id": "aliked",
+      "title": "ALIKED: A Lighter Keypoint and Descriptor Extraction Network via Deformable Transformation",
+      "authors": "Xiaoming Zhao et al.",
+      "venue": "IEEE Transactions on Instrumentation and Measurement",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2304.03608",
+      "code": "https://github.com/Shiaoming/ALIKED",
+      "category": "matching",
+      "relevance": "P1 비교 실험에서 정합 정확도 84–86 %로 XFeat(46–51 %)보다 높음",
+      "used": "P1 정합"
+    },
+    {
+      "id": "colmap-sfm",
+      "title": "Structure-From-Motion Revisited",
+      "authors": "Johannes L. Schönberger et al.",
+      "venue": "CVPR",
+      "year": 2016,
+      "url": "https://openaccess.thecvf.com/content_cvpr_2016/html/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html",
+      "code": "https://github.com/colmap/colmap",
+      "category": "sfm",
+      "relevance": "증분 SfM. offline pose 기준선",
+      "used": null
+    },
+    {
+      "id": "parkgaussian",
+      "title": "ParkGaussian: Surround-view 3D Gaussian Splatting for Autonomous Parking",
+      "authors": "Xiaobao Wei et al.",
+      "venue": "CVPR",
+      "year": 2026,
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Wei_ParkGaussian_Surround-view_3D_Gaussian_Splatting_for_Autonomous_Parking_CVPR_2026_paper.html",
+      "code": "https://wm-research.github.io/ParkGaussian/",
+      "category": "optimization-gs",
+      "relevance": "실제 주차장 어안 4대로 장면별 3DGS를 최적화하는 가장 가까운 선행 연구. feed-forward가 아니라 장면별 최적화",
+      "used": null
+    },
+    {
+      "id": "drivingforward",
+      "title": "DrivingForward: Feed-forward 3D Gaussian Splatting for Driving Scene Reconstruction from Flexible Surround-view Input",
+      "authors": "Qijian Tian et al.",
+      "venue": "AAAI",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2409.12753",
+      "code": "https://github.com/fangzhou2000/DrivingForward",
+      "category": "feedforward-gs",
+      "relevance": "겹침이 적은 surround-view에서 feed-forward 3DGS를 예측함. 차량 카메라 배치 비교 대상",
+      "used": null
+    },
+    {
+      "id": "instant-nurec",
+      "title": "Instant NuRec: Feed-Forward 3D Gaussian Reconstruction for Driving Scene Simulation",
+      "authors": "NVIDIA",
+      "venue": "NVIDIA technical report (arXiv)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2607.14203",
+      "code": "https://github.com/NVIDIA/instant-nurec",
+      "category": "feedforward-gs",
+      "relevance": "차량 카메라 1–5대에서 feed-forward 3DGS를 추론하고 3DGUT로 비핀홀 카메라를 처리함",
+      "used": null
+    },
+    {
+      "id": "dggt",
+      "title": "DGGT: Feedforward 4D Reconstruction of Dynamic Driving Scenes using Unposed Images",
+      "authors": "Xiaoxue Chen et al.",
+      "venue": "CVPR",
+      "year": 2026,
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Chen_DGGT_Feedforward_4D_Reconstruction_of_Dynamic_Driving_Scenes_using_Unposed_CVPR_2026_paper.html",
+      "code": "https://github.com/xiaomi-research/dggt",
+      "category": "feedforward-gs",
+      "relevance": "pose 없는 주행 영상에서 pose·3DGS·물체 움직임을 한 번에 예측함",
+      "used": null
+    },
+    {
+      "id": "directfisheye-gs",
+      "title": "DirectFisheye-GS: Enabling Native Fisheye Input in Gaussian Splatting with Cross-View Joint Optimization",
+      "authors": "Zhengxian Yang et al.",
+      "venue": "CVPR",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2604.00648",
+      "code": "https://github.com/Metaverse-AI-Lab-THU/DirectFisheye-GS",
+      "category": "fisheye-camera",
+      "relevance": "왜곡 보정 없이 어안 원본으로 3DGS를 최적화함. 어안 가장자리 floater 처리 참고",
+      "used": null
+    },
+    {
+      "id": "letsgo",
+      "title": "LetsGo: Large-Scale Garage Modeling and Rendering via LiDAR-Assisted Gaussian Primitives",
+      "authors": "Jiadi Cui et al.",
+      "venue": "ACM Transactions on Graphics (SIGGRAPH Asia)",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2404.09748",
+      "code": "https://github.com/zhaofuq/LOD-3DGS",
+      "category": "optimization-gs",
+      "relevance": "LiDAR + 어안 rig로 대형 주차장을 재구성함. 카메라만 쓰는 방식과의 품질 비교 대상",
+      "used": null
+    },
+    {
+      "id": "embedded-surround-view",
+      "title": "A Surround View Camera Solution for Embedded Systems",
+      "authors": "Buyue Zhang et al.",
+      "venue": "CVPR Workshops",
+      "year": 2014,
+      "url": "https://openaccess.thecvf.com/content_cvpr_workshops_2014/W17/html/Zhang_A_Surround_View_2014_CVPR_paper.html",
+      "code": null,
+      "category": "fisheye-camera",
+      "relevance": "기하 정렬과 색 보정으로 만드는 고전 AVM 합성. 이 연구의 비교 기준(AVM)",
+      "used": null
+    }
+  ]
+}
