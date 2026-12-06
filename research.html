@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>어안 카메라 4대 기반 주차 탑뷰 복원 · 연구자용</title>
-  <meta name="description" content="차량 어안 카메라 4대 영상만으로 자차 주변 12 × 12 m 탑뷰를 복원하는 연구. 입력은 카메라 4대 영상과 rig 보정값뿐이다">
+  <title>fisheye 카메라 4대 기반 parking topview reconstruction · 연구자용</title>
+  <meta name="description" content="주차장 fisheye 카메라 4대 영상으로 위에서 내려다본 top view를 복원하는 연구">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -21,7 +21,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand" href="#top">주차 탑뷰 연구</a>
-      <nav class="site-nav" aria-label="이 페이지의 섹션"><ul><li><a href="#problem">문제</a></li><li><a href="#structure">구조도</a></li><li><a href="#paper">논문 그림</a></li><li><a href="#phases">진행 경과</a></li><li><a href="#current">현재 단계</a></li><li><a href="#explorer">결과 비교기</a></li><li><a href="#media">결과 자료</a></li><li><a href="#data">데이터</a></li><li><a href="#refs">레퍼런스</a></li></ul></nav>
+      <nav class="site-nav" aria-label="이 페이지의 섹션"><ul><li><a href="#problem">문제</a></li><li><a href="#structure">구조도</a></li><li><a href="#paper">논문 그림</a></li><li><a href="#phases">진행 경과</a></li><li><a href="#current">현재 단계</a></li><li><a href="#explorer">결과 비교기</a></li><li><a href="#media">결과 자료</a></li><li><a href="#data-refs">데이터 · 레퍼런스</a></li></ul></nav>
       
       <nav class="switch" aria-label="읽는 사람에 맞춘 보기"><a class="switch__item" href="index.html">일반용</a><a class="switch__item" href="research.html" aria-current="page">연구자용</a></nav>
     </div>
@@ -32,290 +32,218 @@
   <div class="container hero__grid">
     <div class="hero__text">
       <p class="eyebrow">연구 현황 · 연구자용</p>
-      <h1 class="hero__title" id="hero-title">어안 카메라 4대 기반 주차 탑뷰 복원</h1>
-      <p class="hero__lead">차량 어안 카메라 4대 영상만으로 자차 주변 12 × 12 m 탑뷰를 복원하는 연구. 입력은 카메라 4대 영상과 rig 보정값뿐이다</p>
+      <h1 class="hero__title" id="hero-title">fisheye 카메라 4대 기반 parking topview reconstruction</h1>
+      <p class="hero__lead">주차장 fisheye 카메라 4대 영상으로 위에서 내려다본 top view를 복원하는 연구</p>
     </div>
     <div class="status-card">
-      <div class="status-card__head"><span class="badge badge--active">진행 중</span><p class="status-card__phase">P4 · STORM 어안 적용</p></div>
-      <p class="status-card__step"><strong>3</strong> / 6단계</p>
-      <ol class="progress" aria-label="6단계 진행 상황"><li class="progress__step progress__step--done" title="1단계 데이터 연결"><span class="visually-hidden">1단계 데이터 연결: 완료</span></li><li class="progress__step progress__step--done" title="2단계 pretrained weights 평가"><span class="visually-hidden">2단계 pretrained weights 평가: 완료</span></li><li class="progress__step progress__step--active" title="3단계 Blender fine-tuning"><span class="visually-hidden">3단계 Blender fine-tuning: 진행 중</span></li><li class="progress__step progress__step--todo" title="4단계 탑뷰 render"><span class="visually-hidden">4단계 탑뷰 render: 예정</span></li><li class="progress__step progress__step--todo" title="5단계 실데이터 학습"><span class="visually-hidden">5단계 실데이터 학습: 예정</span></li><li class="progress__step progress__step--todo" title="6단계 처리 시간"><span class="visually-hidden">6단계 처리 시간: 예정</span></li></ol>
-      <p class="status-card__summary">pretrained STORM을 어안 4대 구성에 맞게 수정하고 Blender 합성 데이터로 fine-tuning하는 단계다. 다음 작업은 탑뷰 render와 실제 주차장 영상 학습이다.</p>
+      <div class="status-card__head"><span class="badge badge--active">진행 중</span><p class="status-card__phase">P4 · STORM fisheye 적용</p></div>
+      <p class="status-card__step"><strong>3</strong> / 5단계</p>
+      <ol class="progress" aria-label="5단계 진행 상황"><li class="progress__step progress__step--done" title="1단계 데이터 연결"><span class="visually-hidden">1단계 데이터 연결: 완료</span></li><li class="progress__step progress__step--done" title="2단계 KITTI-360 학습"><span class="visually-hidden">2단계 KITTI-360 학습: 완료</span></li><li class="progress__step progress__step--active" title="3단계 AVM-SLAM top view"><span class="visually-hidden">3단계 AVM-SLAM top view: 진행 중</span></li><li class="progress__step progress__step--todo" title="4단계 축척 확인"><span class="visually-hidden">4단계 축척 확인: 예정</span></li><li class="progress__step progress__step--todo" title="5단계 처리 시간"><span class="visually-hidden">5단계 처리 시간: 예정</span></li></ol>
+      <p class="status-card__summary">KITTI-360 fine-tuning 후 AVM-SLAM top view에서 주차선은 또렷해졌으나, 4대 입력 시 앞·뒤와 양옆 묶음의 예측 거리가 어긋나는 한계를 확인함</p>
       <a class="button" href="#current">단계별 현황</a>
     </div>
   </div>
   <div class="container">
-    <h2 class="visually-hidden">핵심 지표</h2>
-    <ul class="kpis">
-<li class="kpi">
-  <div class="kpi__head">
-    <h3 class="kpi__label">depth AbsRel</h3>
-    <span class="badge badge--done">개선</span>
+    <h2 class="visually-hidden">현재 결과 요약</h2>
+    <ol class="summary-lines"><li class="summary-line">
+  <div class="summary-line__body">
+    <span class="summary-line__num" aria-hidden="true">1</span>
+    <p class="summary-line__text">KITTI-360 거리 오차 val <strong>57.3 % → 5.5 %</strong>, test <strong>8.9 %</strong>(오차 10 % 이내 픽셀 <strong>54.1 %</strong>)</p>
   </div>
-  <p class="kpi__value">
-    <span class="kpi__before"><span class="visually-hidden">이전 값 </span><span class="kpi__before-num">0.129</span></span><span class="kpi__arrow" aria-hidden="true">→</span>
-    <span class="kpi__after"><span class="visually-hidden">현재 값 </span>0.012</span>
-  </p>
-  <p class="kpi__context">Blender 06(학습 제외, 야외 경사) · 중앙값 · 낮을수록 좋음</p>
-  <p class="kpi__note">pretrained weights → fisheye fine-tuning(f2)</p>
-  <button type="button" class="kpi__more" data-drawer="m-storm_b06_f1_f2" data-drawer-title="depth AbsRel: 근거">근거 그림 보기</button>
-</li>
-<li class="kpi">
-  <div class="kpi__head">
-    <h3 class="kpi__label">GT depth 10 % 이내 픽셀</h3>
-    <span class="badge badge--done">개선</span>
+  <button type="button" class="summary-line__btn" data-drawer="m-depth-chart" data-drawer-title="KITTI-360 거리 오차">Figure</button>
+</li><li class="summary-line">
+  <div class="summary-line__body">
+    <span class="summary-line__num" aria-hidden="true">2</span>
+    <p class="summary-line__text">AVM-SLAM top view: 주차선은 또렷해짐, 4대를 합치면 같은 선·벽이 여러 겹으로 그려짐</p>
   </div>
-  <p class="kpi__value">
-    <span class="kpi__before"><span class="visually-hidden">이전 값 </span><span class="kpi__before-num">39</span></span><span class="kpi__arrow" aria-hidden="true">→</span>
-    <span class="kpi__after"><span class="visually-hidden">현재 값 </span>93</span><span class="kpi__unit">%</span>
-  </p>
-  <p class="kpi__context">같은 장면 · eval clip 12개 · 높을수록 좋음</p>
-  <p class="kpi__note">시야각 70–90° 가장자리는 <strong>73.5 %</strong></p>
-  <button type="button" class="kpi__more" data-drawer="m-storm_b06_f1_f2" data-drawer-title="GT depth 10 % 이내 픽셀: 근거">근거 그림 보기</button>
-</li>
-<li class="kpi">
-  <div class="kpi__head">
-    <h3 class="kpi__label">실제 주차장 영상 PSNR</h3>
-    <span class="badge badge--risk">baseline 미달</span>
+  <button type="button" class="summary-line__btn" data-drawer="m-fig4,m-fig5" data-drawer-title="AVM-SLAM 학습 전후 및 카메라 묶음 비교">Figure</button>
+</li><li class="summary-line">
+  <div class="summary-line__body">
+    <span class="summary-line__num" aria-hidden="true">3</span>
+    <p class="summary-line__text">같은 연석이 학습 전 <strong>2.0 m</strong>, 학습 후 <strong>3.5 m</strong>. 정답 거리가 없어 어느 쪽이 맞는지 모름</p>
   </div>
-  <p class="kpi__value">
-    <span class="kpi__before"><span class="visually-hidden">이전 값 </span><span class="kpi__before-num">21.2</span></span><span class="kpi__arrow" aria-hidden="true">→</span>
-    <span class="kpi__after"><span class="visually-hidden">현재 값 </span>22.4</span><span class="kpi__unit">dB</span>
-  </p>
-  <p class="kpi__context">AVM-SLAM 3‑A · GT depth 없음 · 높을수록 좋음</p>
-  <p class="kpi__note">copy baseline <strong>24.3 dB</strong>보다 1.9 dB 낮음</p>
-  <button type="button" class="kpi__more" data-drawer="m-storm_avm3A_f1_f2" data-drawer-title="실제 주차장 영상 PSNR: 근거">근거 그림 보기</button>
-</li>
-<li class="kpi">
-  <div class="kpi__head">
-    <h3 class="kpi__label">처리 시간</h3>
-    <span class="badge badge--hold">측정 범위 다름</span>
-  </div>
-  <p class="kpi__value">
-    <span class="kpi__before"><span class="visually-hidden">이전 값 </span><span class="kpi__before-num">1,521</span></span><span class="kpi__arrow" aria-hidden="true">→</span>
-    <span class="kpi__after"><span class="visually-hidden">현재 값 </span>118</span><span class="kpi__unit">ms</span>
-  </p>
-  <p class="kpi__context">RTX 4070 Ti · 카메라 4대 × 문맥 4시점 · 낮을수록 좋음</p>
-  <p class="kpi__note">이전 값은 ghv 키프레임 전체 처리(p50), 현재 값은 모델 추론만 포함함. 전체 경로는 6단계에서 측정함</p>
-  
-</li></ul>
-    <p class="section__note">평가 조건이 다른 값은 카드 아래에 적었다.</p>
+  <button type="button" class="summary-line__btn" data-drawer="m-fig6" data-drawer-title="AVM-SLAM 연석 위치 변화">Figure</button>
+</li></ol>
   </div>
 </section>
 <section class="section" id="problem" aria-labelledby="problem-title">
   <div class="container">
     <p class="eyebrow">문제 정의</p>
-    <h2 class="section__title" id="problem-title">AVM은 높이가 있는 장애물을 바닥에 늘려 그린다</h2>
+    <h2 class="section__title" id="problem-title">AVM은 높이가 있는 장애물을 바닥에 늘려 그림</h2>
     
     <div class="section__body"><div class="split">
-  <figure class="figure"><video class="media-frame" src="media/gt_vs_avm.mp4" poster="media/gt_vs_avm.jpg" aria-label="합성 주차장 두 장면의 GT top view와 AVM을 나란히 놓은 영상. AVM에서는 옆에 주차된 검은 차가 바닥에 길게 번진다." muted loop playsinline controls preload="none" data-autoplay></video>
-    <figcaption class="figure__caption">왼쪽 GT top view(Blender 정사영), 오른쪽 AVM. 위 Blender 04 평행주차, 아래 Blender 05 3점 전환. <span class="figure__source">출처: 합성 데이터 · 자체 제작</span></figcaption></figure>
-  <div class="prose"><p class="lead">AVM은 어안 영상의 모든 화소를 바닥 평면(z = 0)에 투영해 펼친다. 카메라 높이 H, 점의 높이 h, 실제 거리 d일 때 그 점은 아래 거리에 그려진다.</p><div class="math math--block" data-tex="d&#x27; = d\cdot\frac{H}{H-h}" data-display="true">d&#x27; = d\cdot\frac{H}{H-h}</div><ul class="bullets"><li>카메라 높이에 가까운 점일수록 더 멀리 밀려, 주차차가 바깥으로 길게 늘어짐</li><li>주차선·번호 같은 바닥 표시는 정확하나 차·벽·기둥의 모양과 위치는 알 수 없음</li><li>합성 데이터에서 AVM과 GT top view의 PSNR은 평지 약 20 dB, 주차차 장면 <strong>13–14 dB</strong>임. 이 격차가 연구 대상임</li></ul></div>
+  <figure class="figure"><a class="media-link" href="media/real_avm_660.jpg" aria-label="GT AVM: 원본 크기로 열기"><img class="media-frame" src="media/real_avm_660.jpg" width="700" height="844" alt="실제 실내 지하주차장의 GT AVM 영상. 양옆에 주차된 차가 바닥에 길게 늘어져 보임." loading="lazy" decoding="async"></a>
+    <figcaption class="figure__caption">GT AVM. 주차선은 또렷하지만 양옆에 주차된 차가 바깥으로 길게 늘어짐. <span class="figure__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</span></figcaption></figure>
+  <div class="prose"><p class="lead">AVM은 fisheye 영상의 모든 화소를 바닥 평면(z = 0)에 투영해 펼침. 카메라 높이 H, 점의 높이 h, 실제 거리 d일 때 그 점은 아래 거리에 그려짐.</p><div class="math math--block" data-tex="d&#x27; = d\cdot\frac{H}{H-h}" data-display="true">d&#x27; = d\cdot\frac{H}{H-h}</div><ul class="bullets"><li>카메라 높이에 가까운 점일수록 더 멀리 밀려, 주차차가 바깥으로 길게 늘어짐</li><li>주차선·번호 같은 바닥 표시는 정확하나 차·벽·기둥의 모양과 위치는 알 수 없음</li><li>카메라가 낮게 달릴수록 늘어짐이 커짐</li></ul></div>
 </div></div>
   </div>
 </section>
 <section class="section section--subtle" id="structure" aria-labelledby="structure-title">
   <div class="container">
     <p class="eyebrow">구조도</p>
-    <h2 class="section__title" id="structure-title">현재 시스템 구조: STORM 어안 적용</h2>
-    <p class="section__lead">STORM 원본 흐름은 그대로 두고, 파란 테두리 상자만 storm_fisheye/ 모듈로 바꿨다. 점선 상자는 4단계에서 만든다.</p>
-    <div class="section__body"><figure class="diagram"><ul class="legend legend--diagram" aria-label="구조도 범례"><li><span class="legend__box legend__box--changed" aria-hidden="true"></span>파란 테두리: 바꾼 부분</li><li><span class="legend__box legend__box--planned" aria-hidden="true"></span>점선: 예정</li></ul><div class="flow"><h3 class="flow__label">추론 · 약 118 ms (RTX 4070 Ti)</h3><ol class="flow__nodes"><li class="node">
+    <h2 class="section__title" id="structure-title">현재 시스템 구조: STORM fisheye 적용</h2>
+    
+    <div class="section__body"><figure class="diagram"><ul class="legend legend--diagram" aria-label="구조도 범례"><li><span class="legend__box legend__box--changed" aria-hidden="true"></span>바꾼 부분</li></ul><div class="flow"><h3 class="flow__label">추론 181 ms (A100)</h3><ol class="flow__nodes"><li class="node">
   <p class="node__tag">입력</p>
-  <h4 class="node__title">어안 4대 × 문맥 4시점</h4>
-  <ul class="node__lines"><li>영상 144 × 192</li><li>rig 보정(KB·equisolid)과 차량 자세</li></ul>
-  
+  <h4 class="node__title">train: KITTI-360 fisheye 2대 × 4시점 / test: AVM-SLAM fisheye 4대 × 4시점</h4>
+  <ul class="node__lines"><li>시점 사이 이동 2 m 이상</li><li>카메라 영상 + rig 보정값</li></ul>
 </li><li class="flow__arrow" aria-hidden="true"></li><li class="node node--changed">
-  <p class="node__tag">광선<span class="node__flag">바꾼 부분</span></p>
+  <p class="node__tag">광선</p>
   <h4 class="node__title">픽셀별 Plücker 광선</h4>
-  <ul class="node__lines"><li>어안 투영식으로 광선 생성</li><li>θ &gt; 90°에서도 단위 방향 유지</li></ul>
-  <p class="node__module"><code>cameras.py · rays.py</code></p>
+  <ul class="node__lines"><li>fisheye 렌즈 식으로 계산</li><li>렌즈 가장자리까지 단위 방향 유지</li></ul>
 </li><li class="flow__arrow" aria-hidden="true"></li><li class="node">
   <p class="node__tag">모델</p>
   <h4 class="node__title">STORM-B/8 Transformer</h4>
-  <ul class="node__lines"><li>약 1억 파라미터</li><li>Waymo pretrained weights(비공식)에서 시작</li></ul>
-  
+  <ul class="node__lines"><li>약 1억 파라미터</li><li>시작 가중치에서 KITTI-360으로 fine-tuning</li></ul>
 </li><li class="flow__arrow" aria-hidden="true"></li><li class="node node--changed">
-  <p class="node__tag">출력<span class="node__flag">바꾼 부분</span></p>
+  <p class="node__tag">출력</p>
   <h4 class="node__title">픽셀별 3D Gaussian</h4>
-  <ul class="node__lines"><li>depth(ray distance)·크기·회전·색·불투명도·속도</li><li>렌즈 밖·자차 픽셀은 불투명도 0</li></ul>
-  <p class="node__module"><code>model.py · rig.py</code></p>
-</li></ol></div><div class="flow"><h3 class="flow__label">학습 · Blender 4,000스텝, 약 33분</h3><ol class="flow__nodes"><li class="node">
+  <ul class="node__lines"><li>광선 방향 거리·크기·회전·색·불투명도·속도</li><li>렌즈 밖·자차 픽셀 제외</li></ul>
+</li></ol></div><div class="flow"><h3 class="flow__label">학습 · KITTI-360, Colab A100 1장, 약 2시간</h3><ol class="flow__nodes"><li class="node">
   <p class="node__tag">이동</p>
   <h4 class="node__title">목표 시각으로 이동</h4>
-  <ul class="node__lines"><li>속도 × 시간차</li><li>문맥 사이 + 마지막 문맥 뒤 0.4 s</li></ul>
-  
+  <ul class="node__lines"><li>속도 × 시간차</li><li>문맥 시점 Gaussian을 목표 시각으로 합침</li></ul>
 </li><li class="flow__arrow" aria-hidden="true"></li><li class="node node--changed">
-  <p class="node__tag">render<span class="node__flag">바꾼 부분</span></p>
-  <h4 class="node__title">어안 render(gsplat 3DGUT)</h4>
-  <ul class="node__lines"><li>광선 거리 순서로 정렬</li><li>near 1 mm</li></ul>
-  <p class="node__module"><code>render.py</code></p>
+  <p class="node__tag">render</p>
+  <h4 class="node__title">fisheye render (gsplat 3DGUT)</h4>
+  <ul class="node__lines"><li>광선 거리 순서 정렬</li></ul>
 </li><li class="flow__arrow" aria-hidden="true"></li><li class="node node--changed">
-  <p class="node__tag">손실<span class="node__flag">바꾼 부분</span></p>
-  <h4 class="node__title">RGB L2 + depth L1 + LPIPS</h4>
-  <ul class="node__lines"><li>θ ≤ 90°, 렌즈 안, 자차 밖 픽셀만</li><li>속도 정규화 5e‑3</li></ul>
-  <p class="node__module"><code>losses.py</code></p>
-</li></ol></div><div class="flow"><h3 class="flow__label">탑뷰 출력 · 4단계 예정</h3><ol class="flow__nodes"><li class="node node--planned">
-  <p class="node__tag">모음<span class="node__flag">예정</span></p>
-  <h4 class="node__title">4시점 Gaussian을 한 시각으로</h4>
-  <ul class="node__lines"><li>바닥 5 cm 아래 Gaussian 제거</li></ul>
-  
-</li><li class="flow__arrow" aria-hidden="true"></li><li class="node node--planned">
-  <p class="node__tag">render<span class="node__flag">예정</span></p>
-  <h4 class="node__title">정사영 탑뷰</h4>
-  <ul class="node__lines"><li>12 × 12 m, 420 × 420 px</li><li>카메라 평균 색 보정</li></ul>
-  
-</li><li class="flow__arrow" aria-hidden="true"></li><li class="node node--planned">
-  <p class="node__tag">평가<span class="node__flag">예정</span></p>
-  <h4 class="node__title">GT top view·AVM·ghv 비교</h4>
-  <ul class="node__lines"><li>SSIM, 늘어짐 영역 오차, 빈 칸 비율</li></ul>
-  
-</li></ol></div><div class="flow flow--eq"><h3 class="flow__label">학습 loss</h3><div class="math math--block" data-tex="\mathcal{L}=\mathcal{L}_{\text{RGB}}+0.2\,\mathcal{L}^{\text{render}}_{\text{depth}}+0.2\,\mathcal{L}^{\text{ctx}}_{\text{depth}}+\lambda\,\mathcal{L}_{\text{LPIPS}}+0.005\,\mathcal{L}_{\text{vel}}" data-display="true">\mathcal{L}=\mathcal{L}_{\text{RGB}}+0.2\,\mathcal{L}^{\text{render}}_{\text{depth}}+0.2\,\mathcal{L}^{\text{ctx}}_{\text{depth}}+\lambda\,\mathcal{L}_{\text{LPIPS}}+0.005\,\mathcal{L}_{\text{vel}}</div><p class="eq__note">depth loss는 GT depth 대비 상대 오차, LPIPS는 일정 스텝 뒤부터 켬. 모든 항은 loss mask 안 픽셀만 사용함</p></div><div class="flow-sources"><h3 class="flow__label">학습·평가 데이터</h3><ul><li><strong>Blender 6장면</strong><span>GT depth로 학습·평가</span></li><li><strong>AVM-SLAM</strong><span>실제 주차장 평가, 5단계 self-supervised learning</span></li><li><strong>AI Hub</strong><span>핀홀 + LiDAR 보조 학습</span></li><li><strong>FB-SSEM</strong><span>어안 4대 영상 학습 후보</span></li></ul></div></figure></div>
+  <p class="node__tag">loss</p>
+  <h4 class="node__title">영상 + LiDAR 거리</h4>
+  <ul class="node__lines"><li>영상 L2 + 0.5·LPIPS</li><li>목표·문맥 시점 LiDAR 거리(LiDAR가 닿은 픽셀만)</li></ul>
+</li></ol></div><div class="flow"><h3 class="flow__label">top view 출력</h3><ol class="flow__nodes"><li class="node">
+  <p class="node__tag">정사영</p>
+  <h4 class="node__title">4시점 Gaussian을 한 시각으로 모아 위에서 정사영 render</h4>
+  <ul class="node__lines"></ul>
+</li></ol></div><div class="flow flow--eq"><h3 class="flow__label">학습 loss</h3><div class="loss-tex--desktop"><div class="math math--block" data-tex="\mathcal{L}=\mathcal{L}_{\text{RGB}}+0.5\,\mathcal{L}_{\text{LPIPS}}+0.2\,\mathcal{L}^{\text{target}}_{\text{LiDAR}}+0.2\,\mathcal{L}^{\text{context}}_{\text{LiDAR}}" data-display="true">\mathcal{L}=\mathcal{L}_{\text{RGB}}+0.5\,\mathcal{L}_{\text{LPIPS}}+0.2\,\mathcal{L}^{\text{target}}_{\text{LiDAR}}+0.2\,\mathcal{L}^{\text{context}}_{\text{LiDAR}}</div></div><div class="loss-tex--mobile"><div class="math math--block" data-tex="\begin{aligned}\mathcal{L}&amp;=\mathcal{L}_{\text{RGB}}+0.5\,\mathcal{L}_{\text{LPIPS}}\\&amp;\quad+0.2\,\mathcal{L}^{\text{target}}_{\text{LiDAR}}+0.2\,\mathcal{L}^{\text{context}}_{\text{LiDAR}}\end{aligned}" data-display="true">\begin{aligned}\mathcal{L}&amp;=\mathcal{L}_{\text{RGB}}+0.5\,\mathcal{L}_{\text{LPIPS}}\\&amp;\quad+0.2\,\mathcal{L}^{\text{target}}_{\text{LiDAR}}+0.2\,\mathcal{L}^{\text{context}}_{\text{LiDAR}}\end{aligned}</div></div><p class="eq__note">LiDAR 거리 항은 LiDAR가 닿은 픽셀만 계산함</p></div><div class="flow-sources"><h3 class="flow__label">데이터</h3><ul><li><strong>KITTI-360</strong><span>train / val / test (실외 도로 fisheye 2대 + LiDAR)</span></li><li><strong>AVM-SLAM</strong><span>test 전용 (실내 지하주차장 fisheye 4대)</span></li></ul></div></figure></div>
   </div>
 </section>
 <section class="section" id="paper" aria-labelledby="paper-title">
   <div class="container">
     <p class="eyebrow">논문 그림</p>
-    <h2 class="section__title" id="paper-title">STORM 원본 구조와 이 연구에서 바꾼 위치</h2>
-    <p class="section__lead">번호에 마우스를 올리거나 아래 목록을 누르면 해당 부분이 표시된다. 각 항목은 원본 동작과 이 연구에서 바꾼 점을 나란히 적었다.</p>
+    <h2 class="section__title" id="paper-title">STORM 원본 구조와 바꾼 위치</h2>
+    
     <div class="section__body">
 <div class="paper" data-paper>
   <figure class="paper__figure">
     <div class="paper__canvas">
-      <img src="media/paper/storm_fig1.jpg" width="2000" height="434" alt="STORM 개요 그림. 왼쪽에 여러 시점의 카메라 영상, 가운데 Transformer, 오른쪽 위에 motion token으로 속도를 만드는 mask decoder, 오른쪽 아래에 시점별 3DGS를 목표 시점으로 모으는 과정이 있다." loading="lazy" decoding="async">
-      <button type="button" class="pin" style="--x:3.0%;--y:20%" data-pin="1" aria-pressed="false" aria-label="1번: 문맥 시점 영상">1</button><button type="button" class="pin" style="--x:45.7%;--y:60%" data-pin="2" aria-pressed="false" aria-label="2번: Image tokens">2</button><button type="button" class="pin" style="--x:52.3%;--y:30%" data-pin="3" aria-pressed="false" aria-label="3번: Transformer">3</button><button type="button" class="pin" style="--x:66.0%;--y:43%" data-pin="4" aria-pressed="false" aria-label="4번: Motion tokens · mask decoder">4</button><button type="button" class="pin" style="--x:63.0%;--y:77%" data-pin="5" aria-pressed="false" aria-label="5번: 시점별 3DGS">5</button><button type="button" class="pin" style="--x:86.8%;--y:62%" data-pin="6" aria-pressed="false" aria-label="6번: Aggregated 3DGS">6</button><button type="button" class="pin" style="--x:97.3%;--y:62%" data-pin="7" aria-pressed="false" aria-label="7번: Supervision">7</button>
+      <img src="media/paper/storm_fig1.jpg" width="2000" height="434" alt="STORM 개요 그림. 왼쪽 카메라 영상 입력, 가운데 Transformer, 오른쪽 위 motion token, 오른쪽 아래 시점별 3DGS와 aggregation 과정." loading="lazy" decoding="async">
+      <button type="button" class="pin pin--changed" style="--x:3.0%;--y:20%" data-pin="1" aria-pressed="false" aria-label="1번: 입력 영상">1</button><button type="button" class="pin pin--changed" style="--x:45.7%;--y:60%" data-pin="2" aria-pressed="false" aria-label="2번: 광선 계산">2</button><button type="button" class="pin pin--kept" style="--x:52.3%;--y:30%" data-pin="3" aria-pressed="false" aria-label="3번: Transformer">3</button><button type="button" class="pin pin--kept" style="--x:66.0%;--y:43%" data-pin="4" aria-pressed="false" aria-label="4번: Motion tokens">4</button><button type="button" class="pin pin--changed" style="--x:63.0%;--y:77%" data-pin="5" aria-pressed="false" aria-label="5번: 픽셀별 3DGS">5</button><button type="button" class="pin pin--kept" style="--x:86.8%;--y:62%" data-pin="6" aria-pressed="false" aria-label="6번: Aggregation">6</button><button type="button" class="pin pin--changed" style="--x:97.3%;--y:62%" data-pin="7" aria-pressed="false" aria-label="7번: 학습 비교">7</button>
     </div>
-    <figcaption class="figure__caption">출처: <a href="https://arxiv.org/abs/2501.00602" rel="noopener">Yang et al., STORM: Spatio-Temporal Reconstruction Model for Large-Scale Outdoor Scenes, ICLR 2025, Fig. 1 (캡션 제외 부분)</a>. 번호는 이 페이지에서 붙임.</figcaption>
+    <figcaption class="figure__caption">출처: <a href="https://arxiv.org/abs/2501.00602" rel="noopener">Yang et al., STORM, ICLR 2025, Fig. 1</a></figcaption>
   </figure>
-  <ol class="pin-list"><li class="pin-item" data-pin-item="1">
-  <button type="button" class="pin-item__btn" data-pin="1" aria-pressed="false"><span class="pin-item__n" aria-hidden="true">1</span>문맥 시점 영상</button>
-  <dl class="pin-item__body"><div><dt>원본</dt><dd>Waymo 카메라 3대 × 문맥 4시점, 160 × 240 핀홀</dd></div><div><dt>이 연구</dt><dd>어안 4대 × 문맥 4시점, 144 × 192. 문맥 시점은 0.5 m 이동마다 고름</dd></div></dl>
-</li><li class="pin-item" data-pin-item="2">
-  <button type="button" class="pin-item__btn" data-pin="2" aria-pressed="false"><span class="pin-item__n" aria-hidden="true">2</span>Image tokens</button>
-  <dl class="pin-item__body"><div><dt>원본</dt><dd>8 × 8 patch + 핀홀 K로 만든 Plücker 광선 지도</dd></div><div><dt>이 연구</dt><dd>KB·equisolid 투영식으로 광선 생성. θ &gt; 90°에서도 단위 방향 유지(cameras.py, rays.py)</dd></div></dl>
-</li><li class="pin-item" data-pin-item="3">
-  <button type="button" class="pin-item__btn" data-pin="3" aria-pressed="false"><span class="pin-item__n" aria-hidden="true">3</span>Transformer</button>
-  <dl class="pin-item__body"><div><dt>원본</dt><dd>ViT-B/8, 약 1억 파라미터</dd></div><div><dt>이 연구</dt><dd>구조 그대로. Waymo pretrained weights(비공식)에서 fine-tuning</dd></div></dl>
-</li><li class="pin-item" data-pin-item="4">
-  <button type="button" class="pin-item__btn" data-pin="4" aria-pressed="false"><span class="pin-item__n" aria-hidden="true">4</span>Motion tokens · mask decoder</button>
-  <dl class="pin-item__body"><div><dt>원본</dt><dd>motion token 16개로 velocity basis를 만들고, 픽셀마다 섞어 scene flow를 냄 — 식 (1)</dd></div><div><dt>이 연구</dt><dd>변경 없음. 주차장 장애물 대부분이 정지해 있어 velocity on/off 비교 예정</dd></div></dl>
-</li><li class="pin-item" data-pin-item="5">
-  <button type="button" class="pin-item__btn" data-pin="5" aria-pressed="false"><span class="pin-item__n" aria-hidden="true">5</span>시점별 3DGS</button>
-  <dl class="pin-item__body"><div><dt>원본</dt><dd>픽셀마다 depth(카메라 z)·scale·rotation·color·opacity</dd></div><div><dt>이 연구</dt><dd>depth를 광선 거리로 정의. 렌즈 밖·자차 픽셀 opacity 0(model.py, rig.py)</dd></div></dl>
-</li><li class="pin-item" data-pin-item="6">
-  <button type="button" class="pin-item__btn" data-pin="6" aria-pressed="false"><span class="pin-item__n" aria-hidden="true">6</span>Aggregated 3DGS</button>
-  <dl class="pin-item__body"><div><dt>원본</dt><dd>모든 문맥 시점의 Gaussian을 목표 시점 t′로 옮겨 합침 — 식 (2)</dd></div><div><dt>이 연구</dt><dd>변경 없음. 4단계에서 이 결과를 위에서 정사영 render해 탑뷰를 만듦</dd></div></dl>
-</li><li class="pin-item" data-pin-item="7">
-  <button type="button" class="pin-item__btn" data-pin="7" aria-pressed="false"><span class="pin-item__n" aria-hidden="true">7</span>Supervision</button>
-  <dl class="pin-item__body"><div><dt>원본</dt><dd>목표 시점 핀홀 render와 실제 영상 비교</dd></div><div><dt>이 연구</dt><dd>gsplat 3DGUT fisheye render, 광선 거리 순서 정렬. loss는 θ ≤ 90°, 렌즈 안, 자차 밖 픽셀만(render.py, losses.py)</dd></div></dl>
-</li></ol>
+  <div class="paper-table-wrap">
+    <table class="paper-table">
+      <thead><tr><th scope="col">번호</th><th scope="col">부분</th><th scope="col">원본 STORM</th><th scope="col">이 연구</th></tr></thead>
+      <tbody><tr data-pin-item="1">
+  <td><span class="paper-table__num paper-table__num--changed">1</span></td>
+  <th scope="row" class="paper-table__part">입력 영상</th>
+  <td data-label="원본 STORM">Waymo 핀홀 카메라 3대 × 4시점</td>
+  <td data-label="이 연구">train KITTI-360 fisheye 2대 × 4시점, test AVM-SLAM fisheye 4대 × 4시점</td>
+</tr><tr data-pin-item="2">
+  <td><span class="paper-table__num paper-table__num--changed">2</span></td>
+  <th scope="row" class="paper-table__part">광선 계산</th>
+  <td data-label="원본 STORM">핀홀 식으로 픽셀 방향 계산</td>
+  <td data-label="이 연구">fisheye 렌즈 식으로 계산, 렌즈 가장자리까지 방향 유지</td>
+</tr><tr data-pin-item="3">
+  <td><span class="paper-table__num paper-table__num--kept">3</span></td>
+  <th scope="row" class="paper-table__part">Transformer</th>
+  <td data-label="원본 STORM">ViT-B/8 transformer, 약 1억 파라미터</td>
+  <td data-label="이 연구">그대로</td>
+</tr><tr data-pin-item="4">
+  <td><span class="paper-table__num paper-table__num--kept">4</span></td>
+  <th scope="row" class="paper-table__part">Motion tokens</th>
+  <td data-label="원본 STORM">motion token으로 픽셀별 이동 속도 예측</td>
+  <td data-label="이 연구">그대로</td>
+</tr><tr data-pin-item="5">
+  <td><span class="paper-table__num paper-table__num--changed">5</span></td>
+  <th scope="row" class="paper-table__part">픽셀별 3DGS</th>
+  <td data-label="원본 STORM">카메라 정면 방향 거리</td>
+  <td data-label="이 연구">광선 방향 거리, 렌즈 밖·자차 픽셀 제외</td>
+</tr><tr data-pin-item="6">
+  <td><span class="paper-table__num paper-table__num--kept">6</span></td>
+  <th scope="row" class="paper-table__part">Aggregation</th>
+  <td data-label="원본 STORM">모든 시점의 Gaussian을 목표 시각으로 옮겨 합침</td>
+  <td data-label="이 연구">그대로. 합친 Gaussian을 위에서 정사영 render해 top view를 만듦</td>
+</tr><tr data-pin-item="7">
+  <td><span class="paper-table__num paper-table__num--changed">7</span></td>
+  <th scope="row" class="paper-table__part">학습 비교</th>
+  <td data-label="원본 STORM">핀홀 render와 영상 비교</td>
+  <td data-label="이 연구">fisheye render와 영상 + LiDAR 거리 비교</td>
+</tr></tbody>
+    </table>
+  </div>
 </div>
 <h3 class="subhead">관련 수식</h3>
-<ul class="eqs"><li class="eq"><p class="eq__label">(1) Gaussian 이동</p><div class="math math--block" data-tex="\mu_{t\to t&#x27;}=\begin{cases}\mu_t-(t&#x27;-t)\,v_t^- &amp; t&#x27;&lt;t\\ \mu_t+(t&#x27;-t)\,v_t^+ &amp; t&#x27;&gt;t\end{cases}" data-display="true">\mu_{t\to t&#x27;}=\begin{cases}\mu_t-(t&#x27;-t)\,v_t^- &amp; t&#x27;&lt;t\\ \mu_t+(t&#x27;-t)\,v_t^+ &amp; t&#x27;&gt;t\end{cases}</div><p class="eq__note">클립 길이(약 2 s) 안에서 등속을 가정함. 이 연구는 클립마다 시간을 max(2.0, 마지막 문맥 시각 / 0.75)로 정규화함</p></li><li class="eq"><p class="eq__label">(2) Amodal aggregation</p><div class="math math--block" data-tex="G_{t&#x27;}=\bigcup_{t} G_{t\to t&#x27;}" data-display="true">G_{t&#x27;}=\bigcup_{t} G_{t\to t&#x27;}</div><p class="eq__note">한 시점에서 가려진 곳을 다른 시점의 Gaussian이 채움. 탑뷰에서 차 뒤 바닥을 채우는 근거</p></li><li class="eq"><p class="eq__label">광선 위의 Gaussian 중심(이 연구)</p><div class="math math--block" data-tex="\mu = o + r\,\hat d,\qquad \lVert \hat d \rVert = 1" data-display="true">\mu = o + r\,\hat d,\qquad \lVert \hat d \rVert = 1</div><p class="eq__note">원본은 방향을 (x, y, 1)로 두어 r이 카메라 z depth가 됨. 어안은 θ &gt; 90°에서 z ≤ 0이라 단위 방향으로 바꿈</p></li><li class="eq"><p class="eq__label">Equisolid 투영(Blender rig)</p><div class="math math--block" data-tex="r_{\text{px}} = 2f\sin\frac{\theta}{2}" data-display="true">r_{\text{px}} = 2f\sin\frac{\theta}{2}</div><p class="eq__note">KB 계수 (−1/24, 1/1920, −1/322560, 1/92897280)로 표현함. 오차 최대 3.1 × 10⁻⁶ px</p></li></ul></div>
+<ul class="eqs"><li class="eq"><p class="eq__label">(1) Gaussian 이동</p><div class="math math--block" data-tex="\mu_{t\to t&#x27;}=\begin{cases}\mu_t-(t&#x27;-t)\,v_t^- &amp; t&#x27;&lt;t\\ \mu_t+(t&#x27;-t)\,v_t^+ &amp; t&#x27;&gt;t\end{cases}" data-display="true">\mu_{t\to t&#x27;}=\begin{cases}\mu_t-(t&#x27;-t)\,v_t^- &amp; t&#x27;&lt;t\\ \mu_t+(t&#x27;-t)\,v_t^+ &amp; t&#x27;&gt;t\end{cases}</div><p class="eq__note">문맥 시점 t의 Gaussian을 예측 속도로 목표 시각 t′까지 등속 이동함</p></li><li class="eq"><p class="eq__label">(2) Amodal aggregation</p><div class="math math--block" data-tex="G_{t&#x27;}=\bigcup_{t} G_{t\to t&#x27;}" data-display="true">G_{t&#x27;}=\bigcup_{t} G_{t\to t&#x27;}</div><p class="eq__note">여러 시점의 Gaussian을 한 시각으로 합쳐 가려진 바닥 영역을 채움</p></li><li class="eq"><p class="eq__label">광선 위의 Gaussian 중심</p><div class="math math--block" data-tex="\mu = o + r\,\hat d,\qquad \lVert \hat d \rVert = 1" data-display="true">\mu = o + r\,\hat d,\qquad \lVert \hat d \rVert = 1</div><p class="eq__note">fisheye 시야각 90° 이상에서도 음수가 생기지 않도록 단위 방향 광선 거리로 정의함</p></li></ul></div>
   </div>
 </section>
 <section class="section section--subtle" id="phases" aria-labelledby="phases-title">
   <div class="container">
     <p class="eyebrow">진행 경과</p>
-    <h2 class="section__title" id="phases-title">다섯 단계를 거쳐 feed-forward 방식으로 옮겨 옴</h2>
-    <p class="section__lead">단계마다 질문 하나를 세우고, GT가 있는 합성 데이터로 먼저 답을 확인했다. 결과가 AVM보다 나쁘면 원인을 분리한 뒤 다음 방법으로 넘어갔다.</p>
+    <h2 class="section__title" id="phases-title">네 단계를 거쳐 feed-forward 방식으로 옮겨 옴</h2>
+    
     <div class="section__body"><ol class="timeline">
-<li class="phase phase--done" id="phase-P0">
+<li class="phase phase--closed phase--compact" id="phase-P1">
   <div class="phase__rail" aria-hidden="true"><span class="phase__dot"></span></div>
   <article class="phase__card">
     <header class="phase__head">
-      <p class="phase__meta"><span class="phase__id">P0</span> <time>2026-08 – 2026-09</time></p>
-      <span class="badge badge--done">완료</span>
-    </header>
-    <h3 class="phase__title">합성 데이터셋 구축</h3>
-    <p class="phase__question">단계마다 GT와 비교할 수 있는 어안 4대 데이터가 있는가</p>
-    <p class="phase__decision"><span class="phase__decision-label">판단</span>이 GT·AVM 쌍을 이후 모든 단계의 기준으로 삼음</p>
-    <details class="phase__more">
-      <summary>수행 내용과 결과</summary>
-      <dl class="phase__facts">
-        <div><dt>수행</dt><dd><ul class="bullets bullets--compact"><li>Blender 지하주차장(실측 축척)에 어안 4대 장착함(equisolid 192° × 137°, 4:3 센서)</li><li>장착 높이·각도는 WoodScape 공개 보정값의 중앙값을 사용함(측면 카메라 하향각 73.8–75.0°)</li><li>주행 6장면(후진·평행주차·3점 전환·8 % 경사)과 주차차 변형 2장면을 구성함</li><li>GT top view(12 × 12 m, 420 × 420 px, 28.6 mm/px)와 GT depth map를 render함</li></ul></dd></div>
-        <div><dt>결과</dt><dd>어안 4장만으로 AVM을 합성함(바닥 92.6 % 포함). GT top view 대비 PSNR은 평지 약 20 dB, 주차차 장면 13–14 dB임.</dd></div>
-      </dl>
-    </details>
-    <ul class="thumbs" aria-label="P0 관련 자료"><li><a class="thumb" href="#m-dataset_gt_bev" data-drawer="m-dataset_gt_bev" data-drawer-title="P0 · GT top view 6장면"><img src="media/dataset_gt_bev.jpg" alt="" loading="lazy" decoding="async"><span>GT top view 6장면</span></a></li><li><a class="thumb" href="#m-dataset_scenes" data-drawer="m-dataset_scenes" data-drawer-title="P0 · 장면 구성과 주행 경로"><img src="media/dataset_scenes.jpg" alt="" loading="lazy" decoding="async"><span>장면 구성과 주행 경로</span></a></li></ul>
-  </article>
-</li>
-<li class="phase phase--closed" id="phase-P1">
-  <div class="phase__rail" aria-hidden="true"><span class="phase__dot"></span></div>
-  <article class="phase__card">
-    <header class="phase__head">
-      <p class="phase__meta"><span class="phase__id">P1</span> <time>2026-10-22 – 2026-10-24</time></p>
+      <p class="phase__meta"><span class="phase__id">P1</span> <time>2026-10</time></p>
       <span class="badge badge--closed">종료</span>
     </header>
-    <h3 class="phase__title">On-the-fly Gaussian Splatting 적용</h3>
-    <p class="phase__question">주행 중 갱신하는 Gaussian 지도로 AVM보다 나은 탑뷰가 나오는가</p>
-    <p class="phase__decision"><span class="phase__decision-label">판단</span>기하를 모두 바로잡아도 SSIM 약 0.80으로 AVM 0.845에 못 미침. 바닥은 Gaussian 대신 누적 캔버스로 그리기로 함</p>
-    <details class="phase__more">
-      <summary>수행 내용과 결과</summary>
-      <dl class="phase__facts">
-        <div><dt>수행</dt><dd><ul class="bullets bullets--compact"><li>OTF(SIGGRAPH 2025)를 어안 4대 rig 자세 추정과 정사영 탑뷰 render로 확장함</li><li>GT pose·GT depth를 넣은 진단 실험으로 오류 원인을 분리함</li></ul></dd></div>
-        <div><dt>결과</dt><dd>탑뷰 SSIM 0.57–0.76으로 AVM 0.76–0.88보다 낮음. 자세 ATE는 지하주차장 장면에서 2.8–3.7 cm로 정확함. 잘못된 Gaussian은 MVS와 삼각측량 seed에서 생김.</dd></div>
-      </dl>
-    </details>
-    <ul class="thumbs" aria-label="P1 관련 자료"><li><a class="thumb" href="#m-otf_compare_s01" data-drawer="m-otf_compare_s01" data-drawer-title="P1 · AVM·Gaussian 지도·GT"><img src="media/otf_compare_s01.jpg" alt="" loading="lazy" decoding="async"><span>AVM·Gaussian 지도·GT</span></a></li></ul>
+    <h3 class="phase__title">On-the-fly Gaussian Splatting</h3>
+    <p class="phase__summary">주행 중 Gaussian 지도를 고쳐 가는 방식 → top view가 AVM보다 흐려 종료함</p>
   </article>
 </li>
-<li class="phase phase--done" id="phase-P2">
+<li class="phase phase--done phase--compact" id="phase-P2">
   <div class="phase__rail" aria-hidden="true"><span class="phase__dot"></span></div>
   <article class="phase__card">
     <header class="phase__head">
-      <p class="phase__meta"><span class="phase__id">P2</span> <time>2026-10-24 – 2026-10-27</time></p>
+      <p class="phase__meta"><span class="phase__id">P2</span> <time>2026-10</time></p>
       <span class="badge badge--done">완료</span>
     </header>
-    <h3 class="phase__title">ground canvas와 장애물 분리</h3>
-    <p class="phase__question">바닥을 시간으로 누적하고 장애물만 따로 두면 번짐이 사라지는가</p>
-    <p class="phase__decision"><span class="phase__decision-label">판단</span>탑뷰 품질은 바닥 층에서 non-ground 픽셀을 얼마나 거르는지에 달림. 장애물은 사진처럼 그리기보다 접지 영역 표시를 검토함</p>
-    <details class="phase__more">
-      <summary>수행 내용과 결과</summary>
-      <dl class="phase__facts">
-        <div><dt>수행</dt><dd><ul class="bullets bullets--compact"><li>추정 자세로 바닥 픽셀을 탑뷰 캔버스에 누적함(GPU 갱신 12–13 ms)</li><li>평면 정합으로 설명되지 않는 픽셀을 장애물 후보로 판정하고 GT non-ground과 대조함</li><li>GT depth로 만든 장애물 Gaussian으로 상한을 측정함</li></ul></dd></div>
-        <div><dt>결과</dt><dd>캔버스 SSIM 0.77–0.90. 캔버스에서 non-ground 픽셀을 빼면 번짐 영역 오차가 절반으로 줄고 PSNR이 5–8 dB 오름. 장애물 Gaussian은 위치는 맞으나 위에서 본 색은 알 수 없음.</dd></div>
-      </dl>
-    </details>
-    <ul class="thumbs" aria-label="P2 관련 자료"><li><a class="thumb" href="#m-ipm_canvas_s04" data-drawer="m-ipm_canvas_s04" data-drawer-title="P2 · ground canvas 누적"><img src="media/ipm_canvas_s04.jpg" alt="" loading="lazy" decoding="async"><span>ground canvas 누적</span></a></li><li><a class="thumb" href="#m-obstacle_s04" data-drawer="m-obstacle_s04" data-drawer-title="P2 · non-ground 픽셀을 뺀 캔버스"><img src="media/obstacle_s04.jpg" alt="" loading="lazy" decoding="async"><span>non-ground 픽셀을 뺀 캔버스</span></a></li></ul>
+    <h3 class="phase__title">ground canvas</h3>
+    <p class="phase__summary">바닥을 시간에 따라 누적하고 장애물을 따로 분리함 → 장애물 모양을 알 수 없어 다음 방식으로 넘어감</p>
   </article>
 </li>
 <li class="phase phase--done" id="phase-P3">
   <div class="phase__rail" aria-hidden="true"><span class="phase__dot"></span></div>
   <article class="phase__card">
     <header class="phase__head">
-      <p class="phase__meta"><span class="phase__id">P3</span> <time>2026-11-05 – 2026-11-19</time></p>
+      <p class="phase__meta"><span class="phase__id">P3</span> <time>2026-11</time></p>
       <span class="badge badge--done">완료</span>
     </header>
     <h3 class="phase__title">실제 주차장 하이브리드(ghv)</h3>
-    <p class="phase__question">실제 주차장 영상에서 바닥 지도 + 장애물 영역 방식이 동작하는가</p>
-    <p class="phase__decision"><span class="phase__decision-label">판단</span>장애물 외곽이 절반가량 빠지고, 키프레임 처리 p50이 1,521 ms(그중 절반 이상이 SAM 3)이며, 조명 반사 줄무늬가 남음. 영상에서 3D 장면을 한 번에 추론하는 feed-forward 방식으로 옮김</p>
+    <p class="phase__question">실제 주차장 영상에서 바닥 지도 + 장애물 영역 방식이 동작하는지 확인</p>
+    <p class="phase__decision"><span class="phase__decision-label">판단</span>장애물 외곽이 절반가량 빠지고, 키프레임 처리 p50이 1,521 ms(절반 이상이 SAM 3)이며 조명 반사 줄무늬가 남음. 영상에서 3D 장면을 한 번에 추론하는 feed-forward 방식으로 옮김</p>
     <details class="phase__more">
       <summary>수행 내용과 결과</summary>
       <dl class="phase__facts">
-        <div><dt>수행</dt><dd><ul class="bullets bullets--compact"><li>AVM-SLAM 공개 데이터(실내 주차장, 어안 4대 + 바퀴 속도 + IMU)를 연결함</li><li>SAM 3 분할로 바닥과 장애물을 나누고 바닥을 지도로 누적함</li><li>이동 전후 시차로 장애물 높이를 추정해 접지 영역만 표시함</li></ul></dd></div>
+        <div><dt>수행</dt><dd><ul class="bullets bullets--compact"><li>AVM-SLAM 공개 데이터(실내 주차장, fisheye 4대 + 바퀴 속도 + IMU) 연결</li><li>SAM 3 분할로 바닥과 장애물을 나누고 바닥을 지도로 누적함</li><li>이동 전후 시차로 장애물 높이를 추정해 접지 영역만 표시함</li></ul></dd></div>
         <div><dt>결과</dt><dd>늘어지던 주차차가 실제 점유 영역에만 표시되고, 차 뒤 바닥은 이전 프레임 영상으로 채워짐.</dd></div>
       </dl>
     </details>
-    <ul class="thumbs" aria-label="P3 관련 자료"><li><a class="thumb" href="#m-real_avm_vs_ours" data-drawer="m-real_avm_vs_ours" data-drawer-title="P3 · 같은 시점의 AVM과 바닥 지도"><img src="media/real_ours_660.jpg" alt="" loading="lazy" decoding="async"><span>같은 시점의 AVM과 바닥 지도</span></a></li><li><a class="thumb" href="#m-ghv_map_grow" data-drawer="m-ghv_map_grow" data-drawer-title="P3 · 30초 주행 동안 누적되는 바닥 지도"><img src="media/ghv_map_grow.jpg" alt="" loading="lazy" decoding="async"><span>30초 주행 동안 누적되는 바닥 지도</span></a></li><li><a class="thumb" href="#m-ghv_rgb_3A" data-drawer="m-ghv_rgb_3A" data-drawer-title="P3 · RGB 탑뷰(Gaussian 없음)"><img src="media/ghv_rgb_3A.jpg" alt="" loading="lazy" decoding="async"><span>RGB 탑뷰(Gaussian 없음)</span></a></li></ul>
+    <ul class="thumbs" aria-label="P3 관련 자료"><li><a class="thumb" href="#m-real_avm_vs_ours" data-drawer="m-real_avm_vs_ours" data-drawer-title="P3 · 같은 시점의 GT AVM과 바닥 지도"><img src="media/real_ours_660.jpg" width="700" height="844" alt="" loading="lazy" decoding="async"><span>같은 시점의 GT AVM과 바닥 지도</span></a></li><li><a class="thumb" href="#m-ghv_map_grow" data-drawer="m-ghv_map_grow" data-drawer-title="P3 · 30초 주행 동안 누적되는 바닥 지도"><img src="media/ghv_map_grow.jpg" width="1280" height="300" alt="" loading="lazy" decoding="async"><span>30초 주행 동안 누적되는 바닥 지도</span></a></li><li><a class="thumb" href="#m-ghv_rgb_3A" data-drawer="m-ghv_rgb_3A" data-drawer-title="P3 · RGB top view(Gaussian 없음)"><img src="media/ghv_rgb_3A.jpg" width="450" height="450" alt="" loading="lazy" decoding="async"><span>RGB top view(Gaussian 없음)</span></a></li></ul>
   </article>
 </li>
 <li class="phase phase--active" id="phase-P4">
   <div class="phase__rail" aria-hidden="true"><span class="phase__dot"></span></div>
   <article class="phase__card">
     <header class="phase__head">
-      <p class="phase__meta"><span class="phase__id">P4</span> <time>2026-11-27 –</time></p>
+      <p class="phase__meta"><span class="phase__id">P4</span> <time>2026-11 – 2026-12</time></p>
       <span class="badge badge--active">진행 중</span>
     </header>
-    <h3 class="phase__title">STORM 어안 적용</h3>
-    <p class="phase__question">feed-forward 3DGS 모델이 어안 4대에서 정확한 depth와 장애물 모양을 내는가</p>
-    <p class="phase__decision"><span class="phase__decision-label">판단</span>실제 주차장 영상 PSNR이 아직 copy baseline보다 낮음. 탑뷰 render(4단계)와 실데이터 self-supervised learning(5단계)을 진행함</p>
+    <h3 class="phase__title">STORM fisheye 적용</h3>
+    <p class="phase__question">KITTI-360으로 fine-tuning한 feed-forward 3DGS 모델이 주차장 fisheye 4대에서 정확한 top view를 내는지 확인</p>
+    <p class="phase__decision"><span class="phase__decision-label">판단</span>양옆 2대만 또는 앞·뒤 2대만 넣으면 선이 한 줄이나 4대를 합치면 어긋남. 같은 연석 위치도 학습 전 2.0 m에서 학습 후 3.5 m로 달라지며 정답 거리가 없어 확인 불가</p>
     <details class="phase__more" open>
       <summary>수행 내용과 결과</summary>
       <dl class="phase__facts">
-        <div><dt>수행</dt><dd><ul class="bullets bullets--compact"><li>STORM(ICLR 2025) 원본 코드는 고치지 않고 어안 카메라·rig·광선·render를 별도 모듈로 추가함</li><li>Waymo pretrained weights를 그대로 넣어 baseline을 측정함</li><li>Blender 어안 영상과 GT depth로 fine-tuning하고 appearance randomization를 추가함</li></ul></dd></div>
-        <div><dt>결과</dt><dd>pretrained weights만으로는 depth를 4–8배 멀게 추정함(metric scale 불일치). 어안 데이터로 fine-tuning하자 학습에서 뺀 장면의 depth AbsRel가 <strong>0.129 → 0.012</strong>로 줄어듦.</dd></div>
+        <div><dt>수행</dt><dd><ul class="bullets bullets--compact"><li>STORM(ICLR 2025)에 fisheye 광선·픽셀별 3DGS·fisheye render·영상 + LiDAR 거리 loss 추가</li><li>미세조정에는 KITTI-360만 씀(fisheye 2대 × 4시점, 시점 사이 이동 2 m 이상, 학습 주행 2개 모델)</li><li>AVM-SLAM 지하주차장(test 전용)에서 4대·양옆 2대·앞뒤 2대 입력으로 top view 비교</li></ul></dd></div>
+        <div><dt>결과</dt><dd>KITTI-360 거리 오차 val <strong>57.3 % → 5.5 %</strong>, test <strong>8.9 %</strong>(오차 10 % 이내 픽셀 <strong>54.1 %</strong>). AVM-SLAM top view는 주차선이 또렷해졌으나 4대 합산 시 같은 선이 0.5 m 떨어진 두 줄로 그려짐.</dd></div>
       </dl>
     </details>
-    <ul class="thumbs" aria-label="P4 관련 자료"><li><a class="thumb" href="#m-storm_before_after" data-drawer="m-storm_before_after" data-drawer-title="P4 · fine-tuning 전후: render와 depth"><img src="media/storm_before_after.jpg" alt="" loading="lazy" decoding="async"><span>fine-tuning 전후: render와 depth</span></a></li><li><a class="thumb" href="#m-storm_b06_f1_f2" data-drawer="m-storm_b06_f1_f2" data-drawer-title="P4 · 학습에서 뺀 장면: f1 대 f2"><img src="media/storm_b06_f1_f2.jpg" alt="" loading="lazy" decoding="async"><span>학습에서 뺀 장면: f1 대 f2</span></a></li><li><a class="thumb" href="#m-storm_avm3A_f1_f2" data-drawer="m-storm_avm3A_f1_f2" data-drawer-title="P4 · 실제 주차장 영상: f1 대 f2"><img src="media/storm_avm3A_f1_f2.jpg" alt="" loading="lazy" decoding="async"><span>실제 주차장 영상: f1 대 f2</span></a></li><li><a class="thumb" href="#m-storm_b04_before_f1" data-drawer="m-storm_b04_before_f1" data-drawer-title="P4 · 같은 지하주차장: fine-tuning 전 대 f1"><img src="media/storm_b04_before_f1.jpg" alt="" loading="lazy" decoding="async"><span>같은 지하주차장: fine-tuning 전 대 f1</span></a></li></ul>
+    <ul class="thumbs" aria-label="P4 관련 자료"><li><a class="thumb" href="#m-fig4" data-drawer="m-fig4" data-drawer-title="P4 · AVM-SLAM 입력 4장과 KITTI-360 학습 전후 top view"><img src="media/fig4_after.jpg" width="420" height="420" alt="" loading="lazy" decoding="async"><span>AVM-SLAM 입력 4장과 KITTI-360 학습 전후 top view</span></a></li><li><a class="thumb" href="#m-fig5" data-drawer="m-fig5" data-drawer-title="P4 · 카메라 묶음별 AVM-SLAM top view 비교"><img src="media/fig5_side_full.jpg" width="420" height="420" alt="" loading="lazy" decoding="async"><span>카메라 묶음별 AVM-SLAM top view 비교</span></a></li><li><a class="thumb" href="#m-fig6" data-drawer="m-fig6" data-drawer-title="P4 · 양옆 2대 입력 시 노란 연석 위치 변화"><img src="media/fig6_curb_after.jpg" width="420" height="420" alt="" loading="lazy" decoding="async"><span>양옆 2대 입력 시 노란 연석 위치 변화</span></a></li></ul>
   </article>
 </li></ol></div>
   </div>
@@ -323,157 +251,92 @@
 <section class="section" id="current" aria-labelledby="current-title">
   <div class="container">
     <p class="eyebrow">현재 단계 · P4</p>
-    <h2 class="section__title" id="current-title">STORM 어안 적용: 6단계 중 3단계</h2>
-    <p class="section__lead">원본 코드는 그대로 두고 어안 카메라·rig·광선·render만 storm_fisheye/에서 바꿨다. 바꾼 곳마다 원본 위치, 이유, 테스트를 CHANGES.md에 기록했다.</p>
+    <h2 class="section__title" id="current-title">STORM fisheye 적용: 5단계 중 3단계</h2>
+    
     <div class="section__body"><div class="current-grid"><ol class="stepper"><li class="step step--done">
   <span class="step__n" aria-hidden="true">0</span>
   <div class="step__body">
     <div class="step__head"><h3 class="step__title">0단계 · 준비</h3><span class="badge badge--done">완료</span></div>
-    <p class="step__detail">원본 커밋 고정, 어안 모듈 5개 작성, 테스트 27개 통과. 어안 render 위치 오차는 시야각 85°까지 0.0048 px임</p>
+    <p class="step__detail">STORM에 fisheye 카메라 계산 추가</p>
     <p class="step__date">11-27</p>
   </div>
 </li><li class="step step--done">
   <span class="step__n" aria-hidden="true">1</span>
   <div class="step__body">
     <div class="step__head"><h3 class="step__title">1단계 · 데이터 연결</h3><span class="badge badge--done">완료</span></div>
-    <p class="step__detail">Blender 6장면 808프레임과 AVM-SLAM 녹화 4건을 연결함. 평가 구간이 학습 클립에 섞이지 않음을 확인함</p>
-    <p class="step__date">11-27</p>
+    <p class="step__detail">KITTI-360(train 2개 · val 1개 · test 1개), AVM-SLAM(test 전용) 연결</p>
+    <p class="step__date">12-01</p>
   </div>
 </li><li class="step step--done">
   <span class="step__n" aria-hidden="true">2</span>
   <div class="step__body">
-    <div class="step__head"><h3 class="step__title">2단계 · pretrained weights 평가</h3><span class="badge badge--done">완료</span></div>
-    <p class="step__detail">depth를 4–8배 멀게 추정함. 원인은 카메라 높이·방향·화각 차이로 생긴 metric scale 불일치임</p>
-    <p class="step__date">11-27</p>
+    <div class="step__head"><h3 class="step__title">2단계 · KITTI-360 학습</h3><span class="badge badge--done">완료</span></div>
+    <p class="step__detail">미세조정에는 KITTI-360만 씀(Colab A100 1장, 약 2시간). 거리 오차 val 57.3 % → 5.5 %, test 8.9 %(오차 10 % 이내 54.1 %)</p>
+    <p class="step__date">12-02</p>
   </div>
 </li><li class="step step--active">
   <span class="step__n" aria-hidden="true">3</span>
   <div class="step__body">
-    <div class="step__head"><h3 class="step__title">3단계 · Blender fine-tuning</h3><span class="badge badge--active">진행 중</span></div>
-    <p class="step__detail">f1 fisheye fine-tuning, f2 appearance randomization 추가. depth AbsRel 0.012–0.013, GT depth 10 % 이내 픽셀 80–93 %</p>
-    <p class="step__date">11-27 –</p>
+    <div class="step__head"><h3 class="step__title">3단계 · AVM-SLAM top view</h3><span class="badge badge--active">진행 중</span></div>
+    <p class="step__detail">정사영 top view 생성 및 카메라 묶음별 거리 어긋남 확인. 양옆·앞뒤 각 2대는 선이 한 줄, 4대 합산 시 0.5 m 떨어진 두 줄. 연석 거리 학습 전 2.0 m → 학습 후 3.5 m</p>
+    <p class="step__date">12-03</p>
   </div>
 </li><li class="step step--todo">
   <span class="step__n" aria-hidden="true">4</span>
   <div class="step__body">
-    <div class="step__head"><h3 class="step__title">4단계 · 탑뷰 render</h3><span class="badge badge--todo">예정</span></div>
-    <p class="step__detail">문맥 4시점 Gaussian을 목표 시각으로 모아 정사영 render함</p>
+    <div class="step__head"><h3 class="step__title">4단계 · 축척 확인</h3><span class="badge badge--todo">예정</span></div>
+    <p class="step__detail">AVM-SLAM에서 보정된 카메라 높이와 예측한 바닥 높이를 비교해 축척 확인</p>
     
   </div>
 </li><li class="step step--todo">
   <span class="step__n" aria-hidden="true">5</span>
   <div class="step__body">
-    <div class="step__head"><h3 class="step__title">5단계 · 실데이터 학습</h3><span class="badge badge--todo">예정</span></div>
-    <p class="step__detail">AVM-SLAM photometric loss에 metric scale 고정 제약을 더해 학습함</p>
-    
-  </div>
-</li><li class="step step--todo">
-  <span class="step__n" aria-hidden="true">6</span>
-  <div class="step__body">
-    <div class="step__head"><h3 class="step__title">6단계 · 처리 시간</h3><span class="badge badge--todo">예정</span></div>
-    <p class="step__detail">전체 경로를 RTX 4070 Ti 단독으로 측정함</p>
+    <div class="step__head"><h3 class="step__title">5단계 · 처리 시간</h3><span class="badge badge--todo">예정</span></div>
+    <p class="step__detail">전체 처리 시간 측정(현재 추론 181 ms, A100)</p>
     
   </div>
 </li></ol><div class="charts">
-<figure class="chart">
-  <figcaption><h3 class="chart__title">depth AbsRel (median)</h3><p class="chart__caption">낮을수록 좋음 · eval clip 12개 · 입력 144 × 192</p></figcaption>
-  <div class="bars"><h4 class="bars__title">Blender 04 · 학습 장면과 같은 지하주차장</h4><ul class="bars__list"><li class="bar">
-  <span class="bar__label">pretrained</span>
-  <span class="bar__track"><span class="bar__fill" style="--value:0.1918"></span></span>
-  <span class="bar__value">0.211</span>
-</li><li class="bar">
-  <span class="bar__label">AI Hub 핀홀 학습(r1)</span>
-  <span class="bar__track"><span class="bar__fill" style="--value:0.9627"></span></span>
-  <span class="bar__value">1.059</span>
-</li><li class="bar">
-  <span class="bar__label">fisheye fine-tuning(f1)</span>
-  <span class="bar__track"><span class="bar__fill" style="--value:0.0109"></span></span>
-  <span class="bar__value">0.012</span>
+<figure class="chart" id="m-depth-chart">
+  <figcaption><h3 class="chart__title">KITTI-360 거리 오차</h3><p class="chart__caption">낮을수록 좋음 · LiDAR 거리와 비교한 오차(중앙값)</p></figcaption>
+  <div class="bars"><h4 class="bars__title">val</h4><ul class="bars__list"><li class="bar">
+  <span class="bar__label">학습 전</span>
+  <span class="bar__track"><span class="bar__fill" style="--value:0.9550"></span></span>
+  <span class="bar__value">57.3 %</span>
 </li><li class="bar bar--highlight">
-  <span class="bar__label">+ appearance randomization(f2)</span>
-  <span class="bar__track"><span class="bar__fill" style="--value:0.0118"></span></span>
-  <span class="bar__value">0.013</span>
-</li></ul></div><div class="bars"><h4 class="bars__title">Blender 06 · 학습에 없는 야외 경사</h4><ul class="bars__list"><li class="bar">
-  <span class="bar__label">pretrained</span>
-  <span class="bar__track"><span class="bar__fill" style="--value:0.1173"></span></span>
-  <span class="bar__value">0.129</span>
-</li><li class="bar">
-  <span class="bar__label">AI Hub 핀홀 학습(r1)</span>
-  <span class="bar__track"><span class="bar__fill" style="--value:0.8909"></span></span>
-  <span class="bar__value">0.980</span>
-</li><li class="bar">
-  <span class="bar__label">fisheye fine-tuning(f1)</span>
-  <span class="bar__track"><span class="bar__fill" style="--value:0.0218"></span></span>
-  <span class="bar__value">0.024</span>
-</li><li class="bar bar--highlight">
-  <span class="bar__label">+ appearance randomization(f2)</span>
-  <span class="bar__track"><span class="bar__fill" style="--value:0.0109"></span></span>
-  <span class="bar__value">0.012</span>
+  <span class="bar__label">학습 후</span>
+  <span class="bar__track"><span class="bar__fill" style="--value:0.0917"></span></span>
+  <span class="bar__value">5.5 %</span>
 </li></ul></div>
-  <p class="chart__takeaway">핀홀 실데이터(AI Hub)로 학습한 depth 추정은 어안 카메라로 전이되지 않았다. 어안 데이터로 직접 학습해야 depth가 맞는다.</p>
-</figure>
-<figure class="chart">
-  <figcaption><h3 class="chart__title">Novel view PSNR과 copy baseline</h3><p class="chart__caption">높을수록 좋음 · 단위 dB · 세로선 = 가장 가까운 문맥 영상을 그대로 복사한 결과</p></figcaption>
-  <ul class="legend" aria-label="범례">
-    <li><span class="dot dot--before dot--static" aria-hidden="true"></span>pretrained</li>
-    <li><span class="dot dot--after dot--static" aria-hidden="true"></span>fine-tuned (f2)</li>
-    <li><span class="legend__baseline" aria-hidden="true"></span>copy baseline</li>
-  </ul>
-  <ul class="dot-rows"><li class="dot-row">
-  <span class="dot-row__label">Blender 04</span>
-  <span class="dot-row__track" role="img" aria-label="Blender 04: pretrained 20.0 dB, fine-tuned 25.7 dB, copy baseline 21.9 dB">
-    <span class="dot-row__span" style="--from:0.3333;--to:0.8083"></span>
-    <span class="dot-row__baseline" style="--pos:0.4917"></span>
-    <span class="dot dot--before" style="--pos:0.3333"></span>
-    <span class="dot dot--after" style="--pos:0.8083"></span>
-  </span>
-  <span class="dot-row__value">25.7<span class="dot-row__base"> / 21.9</span></span>
-</li><li class="dot-row">
-  <span class="dot-row__label">Blender 06</span>
-  <span class="dot-row__track" role="img" aria-label="Blender 06: pretrained 20.7 dB, fine-tuned 24.6 dB, copy baseline 25.3 dB">
-    <span class="dot-row__span" style="--from:0.3917;--to:0.7167"></span>
-    <span class="dot-row__baseline" style="--pos:0.7750"></span>
-    <span class="dot dot--before" style="--pos:0.3917"></span>
-    <span class="dot dot--after" style="--pos:0.7167"></span>
-  </span>
-  <span class="dot-row__value">24.6<span class="dot-row__base"> / 25.3</span></span>
-</li><li class="dot-row">
-  <span class="dot-row__label">AVM-SLAM 3‑A (실제)</span>
-  <span class="dot-row__track" role="img" aria-label="AVM-SLAM 3‑A (실제): pretrained 21.2 dB, fine-tuned 22.4 dB, copy baseline 24.3 dB">
-    <span class="dot-row__span" style="--from:0.4333;--to:0.5333"></span>
-    <span class="dot-row__baseline" style="--pos:0.6917"></span>
-    <span class="dot dot--before" style="--pos:0.4333"></span>
-    <span class="dot dot--after" style="--pos:0.5333"></span>
-  </span>
-  <span class="dot-row__value">22.4<span class="dot-row__base"> / 24.3</span></span>
-</li></ul>
-  <div class="dot-axis" aria-hidden="true"><span class="dot-row__label"></span><span class="dot-axis__track"><span class="dot-axis__tick" style="--pos:0.0000">16</span><span class="dot-axis__tick" style="--pos:0.3333">20</span><span class="dot-axis__tick" style="--pos:0.6667">24</span><span class="dot-axis__tick" style="--pos:1.0000">28</span></span><span class="dot-row__value"></span></div>
-  <p class="chart__takeaway">합성 장면은 baseline에 근접하거나 넘었고, 실제 주차장 영상은 baseline보다 1.9 dB 낮다.</p>
-</figure></div></div></div>
+  <p class="chart__test-line">test <strong>8.9 %</strong> (오차 10 % 이내 픽셀 <strong>54.1 %</strong>)</p>
+  
+</figure></div></div>
+<div class="limits-box">
+  <h3 class="limits-box__title">한계: 주차장 fisheye 4대에서 거리가 맞지 않음</h3>
+  <ul class="limits-list"><li class="limits-item"><span>학습 후 같은 연석이 <strong>2.0 m</strong>에서 <strong>3.5 m</strong>로 멀어짐(양옆 fisheye 2대만 넣어도 같음)</span><button type="button" class="summary-line__btn" data-drawer="m-fig6" data-drawer-title="양옆 2대 입력 시 노란 연석 위치 변화">Figure</button></li><li class="limits-item"><span>fisheye 4대를 함께 넣으면 양옆 묶음과 앞·뒤 묶음이 같은 주차선을 <strong>0.5 m</strong> 떨어진 두 줄로 그림</span><button type="button" class="summary-line__btn" data-drawer="m-fig5" data-drawer-title="카메라 묶음별 AVM-SLAM top view 비교">Figure</button></li><li class="limits-item"><span>AVM-SLAM에는 정답 거리가 없어 어느 쪽이 실제 거리인지 모름</span></li><li class="limits-item"><span>KITTI-360 fisheye는 <strong>2.0 m</strong> 높이에서 수평으로, 주차장 차량 fisheye는 <strong>0.6–1.2 m</strong> 높이에서 <strong>20–40°</strong> 아래로 봄</span><button type="button" class="summary-line__btn" data-drawer="m-fig7" data-drawer-title="두 데이터의 fisheye 높이·기울기">Figure</button></li></ul>
+</div></div>
   </div>
 </section>
 <section class="section section--subtle" id="explorer" aria-labelledby="explorer-title">
   <div class="container">
     <p class="eyebrow">결과 비교기</p>
-    <h2 class="section__title" id="explorer-title">장면과 체크포인트를 골라 결과를 비교</h2>
-    <p class="section__lead">버튼을 누르면 그림과 지표가 바로 바뀐다. 시야각(θ) 구간별 수치로 어안 가장자리 성능을 따로 볼 수 있다. 없는 조합(실제 주차장의 GT depth 등)은 버튼이 꺼진다.</p>
+    <h2 class="section__title" id="explorer-title">AVM-SLAM top view 정지 화면 비교</h2>
+    
     <div class="section__body">
 <div class="explorer" data-explorer>
-  <script type="application/json" data-explorer-data>{"checkpoints": [{"id": "pre", "label": "pretrained (far 400)"}, {"id": "r1", "label": "r1 · AI Hub pinhole"}, {"id": "f1", "label": "f1 · fisheye FT"}, {"id": "f2", "label": "f2 · + appearance rand."}, {"id": "gt", "label": "GT-depth render (상한)"}], "scenes": [{"id": "blender04", "label": "Blender 04", "note": "학습 장면과 같은 지하주차장"}, {"id": "blender06", "label": "Blender 06", "note": "학습 제외 · 야외 경사"}, {"id": "avm3A", "label": "AVM-SLAM 3‑A", "note": "실제 주차장 · GT depth 없음"}], "runs": {"blender04:pre": {"img": "media/explorer/blender04_pre.jpg", "w": 768, "h": 576, "psnr": 17.9954, "psnr_copy": 21.9289, "psnr_0_45": 18.4646, "psnr_45_70": 17.9318, "psnr_70_90": 18.8683, "psnr_copy_0_45": 24.4075, "psnr_copy_45_70": 22.4831, "psnr_copy_70_90": 22.3287, "depth_absrel_median": 3.7615, "depth_within10": 0.0052, "depth_within10_0_45": 0.0, "depth_within10_45_70": 0.0, "depth_within10_70_90": 0.0114, "depth_pred_median": 12.4047, "depth_gt_median": 2.2744, "alpha_mean": 0.9949, "infer_ms_p50": 119.4, "cols": 4}, "blender04:r1": {"img": "media/explorer/blender04_r1.jpg", "w": 768, "h": 576, "psnr": 18.1858, "psnr_copy": 21.9289, "psnr_0_45": 18.6711, "psnr_45_70": 18.0176, "psnr_70_90": 19.1748, "psnr_copy_0_45": 24.4075, "psnr_copy_45_70": 22.4831, "psnr_copy_70_90": 22.3287, "depth_absrel_median": 1.059, "depth_within10": 0.0518, "depth_within10_0_45": 0.0, "depth_within10_45_70": 0.0535, "depth_within10_70_90": 0.1132, "depth_pred_median": 4.6188, "depth_gt_median": 2.2744, "alpha_mean": 0.9816, "infer_ms_p50": 123.9, "cols": 4}, "blender04:f1": {"img": "media/explorer/blender04_f1.jpg", "w": 768, "h": 576, "psnr": 25.9451, "psnr_copy": 21.9289, "psnr_0_45": 29.5211, "psnr_45_70": 26.3488, "psnr_70_90": 23.304, "psnr_copy_0_45": 24.4075, "psnr_copy_45_70": 22.4831, "psnr_copy_70_90": 22.3287, "depth_absrel_median": 0.0123, "depth_within10": 0.7955, "depth_within10_0_45": 0.9408, "depth_within10_45_70": 0.787, "depth_within10_70_90": 0.5765, "depth_pred_median": 2.4346, "depth_gt_median": 2.2297, "alpha_mean": 0.7864, "infer_ms_p50": 135.0, "cols": 4}, "blender04:f2": {"img": "media/explorer/blender04_f2.jpg", "w": 768, "h": 576, "psnr": 25.7119, "psnr_copy": 21.9289, "psnr_0_45": 29.2852, "psnr_45_70": 26.1002, "psnr_70_90": 22.996, "psnr_copy_0_45": 24.4075, "psnr_copy_45_70": 22.4831, "psnr_copy_70_90": 22.3287, "depth_absrel_median": 0.0132, "depth_within10": 0.7991, "depth_within10_0_45": 0.9486, "depth_within10_45_70": 0.7925, "depth_within10_70_90": 0.5702, "depth_pred_median": 2.2997, "depth_gt_median": 2.2495, "alpha_mean": 0.7941, "infer_ms_p50": 120.1, "cols": 4}, "blender04:gt": {"img": "media/explorer/blender04_gt.jpg", "w": 768, "h": 576, "psnr": 21.2535, "psnr_copy": 21.9289, "psnr_0_45": 22.0199, "psnr_45_70": 21.1995, "psnr_70_90": 20.8495, "psnr_copy_0_45": 24.4075, "psnr_copy_45_70": 22.4831, "psnr_copy_70_90": 22.3287, "depth_absrel_median": 0.0358, "depth_within10": 0.8305, "depth_within10_0_45": 0.9578, "depth_within10_45_70": 0.8385, "depth_within10_70_90": 0.7747, "depth_pred_median": 2.1737, "depth_gt_median": 2.2744, "alpha_mean": 0.9998, "infer_ms_p50": 105.3, "cols": 4}, "blender06:pre": {"img": "media/explorer/blender06_pre.jpg", "w": 768, "h": 576, "psnr": 20.4173, "psnr_copy": 25.2503, "psnr_0_45": 21.7603, "psnr_45_70": 20.104, "psnr_70_90": 19.3395, "psnr_copy_0_45": 29.6799, "psnr_copy_45_70": 24.7266, "psnr_copy_70_90": 24.1962, "depth_absrel_median": 3.6288, "depth_within10": 0.0037, "depth_within10_0_45": 0.0, "depth_within10_45_70": 0.0, "depth_within10_70_90": 0.0118, "depth_pred_median": 9.3875, "depth_gt_median": 1.9045, "alpha_mean": 0.9981, "infer_ms_p50": 118.6, "cols": 4}, "blender06:r1": {"img": "media/explorer/blender06_r1.jpg", "w": 768, "h": 576, "psnr": 19.9679, "psnr_copy": 25.2503, "psnr_0_45": 20.7221, "psnr_45_70": 20.1383, "psnr_70_90": 18.3114, "psnr_copy_0_45": 29.6799, "psnr_copy_45_70": 24.7266, "psnr_copy_70_90": 24.1962, "depth_absrel_median": 0.9836, "depth_within10": 0.0258, "depth_within10_0_45": 0.0027, "depth_within10_45_70": 0.0195, "depth_within10_70_90": 0.0823, "depth_pred_median": 4.0861, "depth_gt_median": 1.902, "alpha_mean": 0.9903, "infer_ms_p50": 122.7, "cols": 4}, "blender06:f1": {"img": "media/explorer/blender06_f1.jpg", "w": 768, "h": 576, "psnr": 23.8259, "psnr_copy": 25.2503, "psnr_0_45": 27.7179, "psnr_45_70": 24.1474, "psnr_70_90": 20.5248, "psnr_copy_0_45": 29.6799, "psnr_copy_45_70": 24.7266, "psnr_copy_70_90": 24.1962, "depth_absrel_median": 0.0237, "depth_within10": 0.9122, "depth_within10_0_45": 0.9686, "depth_within10_45_70": 0.9316, "depth_within10_70_90": 0.6706, "depth_pred_median": 1.8124, "depth_gt_median": 1.8621, "alpha_mean": 0.8047, "infer_ms_p50": 129.2, "cols": 4}, "blender06:f2": {"img": "media/explorer/blender06_f2.jpg", "w": 768, "h": 576, "psnr": 24.5596, "psnr_copy": 25.2503, "psnr_0_45": 28.0514, "psnr_45_70": 25.038, "psnr_70_90": 21.0201, "psnr_copy_0_45": 29.6799, "psnr_copy_45_70": 24.7266, "psnr_copy_70_90": 24.1962, "depth_absrel_median": 0.0123, "depth_within10": 0.9262, "depth_within10_0_45": 0.9747, "depth_within10_45_70": 0.9419, "depth_within10_70_90": 0.735, "depth_pred_median": 1.8332, "depth_gt_median": 1.8685, "alpha_mean": 0.7954, "infer_ms_p50": 120.1, "cols": 4}, "blender06:gt": {"img": "media/explorer/blender06_gt.jpg", "w": 768, "h": 576, "psnr": 18.3996, "psnr_copy": 25.2503, "psnr_0_45": 23.6493, "psnr_45_70": 17.6628, "psnr_70_90": 15.4926, "psnr_copy_0_45": 29.6799, "psnr_copy_45_70": 24.7266, "psnr_copy_70_90": 24.1962, "depth_absrel_median": 0.0393, "depth_within10": 0.7863, "depth_within10_0_45": 0.9169, "depth_within10_45_70": 0.82, "depth_within10_70_90": 0.3817, "depth_pred_median": 1.8065, "depth_gt_median": 1.9045, "alpha_mean": 0.8263, "infer_ms_p50": 41.6, "cols": 4}, "avm3A:pre": {"img": "media/explorer/avm3A_pre.jpg", "w": 576, "h": 576, "psnr": 19.9536, "psnr_copy": 24.2544, "psnr_0_45": 20.9682, "psnr_45_70": 19.5483, "psnr_70_90": 19.3285, "psnr_copy_0_45": 27.7387, "psnr_copy_45_70": 24.2064, "psnr_copy_70_90": 24.381, "depth_absrel_median": null, "depth_within10": null, "depth_within10_0_45": null, "depth_within10_45_70": null, "depth_within10_70_90": null, "depth_pred_median": null, "depth_gt_median": null, "alpha_mean": 0.9984, "infer_ms_p50": 118.1, "cols": 3}, "avm3A:r1": {"img": "media/explorer/avm3A_r1.jpg", "w": 576, "h": 576, "psnr": 20.8232, "psnr_copy": 24.2544, "psnr_0_45": 21.5595, "psnr_45_70": 20.6454, "psnr_70_90": 20.6255, "psnr_copy_0_45": 27.7387, "psnr_copy_45_70": 24.2064, "psnr_copy_70_90": 24.381, "depth_absrel_median": null, "depth_within10": null, "depth_within10_0_45": null, "depth_within10_45_70": null, "depth_within10_70_90": null, "depth_pred_median": null, "depth_gt_median": null, "alpha_mean": 0.9931, "infer_ms_p50": 129.6, "cols": 3}, "avm3A:f1": {"img": "media/explorer/avm3A_f1.jpg", "w": 576, "h": 576, "psnr": 21.9495, "psnr_copy": 24.2544, "psnr_0_45": 25.2756, "psnr_45_70": 22.2841, "psnr_70_90": 20.3494, "psnr_copy_0_45": 27.7387, "psnr_copy_45_70": 24.2064, "psnr_copy_70_90": 24.381, "depth_absrel_median": null, "depth_within10": null, "depth_within10_0_45": null, "depth_within10_45_70": null, "depth_within10_70_90": null, "depth_pred_median": null, "depth_gt_median": null, "alpha_mean": 0.8594, "infer_ms_p50": 127.4, "cols": 3}, "avm3A:f2": {"img": "media/explorer/avm3A_f2.jpg", "w": 576, "h": 576, "psnr": 22.3704, "psnr_copy": 24.2544, "psnr_0_45": 25.6335, "psnr_45_70": 22.784, "psnr_70_90": 20.5762, "psnr_copy_0_45": 27.7387, "psnr_copy_45_70": 24.2064, "psnr_copy_70_90": 24.381, "depth_absrel_median": null, "depth_within10": null, "depth_within10_0_45": null, "depth_within10_45_70": null, "depth_within10_70_90": null, "depth_pred_median": null, "depth_gt_median": null, "alpha_mean": 0.86, "infer_ms_p50": 120.2, "cols": 3}}}</script>
+  <script type="application/json" data-explorer-data>{"default_model": "after", "default_input": "all4", "models": [{"id": "before", "label": "학습 전"}, {"id": "after", "label": "학습 후"}], "inputs": [{"id": "all4", "label": "fisheye 4대"}, {"id": "side2", "label": "양옆 2대만"}], "runs": {"before:all4": {"img": "media/avm_tv_before_all4.jpg", "w": 980, "h": 420, "alt": "KITTI-360 학습 전 모델에 AVM-SLAM fisheye 4대를 넣은 입력 영상과 top view 정지 화면", "caption": "학습 전 · fisheye 4대. 주차선과 노란 연석이 흐리게 번짐."}, "before:side2": {"img": "media/avm_tv_before_side2.jpg", "w": 980, "h": 420, "alt": "KITTI-360 학습 전 모델에 AVM-SLAM 양옆 fisheye 2대만 넣은 입력 영상과 top view 정지 화면", "caption": "학습 전 · 양옆 2대만. 차 중심에서 노란 연석까지 2.0 m 위치에 그려짐."}, "after:all4": {"img": "media/avm_tv_d2_384_all4.jpg", "w": 980, "h": 420, "alt": "KITTI-360 학습 후 모델에 AVM-SLAM fisheye 4대를 넣은 입력 영상과 top view 정지 화면", "caption": "학습 후 · fisheye 4대. 주차선은 또렷하지만 4대를 합치면 같은 선·벽이 여러 겹으로 그려짐."}, "after:side2": {"img": "media/avm_tv_d2_384_side2.jpg", "w": 980, "h": 420, "alt": "KITTI-360 학습 후 모델에 AVM-SLAM 양옆 fisheye 2대만 넣은 입력 영상과 top view 정지 화면", "caption": "학습 후 · 양옆 2대만. 주차선이 한 줄로 나오며 노란 연석은 차 중심에서 3.5 m 위치에 그려짐."}}}</script>
   <div class="explorer__controls">
-    <div class="seg" role="group" aria-label="장면"><button type="button" class="seg__item" data-ex-scene="blender04" aria-pressed="false">Blender 04<span><span class="visually-hidden">, </span>학습 장면과 같은 지하주차장</span></button><button type="button" class="seg__item" data-ex-scene="blender06" aria-pressed="true">Blender 06<span><span class="visually-hidden">, </span>학습 제외 · 야외 경사</span></button><button type="button" class="seg__item" data-ex-scene="avm3A" aria-pressed="false">AVM-SLAM 3‑A<span><span class="visually-hidden">, </span>실제 주차장 · GT depth 없음</span></button></div>
-    <div class="seg seg--wrap" role="group" aria-label="체크포인트"><button type="button" class="seg__item seg__item--sm" data-ex-ck="pre" aria-pressed="false">pretrained (far 400)</button><button type="button" class="seg__item seg__item--sm" data-ex-ck="r1" aria-pressed="false">r1 · AI Hub pinhole</button><button type="button" class="seg__item seg__item--sm" data-ex-ck="f1" aria-pressed="false">f1 · fisheye FT</button><button type="button" class="seg__item seg__item--sm" data-ex-ck="f2" aria-pressed="true">f2 · + appearance rand.</button><button type="button" class="seg__item seg__item--sm" data-ex-ck="gt" aria-pressed="false">GT-depth render (상한)</button></div>
+    <div class="seg seg--wrap" role="group" aria-label="모델"><button type="button" class="seg__item" data-ex-model="before" aria-pressed="false">학습 전</button><button type="button" class="seg__item" data-ex-model="after" aria-pressed="true">학습 후</button></div>
+    <div class="seg" role="group" aria-label="입력 카메라"><button type="button" class="seg__item seg__item--sm" data-ex-input="all4" aria-pressed="true">fisheye 4대</button><button type="button" class="seg__item seg__item--sm" data-ex-input="side2" aria-pressed="false">양옆 2대만</button></div>
   </div>
-  <div class="explorer__body">
+  <div class="explorer__body explorer__body--single">
     <figure class="explorer__figure">
-      <ol class="col-heads" aria-hidden="true" data-ex-cols><li>입력 영상</li><li>render</li><li>render depth</li><li>GT depth</li></ol>
+      <ol class="col-heads col-heads--2" aria-hidden="true"><li>입력 fisheye 4장</li><li>예측 top view</li></ol>
       <button type="button" class="zoom" data-zoom aria-label="결과 그림 크게 보기">
-        <img class="media-frame" src="media/explorer/blender06_f2.jpg" width="768" height="576" alt="선택한 장면과 체크포인트의 결과 격자" data-ex-img>
+        <img class="media-frame" src="media/avm_tv_d2_384_all4.jpg" width="980" height="420" alt="KITTI-360 학습 후 모델에 AVM-SLAM fisheye 4대를 넣은 입력 영상과 top view 정지 화면" data-ex-img>
       </button>
-      <figcaption class="figure__caption">행: 카메라 4대. 그림은 eval clip 1개, 숫자는 12개 중앙값.</figcaption>
+      <figcaption class="figure__caption"><span data-ex-caption>학습 후 · fisheye 4대. 주차선은 또렷하지만 4대를 합치면 같은 선·벽이 여러 겹으로 그려짐.</span> <span class="figure__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</span></figcaption>
     </figure>
     <p class="visually-hidden" aria-live="polite" data-ex-live></p>
-    <div class="explorer__stats" data-ex-stats></div>
   </div>
 </div></div>
   </div>
@@ -481,178 +344,166 @@
 <section class="section" id="media" aria-labelledby="media-title">
   <div class="container">
     <p class="eyebrow">결과 자료</p>
-    <h2 class="section__title" id="media-title">단계별 결과 영상과 그림</h2>
-    <p class="section__lead">영상은 화면에 들어오면 소리 없이 반복 재생한다. 움직임 줄이기 설정을 켜 두면 자동 재생하지 않는다.</p>
-    <div class="section__body"><div class="chips" role="group" aria-label="단계로 거르기" data-filter-group="media"><button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button><button type="button" class="chip" data-filter="P0" aria-pressed="false">P0 합성 데이터셋 구축</button><button type="button" class="chip" data-filter="P1" aria-pressed="false">P1 On-the-fly Gaussian Splatting 적용</button><button type="button" class="chip" data-filter="P2" aria-pressed="false">P2 ground canvas와 장애물 분리</button><button type="button" class="chip" data-filter="P3" aria-pressed="false">P3 실제 주차장 하이브리드(ghv)</button><button type="button" class="chip" data-filter="P4" aria-pressed="false">P4 STORM 어안 적용</button></div><p class="filter-status" aria-live="polite" data-filter-status="media"></p><div class="media-groups" data-filter-target="media"><section class="media-group" data-phase="P0" aria-labelledby="mg-P0"><h3 class="media-group__title" id="mg-P0"><span>P0</span>합성 데이터셋 구축</h3><div class="media-grid">
-<article class="media-card" id="m-dataset_gt_bev">
-  <div class="media-card__visual"><video class="media-frame" src="media/dataset_gt_bev.mp4" poster="media/dataset_gt_bev.jpg" aria-label="합성 주차장 6개 장면에서 흰 자차가 주차하는 모습을 위에서 본 GT 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
+    <h2 class="section__title" id="media-title">그림과 영상</h2>
+    
+    <div class="section__body"><div data-tabs><div class="tabs" role="tablist" aria-label="결과 자료 분류"><button type="button" class="tab" role="tab" id="mtab-figs" aria-controls="mpanel-figs" aria-selected="true">그림 (3)</button><button type="button" class="tab" role="tab" id="mtab-videos" aria-controls="mpanel-videos" aria-selected="false">top view 영상 (4)</button><button type="button" class="tab" role="tab" id="mtab-p3" aria-controls="mpanel-p3" aria-selected="false">P3 실제 주차장 (3)</button></div><div class="tab-panel" role="tabpanel" id="mpanel-figs" aria-labelledby="mtab-figs"><div class="media-stack">
+<article class="media-card media-card--wide" id="m-fig4">
+  <div class="media-card__visual"><div class="compare-panel"><div class="compare-panel__aside"><p class="compare-panel__label">입력: fisheye 4대 (앞·뒤·왼쪽·오른쪽)</p><a class="media-link" href="media/fig4_inputs.jpg" aria-label="입력: fisheye 4대 (앞·뒤·왼쪽·오른쪽): 원본 크기로 열기"><img class="media-frame" src="media/fig4_inputs.jpg" width="560" height="420" alt="AVM-SLAM 지하주차장 fisheye 4대 입력 영상" loading="lazy" decoding="async"></a></div><div class="compare-panel__main"><p class="compare-panel__label">top view 비교 (위쪽 = 차 앞)</p>
+<div class="compare" data-compare style="--pos:50%">
+  <img class="compare__img" src="media/fig4_before.jpg" width="420" height="420" alt="KITTI-360 학습 전 모델의 AVM-SLAM top view. 주차선과 노란 연석이 흐리게 번짐." loading="lazy" decoding="async">
+  <div class="compare__top"><img class="compare__img" src="media/fig4_after.jpg" width="420" height="420" alt="KITTI-360 학습 후 모델의 AVM-SLAM top view. 선은 또렷하지만 같은 선·벽이 여러 겹으로 그려짐." loading="lazy" decoding="async"></div>
+  <span class="compare__tag compare__tag--start">학습 전</span>
+  <span class="compare__tag compare__tag--end">학습 후</span>
+  <span class="compare__handle" aria-hidden="true"></span>
+  <label class="visually-hidden" for="cmp-fig4">두 화면 경계 위치</label>
+  <input id="cmp-fig4" class="compare__range" type="range" min="0" max="100" value="50" data-compare-range>
+</div></div></div></div>
   <div class="media-card__text">
     
-    <h3 class="media-card__title">GT top view 6장면</h3>
-    <p class="media-card__caption">Blender 정사영으로 render한 자차 중심 탑뷰. 프레임 번호가 어안 영상과 1:1로 맞음.</p>
-    <p class="media-card__source">출처: 합성 데이터 · 자체 제작</p>
+    <h3 class="media-card__title">AVM-SLAM 입력 4장과 KITTI-360 학습 전후 top view</h3>
+    <p class="media-card__caption">학습 전은 주차선과 노란 연석이 흐리게 번지고, 학습 후는 선이 또렷하지만 4대를 합치면 같은 선·벽이 여러 겹으로 그려짐.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
   </div>
 </article>
-<article class="media-card" id="m-dataset_scenes">
-  <div class="media-card__visual"><a class="media-link" href="media/dataset_scenes.jpg" aria-label="장면 구성과 주행 경로: 원본 크기로 열기"><img class="media-frame" src="media/dataset_scenes.jpg" alt="6개 장면의 주차장 평면도와 자차 주행 경로" loading="lazy" decoding="async"></a></div>
+<article class="media-card media-card--wide" id="m-fig5">
+  <div class="media-card__visual"><div class="quad-zoom"><div class="quad-zoom__item"><div class="quad-zoom__head"><span>1. 양옆 2대만</span><span class="quad-zoom__verdict">선 한 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_side_full.jpg" aria-label="양옆 2대만 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_side_full.jpg" width="420" height="420" alt="양옆 2대만 입력한 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_side_zoom.jpg" aria-label="양옆 2대만 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_side_zoom.jpg" width="420" height="420" alt="양옆 2대만 입력한 top view의 왼쪽 뒤 확대: 흰 주차선 한 줄" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div><div class="quad-zoom__item"><div class="quad-zoom__head"><span>2. 앞·뒤 2대만</span><span class="quad-zoom__verdict">선 한 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_fb_full.jpg" aria-label="앞·뒤 2대만 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_fb_full.jpg" width="420" height="420" alt="앞·뒤 2대만 입력한 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_fb_zoom.jpg" aria-label="앞·뒤 2대만 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_fb_zoom.jpg" width="420" height="420" alt="앞·뒤 2대만 입력한 top view의 왼쪽 뒤 확대: 흰 주차선 한 줄" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div><div class="quad-zoom__item"><div class="quad-zoom__head"><span>3. 4대를 한 번에</span><span class="quad-zoom__verdict quad-zoom__verdict--warn">선 두 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_all4_full.jpg" aria-label="4대를 한 번에 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_all4_full.jpg" width="420" height="420" alt="4대를 한 번에 입력한 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_all4_zoom.jpg" aria-label="4대를 한 번에 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_all4_zoom.jpg" width="420" height="420" alt="4대를 한 번에 입력한 top view의 왼쪽 뒤 확대: 흰 주차선 두 줄" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div><div class="quad-zoom__item"><div class="quad-zoom__head"><span>4. 2대씩 따로 예측해 합침</span><span class="quad-zoom__verdict quad-zoom__verdict--warn">똑같이 두 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_split_full.jpg" aria-label="2대씩 따로 예측해 합침 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_split_full.jpg" width="420" height="420" alt="2대씩 따로 예측해 합친 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_split_zoom.jpg" aria-label="2대씩 따로 예측해 합침 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_split_zoom.jpg" width="420" height="420" alt="2대씩 따로 예측해 합친 top view의 왼쪽 뒤 확대: 흰 주차선 두 줄" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div></div></div>
   <div class="media-card__text">
     
-    <h3 class="media-card__title">장면 구성과 주행 경로</h3>
-    <p class="media-card__caption">6장면의 주차칸·기둥 배치와 자차 경로(빨강). 경로는 기둥 충돌 검사를 거쳐 생성함.</p>
-    <p class="media-card__source">출처: 합성 데이터 · 자체 제작</p>
-  </div>
-</article></div></section><section class="media-group" data-phase="P1" aria-labelledby="mg-P1"><h3 class="media-group__title" id="mg-P1"><span>P1</span>On-the-fly Gaussian Splatting 적용</h3><div class="media-grid">
-<article class="media-card" id="m-otf_compare_s01">
-  <div class="media-card__visual"><video class="media-frame" src="media/otf_compare_s01.mp4" poster="media/otf_compare_s01.jpg" aria-label="Blender 01에서 AVM, Gaussian 지도 세 가지, GT top view를 격자로 비교한 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
-  <div class="media-card__text">
-    
-    <h3 class="media-card__title">AVM·Gaussian 지도·GT</h3>
-    <p class="media-card__caption">1 AVM, 2 지도만, 3 지도 + 마스크, 4 전체 Gaussian, 5 GT. 학습에 쓰지 않은 프레임, 추정 자세 사용.</p>
-    <p class="media-card__source">출처: 합성 데이터 · 자체 실험</p>
-  </div>
-</article></div></section><section class="media-group" data-phase="P2" aria-labelledby="mg-P2"><h3 class="media-group__title" id="mg-P2"><span>P2</span>ground canvas와 장애물 분리</h3><div class="media-grid">
-<article class="media-card media-card--wide" id="m-ipm_canvas_s04">
-  <div class="media-card__visual"><video class="media-frame" src="media/ipm_canvas_s04.mp4" poster="media/ipm_canvas_s04.jpg" aria-label="평행주차 장면에서 GT, AVM, 두 가지 ground canvas를 나란히 놓은 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
-  <div class="media-card__text">
-    
-    <h3 class="media-card__title">ground canvas 누적</h3>
-    <p class="media-card__caption">왼쪽부터 GT, AVM, GT 자세 캔버스, 추정 자세 캔버스. Blender 04, 실시간 속도.</p>
-    <p class="media-card__source">출처: 합성 데이터 · 자체 실험</p>
+    <h3 class="media-card__title">카메라 묶음별 AVM-SLAM top view 비교</h3>
+    <p class="media-card__caption">점선 칸은 차 왼쪽 뒤(뒤 카메라와 왼쪽 카메라가 함께 보는 바닥). 양옆 2대만 또는 앞·뒤 2대만 넣으면 주차선이 한 줄, 4대를 합치면 같은 흰 선이 0.5 m 떨어진 두 줄로 그려짐.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
   </div>
 </article>
-<article class="media-card media-card--wide" id="m-obstacle_s04">
-  <div class="media-card__visual"><video class="media-frame" src="media/obstacle_s04.mp4" poster="media/obstacle_s04.jpg" aria-label="평행주차 장면에서 non-ground 픽셀을 빼고 누적한 ground canvas 비교 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
+<article class="media-card media-card--wide" id="m-fig6">
+  <div class="media-card__visual"><div class="compare-panel compare-panel--solo"><div class="compare-panel__main"><p class="compare-panel__label">양옆 2대만 입력 · 흰 점선 = 차 중심, 노란 점선 = 노란 연석</p>
+<div class="compare" data-compare style="--pos:50%">
+  <img class="compare__img" src="media/fig6_curb_before.jpg" width="420" height="420" alt="KITTI-360 학습 전 양옆 2대 top view. 차 중심에서 노란 연석까지 2.0 m." loading="lazy" decoding="async">
+  <div class="compare__top"><img class="compare__img" src="media/fig6_curb_after.jpg" width="420" height="420" alt="KITTI-360 학습 후 양옆 2대 top view. 차 중심에서 노란 연석까지 3.5 m." loading="lazy" decoding="async"></div>
+  <span class="compare__tag compare__tag--start">학습 전 · 2.0 m</span>
+  <span class="compare__tag compare__tag--end">학습 후 · 3.5 m</span>
+  <span class="compare__handle" aria-hidden="true"></span>
+  <label class="visually-hidden" for="cmp-fig6">두 화면 경계 위치</label>
+  <input id="cmp-fig6" class="compare__range" type="range" min="0" max="100" value="50" data-compare-range>
+</div></div></div></div>
   <div class="media-card__text">
     
-    <h3 class="media-card__title">non-ground 픽셀을 뺀 캔버스</h3>
-    <p class="media-card__caption">왼쪽부터 GT, AVM, 전체 픽셀 캔버스, ground-aligned 픽셀만 누적한 캔버스. Blender 04.</p>
-    <p class="media-card__source">출처: 합성 데이터 · 자체 실험</p>
+    <h3 class="media-card__title">양옆 2대 입력 시 노란 연석 위치 변화</h3>
+    <p class="media-card__caption">같은 순간 양옆 2대만 입력한 top view. 차 중심에서 노란 연석까지 거리가 학습 전 2.0 m에서 학습 후 3.5 m(1.7배)로 달라짐. 정답 거리가 없어 실제 거리 확인 불가.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
   </div>
-</article></div></section><section class="media-group" data-phase="P3" aria-labelledby="mg-P3"><h3 class="media-group__title" id="mg-P3"><span>P3</span>실제 주차장 하이브리드(ghv)</h3><div class="media-grid">
+</article></div></div><div class="tab-panel" role="tabpanel" id="mpanel-videos" aria-labelledby="mtab-videos"><div class="media-stack">
+<article class="media-card" id="m-vid_before_all4">
+  <div class="media-card__visual"><video class="media-frame" src="media/avm_tv_before_all4.mp4" poster="media/avm_tv_before_all4.jpg" aria-label="KITTI-360 학습 전 모델에 fisheye 4대를 넣은 주행 top view 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
+  <div class="media-card__text">
+    
+    <h3 class="media-card__title">학습 전 · fisheye 4대</h3>
+    <p class="media-card__caption">왼쪽 AVM-SLAM 입력 fisheye 4장, 오른쪽 학습 전 모델 top view. 주차선과 노란 연석이 흐리게 번짐.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
+  </div>
+</article>
+<article class="media-card" id="m-vid_before_side2">
+  <div class="media-card__visual"><video class="media-frame" src="media/avm_tv_before_side2.mp4" poster="media/avm_tv_before_side2.jpg" aria-label="KITTI-360 학습 전 모델에 양옆 2대만 넣은 주행 top view 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
+  <div class="media-card__text">
+    
+    <h3 class="media-card__title">학습 전 · 양옆 2대만</h3>
+    <p class="media-card__caption">양옆 카메라 2대만 입력한 학습 전 top view. 연석이 차 중심에서 2.0 m 위치에 그려짐.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
+  </div>
+</article>
+<article class="media-card" id="m-vid_d2_all4">
+  <div class="media-card__visual"><video class="media-frame" src="media/avm_tv_d2_384_all4.mp4" poster="media/avm_tv_d2_384_all4.jpg" aria-label="KITTI-360 학습 후 모델에 fisheye 4대를 넣은 주행 top view 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
+  <div class="media-card__text">
+    
+    <h3 class="media-card__title">학습 후 · fisheye 4대</h3>
+    <p class="media-card__caption">KITTI-360 학습 후 모델의 4대 입력 top view. 선은 또렷하나 앞·뒤와 양옆 묶음의 거리가 어긋나 겹쳐 보임.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
+  </div>
+</article>
+<article class="media-card" id="m-vid_d2_side2">
+  <div class="media-card__visual"><video class="media-frame" src="media/avm_tv_d2_384_side2.mp4" poster="media/avm_tv_d2_384_side2.jpg" aria-label="KITTI-360 학습 후 모델에 양옆 2대만 넣은 주행 top view 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
+  <div class="media-card__text">
+    
+    <h3 class="media-card__title">학습 후 · 양옆 2대만</h3>
+    <p class="media-card__caption">KITTI-360 학습 후 모델에 양옆 2대만 입력한 top view. 주차선이 한 줄로 정렬되며 연석은 3.5 m 위치에 그려짐.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
+  </div>
+</article></div></div><div class="tab-panel" role="tabpanel" id="mpanel-p3" aria-labelledby="mtab-p3"><div class="media-stack">
 <article class="media-card" id="m-real_avm_vs_ours">
-  <div class="media-card__visual"><div class="pair"><figure class="pair__cell"><img class="media-frame" src="media/real_avm_660.jpg" alt="실제 실내 주차장 AVM. 주차된 차가 바닥에 길게 늘어져 있다." loading="lazy" decoding="async"><figcaption class="pair__label">AVM</figcaption></figure><figure class="pair__cell"><img class="media-frame" src="media/real_ours_660.jpg" alt="같은 시점의 바닥 지도. 늘어진 차가 사라지고 차 점유 영역이 보라색으로 표시된다." loading="lazy" decoding="async"><figcaption class="pair__label">바닥 지도 + 장애물 영역</figcaption></figure></div></div>
+  <div class="media-card__visual"><div class="pair"><figure class="pair__cell"><img class="media-frame" src="media/real_avm_660.jpg" width="700" height="844" alt="실제 실내 주차장 GT AVM. 주차된 차가 바닥에 길게 늘어져 보임." loading="lazy" decoding="async"><figcaption class="pair__label">GT AVM</figcaption></figure><figure class="pair__cell"><img class="media-frame" src="media/real_ours_660.jpg" width="700" height="844" alt="같은 시점의 바닥 지도. 늘어진 차가 사라지고 차 점유 영역이 보라색으로 표시됨." loading="lazy" decoding="async"><figcaption class="pair__label">바닥 지도 + 장애물 영역</figcaption></figure></div></div>
   <div class="media-card__text">
     
-    <h3 class="media-card__title">같은 시점의 AVM과 바닥 지도</h3>
-    <p class="media-card__caption">보라 = 장애물(차·기둥) 점유 영역. 해당 시점까지 입력된 영상만 사용함(프레임 660).</p>
-    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 data3 (Li et al., IROS 2024)</p>
+    <h3 class="media-card__title">같은 시점의 GT AVM과 바닥 지도</h3>
+    <p class="media-card__caption">보라 = 장애물(차·기둥) 점유 영역. 해당 시점까지 입력된 영상만 사용함.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
   </div>
 </article>
 <article class="media-card media-card--wide" id="m-ghv_map_grow">
-  <div class="media-card__visual"><video class="media-frame" src="media/ghv_map_grow.mp4" poster="media/ghv_map_grow.jpg" aria-label="실제 주차장 통로를 지나며 양쪽 주차칸 바닥이 채워지는 탑뷰 지도 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
+  <div class="media-card__visual"><video class="media-frame" src="media/ghv_map_grow.mp4" poster="media/ghv_map_grow.jpg" aria-label="실제 주차장 통로를 지나며 양쪽 주차칸 바닥이 채워지는 top view 지도 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
   <div class="media-card__text">
     
     <h3 class="media-card__title">30초 주행 동안 누적되는 바닥 지도</h3>
-    <p class="media-card__caption">노랑 = 주행 경로, 보라 = 장애물 점유 영역, 회색 = 미관측 영역. 프레임 600–900.</p>
-    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 data3 (Li et al., IROS 2024)</p>
+    <p class="media-card__caption">노랑 = 주행 경로, 보라 = 장애물 점유 영역, 회색 = 미관측 영역.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
   </div>
 </article>
 <article class="media-card" id="m-ghv_rgb_3A">
-  <div class="media-card__visual"><video class="media-frame" src="media/ghv_rgb_3A.mp4" poster="media/ghv_rgb_3A.jpg" aria-label="실제 주차장 평가 구간에서 자차 주변 RGB 탑뷰가 갱신되는 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
+  <div class="media-card__visual"><video class="media-frame" src="media/ghv_rgb_3A.mp4" poster="media/ghv_rgb_3A.jpg" aria-label="실제 주차장 주행 구간에서 자차 주변 RGB top view가 갱신되는 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
   <div class="media-card__text">
     
-    <h3 class="media-card__title">RGB 탑뷰(Gaussian 없음)</h3>
-    <p class="media-card__caption">평가 구간 3‑A. 바닥은 누적 RGB, 장애물 영역은 윤곽선. 화살표 = 자차.</p>
+    <h3 class="media-card__title">RGB top view(Gaussian 없음)</h3>
+    <p class="media-card__caption">실제 주차장 주행 구간. 바닥은 누적 RGB, 장애물 영역은 윤곽선, 화살표 = 자차.</p>
     <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
   </div>
-</article></div></section><section class="media-group" data-phase="P4" aria-labelledby="mg-P4"><h3 class="media-group__title" id="mg-P4"><span>P4</span>STORM 어안 적용</h3><div class="media-grid">
-<article class="media-card" id="m-storm_before_after">
-  <div class="media-card__visual"><a class="media-link" href="media/storm_before_after.jpg" aria-label="fine-tuning 전후: render와 depth: 원본 크기로 열기"><img class="media-frame" src="media/storm_before_after.jpg" alt="어안 입력 영상 1장과 fine-tuning 전후의 render, 각각의 depth map" loading="lazy" decoding="async"></a></div>
-  <div class="media-card__text">
-    
-    <h3 class="media-card__title">fine-tuning 전후: render와 depth</h3>
-    <p class="media-card__caption">위는 render, 아래는 depth map(파랑 가까움 → 빨강 멂). fine-tuning 전에는 바닥까지 멀게 추정함.</p>
-    <p class="media-card__source">출처: 합성 데이터 · 자체 실험</p>
-  </div>
-</article>
-<article class="media-card" id="m-storm_b06_f1_f2">
-  <div class="media-card__visual"><a class="media-link" href="media/storm_b06_f1_f2.jpg" aria-label="학습에서 뺀 장면: f1 대 f2: 원본 크기로 열기"><img class="media-frame" src="media/storm_b06_f1_f2.jpg" alt="야외 경사 장면에서 입력 어안 영상, f1·f2 render, f1·f2 predicted depth, GT depth를 카메라별로 비교한 격자" loading="lazy" decoding="async"></a></div>
-  <div class="media-card__text">
-    
-    <h3 class="media-card__title">학습에서 뺀 장면: f1 대 f2</h3>
-    <p class="media-card__caption">Blender 06 야외 경사. depth AbsRel 0.024 → 0.012, PSNR 23.8 → 24.6 dB.</p>
-    <p class="media-card__source">출처: 합성 데이터 · 자체 실험</p>
-  </div>
-</article>
-<article class="media-card" id="m-storm_avm3A_f1_f2">
-  <div class="media-card__visual"><a class="media-link" href="media/storm_avm3A_f1_f2.jpg" aria-label="실제 주차장 영상: f1 대 f2: 원본 크기로 열기"><img class="media-frame" src="media/storm_avm3A_f1_f2.jpg" alt="실제 주차장 어안 4대 영상과 f1·f2 render, depth map 비교 격자" loading="lazy" decoding="async"></a></div>
-  <div class="media-card__text">
-    
-    <h3 class="media-card__title">실제 주차장 영상: f1 대 f2</h3>
-    <p class="media-card__caption">PSNR 22.0 → 22.4 dB, 12클립 중 11개에서 f2가 높음. GT depth는 없음.</p>
-    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
-  </div>
-</article>
-<article class="media-card" id="m-storm_b04_before_f1">
-  <div class="media-card__visual"><a class="media-link" href="media/storm_b04_before_f1.jpg" aria-label="같은 지하주차장: fine-tuning 전 대 f1: 원본 크기로 열기"><img class="media-frame" src="media/storm_b04_before_f1.jpg" alt="지하주차장 장면에서 fine-tuning 전과 f1의 render·depth를 GT와 비교한 격자" loading="lazy" decoding="async"></a></div>
-  <div class="media-card__text">
-    
-    <h3 class="media-card__title">같은 지하주차장: fine-tuning 전 대 f1</h3>
-    <p class="media-card__caption">Blender 04. depth AbsRel 0.211 → 0.012, GT depth 10 % 이내 픽셀 24 → 80 %.</p>
-    <p class="media-card__source">출처: 합성 데이터 · 자체 실험</p>
-  </div>
-</article></div></section></div></div>
+</article></div></div></div></div>
   </div>
 </section>
-<section class="section section--subtle" id="data" aria-labelledby="data-title">
+<section class="section section--subtle" id="data-refs" aria-labelledby="data-refs-title">
   <div class="container">
-    <p class="eyebrow">데이터</p>
-    <h2 class="section__title" id="data-title">사용 데이터와 다음 작업</h2>
+    <p class="eyebrow">데이터 · 레퍼런스</p>
+    <h2 class="section__title" id="data-refs-title">데이터셋과 관련 연구</h2>
     
-    <div class="section__body"><ul class="rows"><li class="row">
+    <div class="section__body"><div data-tabs><div class="tabs" role="tablist" aria-label="데이터와 레퍼런스"><button type="button" class="tab" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="true">데이터</button><button type="button" class="tab" role="tab" id="tab-refs" aria-controls="panel-refs" aria-selected="false">레퍼런스 (28)</button></div><div class="tab-panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data"><ul class="rows"><li class="row">
   <div class="row__main">
-    <h3 class="row__title">Blender 합성 6장면</h3>
-    <p class="row__meta">합성 · 어안 4대 · equisolid 192° · GT pose·depth·top view</p>
-    <p class="row__desc">단계별 GT 확인과 fisheye fine-tuning에 사용함</p>
+    <h3 class="row__title">KITTI-360</h3>
+    <p class="row__meta">실외 도로 · 지붕 위 양옆 180° fisheye 2대 + LiDAR</p>
+    <p class="row__desc">주행 단위로 train 2개 · val 1개 · test 1개로 나눔. 미세조정 학습 전용</p>
   </div>
-  <div class="row__side"><span class="badge badge--done">사용 중</span></div>
+  <div class="row__side"><span class="badge badge--done">train / val / test</span></div>
 </li><li class="row">
   <div class="row__main">
     <h3 class="row__title">AVM-SLAM</h3>
-    <p class="row__meta">실제 실내 주차장 · 어안 4대 + 바퀴 속도 + IMU · GT depth 없음</p>
-    <p class="row__desc">실제 주차장 영상 평가(3‑A, 4‑B, 2‑T)와 5단계 학습에 사용함</p>
+    <p class="row__meta">실내 지하주차장 · 차체 앞·뒤·양옆 fisheye 4대 + 바퀴 속도 + IMU · GT depth 없음 (fisheye = GT view, 제공 AVM = GT AVM)</p>
+    <p class="row__desc">실제 주차장 top view test 전용. 학습에는 쓰지 않음</p>
   </div>
-  <div class="row__side"><span class="badge badge--done">사용 중</span></div>
-</li><li class="row">
-  <div class="row__main">
-    <h3 class="row__title">AI Hub 실내 자율주차</h3>
-    <p class="row__meta">실제 실내 주차장 · 전방 핀홀 1대 + LiDAR · LiDAR depth·GT pose</p>
-    <p class="row__desc">실제 장면 외관 보조용. 핀홀 학습 결과는 어안 depth 추정으로 전이되지 않음</p>
-  </div>
-  <div class="row__side"><span class="badge badge--hold">보조</span></div>
-</li><li class="row">
-  <div class="row__main">
-    <h3 class="row__title">FB-SSEM</h3>
-    <p class="row__meta">합성(Unity) 주차장 · 어안 4대 · Mei 렌즈 · 자세·탑뷰 분할·높이</p>
-    <p class="row__desc">어안 4대 photometric loss 학습 후보. 전·후방 카메라 보정값을 고쳐야 함</p>
-  </div>
-  <div class="row__side"><span class="badge badge--hold">검토</span></div>
-</li></ul>
-<div class="two-col">
-  <div class="panel"><h3 class="panel__title">다음 작업</h3><ol class="tasks"><li class="task"><span class="task__n" aria-hidden="true">1</span><div><h3 class="task__title">탑뷰 render</h3><p class="task__detail">Gaussian을 목표 시각으로 모아 정사영 render함. 카메라 평균 색 보정을 적용하고 바닥 5 cm 아래 Gaussian을 제거함</p></div></li><li class="task"><span class="task__n" aria-hidden="true">2</span><div><h3 class="task__title">AVM·ghv·STORM 비교</h3><p class="task__detail">같은 장면·같은 시점의 탑뷰 세 가지를 나란히 놓고, 주차차가 덩어리가 아닌 윤곽으로 나오는지 확인함</p></div></li><li class="task"><span class="task__n" aria-hidden="true">3</span><div><h3 class="task__title">실데이터 self-supervised learning</h3><p class="task__detail">AVM-SLAM photometric loss에 parallax depth·바닥 높이 제약을 더해 metric scale을 고정함</p></div></li><li class="task"><span class="task__n" aria-hidden="true">4</span><div><h3 class="task__title">전체 처리 시간</h3><p class="task__detail">영상 읽기부터 탑뷰 render까지 RTX 4070 Ti 단독으로 측정해 ghv 1,521 ms와 비교함</p></div></li></ol></div>
-  <div class="panel panel--muted"><h3 class="panel__title">위험 요소</h3><ul class="bullets"><li>학습 데이터가 적음(Blender 6장면, 실제 주차장 녹화 4건). 같은 건물 장면은 일반화 근거로 약함</li><li>실제 주차장 영상에는 GT depth가 없어 간접 지표와 render 비교에 의존함</li><li>어안 시야각 90° 이상 영역은 render loss이 없어 다른 카메라 render로만 학습됨</li><li>설정당 학습 실행이 1회(seed 0)라 실행 간 변동 폭을 확인하지 못함</li></ul></div>
-</div></div>
-  </div>
-</section>
-<section class="section" id="refs" aria-labelledby="refs-title">
-  <div class="container">
-    <p class="eyebrow">레퍼런스</p>
-    <h2 class="section__title" id="refs-title">관련 연구와 데이터셋</h2>
+  <div class="row__side"><span class="badge badge--active">test 전용</span></div>
+</li></ul><div class="dataset-figure media-stack">
+<article class="media-card media-card--wide" id="m-fig1">
+  <div class="media-card__visual"><a class="media-link" href="media/fig1_camera_layout.png" aria-label="KITTI-360과 주차장 차량 카메라 배치 비교: 원본 크기로 열기"><img class="media-frame" src="media/fig1_camera_layout.png" width="1552" height="783" alt="왼쪽 KITTI-360 지붕 양옆 fisheye 2대와 LiDAR 배치, 오른쪽 AVM-SLAM 주차장 차량 차체 앞뒤양옆 fisheye 4대 배치 도식" loading="lazy" decoding="async"></a></div>
+  <div class="media-card__text">
     
-    <div class="section__body"><div class="toolbar"><label class="search"><span class="visually-hidden">레퍼런스 검색</span><input type="search" class="search__input" placeholder="제목·저자·설명 검색 (예: fisheye)" data-search="refs" autocomplete="off"></label></div><div class="chips" role="group" aria-label="분류로 거르기" data-filter-group="refs"><button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button><button type="button" class="chip" data-filter="used" aria-pressed="false">이 연구에서 사용</button><button type="button" class="chip" data-filter="feedforward-gs" aria-pressed="false">Feed-forward 3DGS</button><button type="button" class="chip" data-filter="optimization-gs" aria-pressed="false">최적화 기반 3DGS</button><button type="button" class="chip" data-filter="fisheye-camera" aria-pressed="false">어안·서라운드 뷰</button><button type="button" class="chip" data-filter="dataset" aria-pressed="false">데이터셋</button><button type="button" class="chip" data-filter="geometry-foundation" aria-pressed="false">3D 기하 모델</button><button type="button" class="chip" data-filter="matching" aria-pressed="false">특징점 정합</button><button type="button" class="chip" data-filter="segmentation" aria-pressed="false">분할</button><button type="button" class="chip" data-filter="sfm" aria-pressed="false">SfM·SLAM</button></div><p class="filter-status" aria-live="polite" data-filter-status="refs"></p><ul class="refs" data-filter-target="refs"><li class="ref" data-category="geometry-foundation" data-used="true">
-  <div class="ref__main">
-    <p class="ref__meta"><span>3D 기하 모델</span><span>arXiv preprint 2026</span></p>
-    <h3 class="ref__title"><a href="https://arxiv.org/abs/2611.02857" rel="noopener">Solv3R: 3D Looped Transformer as a Multi-view Solver</a></h3>
-    <p class="ref__authors">Jeong-gi Kwak et al.</p>
-    <p class="ref__desc">반복 블록으로 기존 상태를 이어서 푸는 모델. 2026-11-29 랩 미팅에서 리뷰함</p>
+    <h3 class="media-card__title">KITTI-360과 주차장 차량 카메라 배치 비교</h3>
+    <p class="media-card__caption">학습 데이터(KITTI-360, 지붕 위 양옆 fisheye 2대 + LiDAR)와 test 데이터(AVM-SLAM, 차체 앞뒤양옆 fisheye 4대)의 카메라 배치 도식.</p>
+    
   </div>
-  <div class="ref__side"><span class="badge badge--active">사용 · 논문 리뷰</span><a class="ref__link" href="https://github.com/ubc-vision/solv3r" rel="noopener">코드<span class="visually-hidden">: Solv3R: 3D Looped Transformer as a Multi-view Solver</span></a></div>
-</li><li class="ref" data-category="segmentation" data-used="true">
+</article>
+<article class="media-card media-card--wide" id="m-fig7">
+  <div class="media-card__visual"><a class="media-link" href="media/fig7_camera_height.png" aria-label="두 데이터의 fisheye 높이·기울기: 원본 크기로 열기"><img class="media-frame" src="media/fig7_camera_height.png" width="1600" height="766" alt="KITTI-360 fisheye 높이 2.00·2.01 m 수평과 주차장 차량 fisheye 높이 0.61–1.17 m 아래로 20–40도 기울기를 옆에서 비교한 그림" loading="lazy" decoding="async"></a></div>
+  <div class="media-card__text">
+    
+    <h3 class="media-card__title">두 데이터의 fisheye 높이·기울기</h3>
+    <p class="media-card__caption">KITTI-360 높이는 LiDAR로 찾은 바닥 기준, 주차장 차량은 AVM-SLAM 보정값 기준</p>
+    
+  </div>
+</article></div>
+<div class="panel" style="margin-block-start: var(--space-8);">
+  <h3 class="panel__title">다음 할 일</h3>
+  <ol class="tasks"><li class="task"><span class="task__n" aria-hidden="true">1</span><div><h3 class="task__title">축척 확인</h3><p class="task__detail">AVM-SLAM에서 보정된 카메라 높이와 예측한 바닥 높이를 비교해 축척 확인</p></div></li><li class="task"><span class="task__n" aria-hidden="true">2</span><div><h3 class="task__title">전체 처리 시간 측정</h3><p class="task__detail">영상 입력부터 top view render까지 전체 경로 시간 측정</p></div></li></ol>
+</div></div><div class="tab-panel" role="tabpanel" id="panel-refs" aria-labelledby="tab-refs"><div class="toolbar"><label class="search"><span class="visually-hidden">레퍼런스 검색</span><input type="search" class="search__input" placeholder="제목·저자·학회·설명 검색" data-search="refs" autocomplete="off"></label></div><div class="chips" role="group" aria-label="분류로 거르기" data-filter-group="refs"><button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button><button type="button" class="chip" data-filter="used" aria-pressed="false">이 연구에서 사용</button><button type="button" class="chip" data-filter="feedforward-gs" aria-pressed="false">Feed-forward 3DGS</button><button type="button" class="chip" data-filter="optimization-gs" aria-pressed="false">최적화 기반 3DGS</button><button type="button" class="chip" data-filter="fisheye-camera" aria-pressed="false">fisheye·서라운드 뷰</button><button type="button" class="chip" data-filter="dataset" aria-pressed="false">데이터셋</button><button type="button" class="chip" data-filter="geometry-foundation" aria-pressed="false">3D 기하 모델</button><button type="button" class="chip" data-filter="matching" aria-pressed="false">특징점 정합</button><button type="button" class="chip" data-filter="segmentation" aria-pressed="false">분할</button><button type="button" class="chip" data-filter="sfm" aria-pressed="false">SfM·SLAM</button></div><p class="filter-status" aria-live="polite" data-filter-status="refs"></p><ul class="refs" data-filter-target="refs" data-page-size="10"><li class="ref" data-category="segmentation" data-used="true">
   <div class="ref__main">
     <p class="ref__meta"><span>분할</span><span>ICLR 2026</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2511.16719" rel="noopener">SAM 3: Segment Anything with Concepts</a></h3>
     <p class="ref__authors">Nicolas Carion et al.</p>
-    <p class="ref__desc">P3에서 바닥·장애물 분할에 사용. 키프레임 처리 시간의 절반 이상을 차지함</p>
+    <p class="ref__desc">P3에서 바닥·장애물 분할에 사용함. 키프레임 처리 시간의 절반 이상을 차지함</p>
   </div>
   <div class="ref__side"><span class="badge badge--active">사용 · P3 분할</span><a class="ref__link" href="https://github.com/facebookresearch/sam3" rel="noopener">코드<span class="visually-hidden">: SAM 3: Segment Anything with Concepts</span></a></div>
 </li><li class="ref" data-category="feedforward-gs" data-used="true">
@@ -660,7 +511,7 @@
     <p class="ref__meta"><span>Feed-forward 3DGS</span><span>ICLR 2025</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2501.00602" rel="noopener">STORM: Spatio-Temporal Reconstruction Model for Large-Scale Outdoor Scenes</a></h3>
     <p class="ref__authors">Jiawei Yang et al.</p>
-    <p class="ref__desc">P4의 기반 모델. 문맥 프레임에서 픽셀별 3DGS와 scene flow를 한 번에 추론함. 공개 코드에 어안 카메라·rig 모듈을 추가해 사용 중</p>
+    <p class="ref__desc">P4의 기반 모델. 문맥 시점에서 픽셀별 3DGS와 scene flow를 한 번에 추론함. fisheye 카메라 계산을 더해 fine-tuning에 사용함</p>
   </div>
   <div class="ref__side"><span class="badge badge--active">사용 · 기반 모델</span><a class="ref__link" href="https://github.com/NVlabs/GaussianSTORM" rel="noopener">코드<span class="visually-hidden">: STORM: Spatio-Temporal Reconstruction Model for Large-Scale Outdoor Scenes</span></a></div>
 </li><li class="ref" data-category="optimization-gs" data-used="true">
@@ -668,7 +519,7 @@
     <p class="ref__meta"><span>최적화 기반 3DGS</span><span>ACM Transactions on Graphics (SIGGRAPH) 2025</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2506.05558" rel="noopener">On-the-fly Reconstruction for Large-Scale Novel View Synthesis from Unposed Images</a></h3>
     <p class="ref__authors">Andreas Meuleman et al.</p>
-    <p class="ref__desc">P1에서 어안 4대 rig로 확장한 모델. 주행 중 pose와 Gaussian을 함께 갱신함. 탑뷰 SSIM이 AVM보다 낮아 방향을 바꿈</p>
+    <p class="ref__desc">P1에서 적용한 주행 중 Gaussian 지도 갱신 방식. top view가 AVM보다 흐려 종료함</p>
   </div>
   <div class="ref__side"><span class="badge badge--active">사용 · P1 기반</span><a class="ref__link" href="https://github.com/graphdeco-inria/on-the-fly-nvs" rel="noopener">코드<span class="visually-hidden">: On-the-fly Reconstruction for Large-Scale Novel View Synthesis from Unposed Images</span></a></div>
 </li><li class="ref" data-category="optimization-gs" data-used="true">
@@ -676,81 +527,33 @@
     <p class="ref__meta"><span>최적화 기반 3DGS</span><span>Journal of Machine Learning Research 2025</span></p>
     <h3 class="ref__title"><a href="https://jmlr.org/papers/v26/24-1476.html" rel="noopener">gsplat: An Open-Source Library for Gaussian Splatting</a></h3>
     <p class="ref__authors">Vickie Ye et al.</p>
-    <p class="ref__desc">어안 render(3DGUT 경로)와 정사영 탑뷰 render에 쓰는 rasterizer</p>
+    <p class="ref__desc">fisheye render(3DGUT 경로)와 정사영 top view render에 쓰는 rasterizer</p>
   </div>
   <div class="ref__side"><span class="badge badge--active">사용 · 렌더러</span><a class="ref__link" href="https://github.com/nerfstudio-project/gsplat" rel="noopener">코드<span class="visually-hidden">: gsplat: An Open-Source Library for Gaussian Splatting</span></a></div>
-</li><li class="ref" data-category="geometry-foundation" data-used="true">
-  <div class="ref__main">
-    <p class="ref__meta"><span>3D 기하 모델</span><span>CVPR 2025</span></p>
-    <h3 class="ref__title"><a href="https://arxiv.org/abs/2503.16591" rel="noopener">UniK3D: Universal Camera Monocular 3D Estimation</a></h3>
-    <p class="ref__authors">Luigi Piccinelli et al.</p>
-    <p class="ref__desc">P1에서 어안 단안 depth로 사용. 비지면 영역 오차 14–23 %</p>
-  </div>
-  <div class="ref__side"><span class="badge badge--active">사용 · P1 depth</span><a class="ref__link" href="https://github.com/lpiccinelli-eth/UniK3D" rel="noopener">코드<span class="visually-hidden">: UniK3D: Universal Camera Monocular 3D Estimation</span></a></div>
 </li><li class="ref" data-category="sfm" data-used="true">
   <div class="ref__main">
     <p class="ref__meta"><span>SfM·SLAM</span><span>IEEE/RSJ IROS 2024</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2309.08180" rel="noopener">AVM-SLAM: Semantic Visual SLAM with Multi-Sensor Fusion in a Bird&#x27;s Eye View for Automated Valet Parking</a></h3>
     <p class="ref__authors">Ye Li et al.</p>
-    <p class="ref__desc">실제 주차장 평가 데이터(어안 4대 + 바퀴 속도 + IMU). 3‑A, 4‑B, 2‑T 구간을 여기서 자름</p>
+    <p class="ref__desc">실내 지하주차장 fisheye 4대 + 바퀴 속도 + IMU 공개 데이터셋. P3·P4 test 전용 데이터</p>
   </div>
-  <div class="ref__side"><span class="badge badge--active">사용 · 실데이터</span><a class="ref__link" href="https://yale-cv.github.io/avm-slam_dataset/" rel="noopener">코드<span class="visually-hidden">: AVM-SLAM: Semantic Visual SLAM with Multi-Sensor Fusion in a Bird&#x27;s Eye View for Automated Valet Parking</span></a></div>
-</li><li class="ref" data-category="matching" data-used="true">
-  <div class="ref__main">
-    <p class="ref__meta"><span>특징점 정합</span><span>CVPR 2024</span></p>
-    <h3 class="ref__title"><a href="https://arxiv.org/abs/2404.19174" rel="noopener">XFeat: Accelerated Features for Lightweight Image Matching</a></h3>
-    <p class="ref__authors">Guilherme Potje et al.</p>
-    <p class="ref__desc">P1 tracker의 특징점. 민무늬 아스팔트에서 정합 정확도 14 %</p>
-  </div>
-  <div class="ref__side"><span class="badge badge--active">사용 · P1 정합</span><a class="ref__link" href="https://github.com/verlab/accelerated_features" rel="noopener">코드<span class="visually-hidden">: XFeat: Accelerated Features for Lightweight Image Matching</span></a></div>
+  <div class="ref__side"><span class="badge badge--active">사용 · test 데이터</span><a class="ref__link" href="https://yale-cv.github.io/avm-slam_dataset/" rel="noopener">코드<span class="visually-hidden">: AVM-SLAM: Semantic Visual SLAM with Multi-Sensor Fusion in a Bird&#x27;s Eye View for Automated Valet Parking</span></a></div>
 </li><li class="ref" data-category="optimization-gs" data-used="true">
   <div class="ref__main">
     <p class="ref__meta"><span>최적화 기반 3DGS</span><span>ACM Transactions on Graphics (SIGGRAPH) 2023</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2308.04079" rel="noopener">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a></h3>
     <p class="ref__authors">Bernhard Kerbl et al.</p>
-    <p class="ref__desc">Gaussian 표현과 실시간 rasterization의 원 논문</p>
+    <p class="ref__desc">Gaussian 표현과 실시간 rasterization 원 논문</p>
   </div>
   <div class="ref__side"><span class="badge badge--active">사용 · 표현 방식</span><a class="ref__link" href="https://github.com/graphdeco-inria/gaussian-splatting" rel="noopener">코드<span class="visually-hidden">: 3D Gaussian Splatting for Real-Time Radiance Field Rendering</span></a></div>
 </li><li class="ref" data-category="dataset" data-used="true">
   <div class="ref__main">
-    <p class="ref__meta"><span>데이터셋</span><span>IEEE/RSJ IROS 2023</span></p>
-    <h3 class="ref__title"><a href="https://arxiv.org/abs/2303.03651" rel="noopener">F2BEV: Bird&#x27;s Eye View Generation from Surround-View Fisheye Camera Images (FB-SSEM 데이터셋)</a></h3>
-    <p class="ref__authors">Ekta U. Samani et al.</p>
-    <p class="ref__desc">Unity 합성 주차장, 어안 4대 + 자세 + BEV 분할·높이. 학습 후보이며 전·후방 카메라 보정값을 고쳐야 함. F2BEV는 render 없이 BEV를 직접 예측하는 비교 기준</p>
+    <p class="ref__meta"><span>데이터셋</span><span>IEEE TPAMI 2022</span></p>
+    <h3 class="ref__title"><a href="https://arxiv.org/abs/2109.13410" rel="noopener">KITTI-360: A Novel Dataset and Benchmarks for Urban Scene Understanding in 2D and 3D</a></h3>
+    <p class="ref__authors">Yiyi Liao, Jun Xie, Andreas Geiger</p>
+    <p class="ref__desc">실외 도로 지붕 양옆 180° fisheye 2대와 LiDAR 거리 데이터셋. P4 fine-tuning 학습 데이터로 사용함</p>
   </div>
-  <div class="ref__side"><span class="badge badge--active">사용 · 학습 후보</span><a class="ref__link" href="https://github.com/volvo-cars/FB-SSEM-dataset/tree/main/FB-SSEM_dataset" rel="noopener">코드<span class="visually-hidden">: F2BEV: Bird&#x27;s Eye View Generation from Surround-View Fisheye Camera Images (FB-SSEM 데이터셋)</span></a></div>
-</li><li class="ref" data-category="dataset" data-used="true">
-  <div class="ref__main">
-    <p class="ref__meta"><span>데이터셋</span><span>AI Hub · 데이터셋 71576 2023</span></p>
-    <h3 class="ref__title"><a href="https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&amp;topMenu=100&amp;aihubDataSe=data&amp;dataSetSn=71576" rel="noopener">실내 자율주차용 데이터</a></h3>
-    <p class="ref__authors">강원대학교 외</p>
-    <p class="ref__desc">국내 실내 주차장, 전방 핀홀 + LiDAR + GT pose. r1 실험에 사용했으나 어안으로 depth가 전이되지 않음</p>
-  </div>
-  <div class="ref__side"><span class="badge badge--active">사용 · 보조 학습</span></div>
-</li><li class="ref" data-category="matching" data-used="true">
-  <div class="ref__main">
-    <p class="ref__meta"><span>특징점 정합</span><span>ICCV 2023</span></p>
-    <h3 class="ref__title"><a href="https://arxiv.org/abs/2306.13643" rel="noopener">LightGlue: Local Feature Matching at Light Speed</a></h3>
-    <p class="ref__authors">Philipp Lindenberger et al.</p>
-    <p class="ref__desc">P1에서 특징점 정합에 사용</p>
-  </div>
-  <div class="ref__side"><span class="badge badge--active">사용 · P1 정합</span><a class="ref__link" href="https://github.com/cvg/LightGlue" rel="noopener">코드<span class="visually-hidden">: LightGlue: Local Feature Matching at Light Speed</span></a></div>
-</li><li class="ref" data-category="matching" data-used="true">
-  <div class="ref__main">
-    <p class="ref__meta"><span>특징점 정합</span><span>IEEE Transactions on Instrumentation and Measurement 2023</span></p>
-    <h3 class="ref__title"><a href="https://arxiv.org/abs/2304.03608" rel="noopener">ALIKED: A Lighter Keypoint and Descriptor Extraction Network via Deformable Transformation</a></h3>
-    <p class="ref__authors">Xiaoming Zhao et al.</p>
-    <p class="ref__desc">P1 비교 실험에서 정합 정확도 84–86 %로 XFeat(46–51 %)보다 높음</p>
-  </div>
-  <div class="ref__side"><span class="badge badge--active">사용 · P1 정합</span><a class="ref__link" href="https://github.com/Shiaoming/ALIKED" rel="noopener">코드<span class="visually-hidden">: ALIKED: A Lighter Keypoint and Descriptor Extraction Network via Deformable Transformation</span></a></div>
-</li><li class="ref" data-category="dataset" data-used="true">
-  <div class="ref__main">
-    <p class="ref__meta"><span>데이터셋</span><span>ICCV 2019</span></p>
-    <h3 class="ref__title"><a href="https://arxiv.org/abs/1905.01489" rel="noopener">WoodScape: A Multi-Task, Multi-Camera Fisheye Dataset for Autonomous Driving</a></h3>
-    <p class="ref__authors">Senthil Yogamani et al.</p>
-    <p class="ref__desc">Blender rig의 장착 높이·각도를 이 데이터셋 보정값의 중앙값으로 정함</p>
-  </div>
-  <div class="ref__side"><span class="badge badge--active">사용 · 장착값 출처</span><a class="ref__link" href="https://github.com/valeoai/WoodScape" rel="noopener">코드<span class="visually-hidden">: WoodScape: A Multi-Task, Multi-Camera Fisheye Dataset for Autonomous Driving</span></a></div>
+  <div class="ref__side"><span class="badge badge--active">사용 · 학습 데이터</span><a class="ref__link" href="https://www.cvlibs.net/datasets/kitti-360/" rel="noopener">코드<span class="visually-hidden">: KITTI-360: A Novel Dataset and Benchmarks for Urban Scene Understanding in 2D and 3D</span></a></div>
 </li><li class="ref" data-category="dataset" data-used="false">
   <div class="ref__main">
     <p class="ref__meta"><span>데이터셋</span><span>CVPR 2026 (ParkGaussian 벤치마크) 2026</span></p>
@@ -761,10 +564,18 @@
   <div class="ref__side"><a class="ref__link" href="https://wm-research.github.io/ParkGaussian/" rel="noopener">코드<span class="visually-hidden">: ParkRecon3D: A Surround-View Dataset for Parking-Aware Reconstruction</span></a></div>
 </li><li class="ref" data-category="geometry-foundation" data-used="false">
   <div class="ref__main">
+    <p class="ref__meta"><span>3D 기하 모델</span><span>arXiv preprint 2026</span></p>
+    <h3 class="ref__title"><a href="https://arxiv.org/abs/2611.02857" rel="noopener">Solv3R: 3D Looped Transformer as a Multi-view Solver</a></h3>
+    <p class="ref__authors">Jeong-gi Kwak et al.</p>
+    <p class="ref__desc">반복 블록으로 기존 상태를 이어서 푸는 3D 복원 모델</p>
+  </div>
+  <div class="ref__side"><a class="ref__link" href="https://github.com/ubc-vision/solv3r" rel="noopener">코드<span class="visually-hidden">: Solv3R: 3D Looped Transformer as a Multi-view Solver</span></a></div>
+</li><li class="ref" data-category="geometry-foundation" data-used="false">
+  <div class="ref__main">
     <p class="ref__meta"><span>3D 기하 모델</span><span>NeurIPS (Oral) 2026</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2605.30215" rel="noopener">Déjà View: Looping Transformers for Multi-View 3D Reconstruction</a></h3>
     <p class="ref__authors">Alessandro Burzio et al.</p>
-    <p class="ref__desc">Solv3R의 출발점. 같은 블록을 반복하되 단계 정보를 함께 받음</p>
+    <p class="ref__desc">Solv3R의 출발점. 같은 블록을 반복하되 단계 정보를 함께 입력함</p>
   </div>
   <div class="ref__side"><a class="ref__link" href="https://github.com/nv-tlabs/dvlt" rel="noopener">코드<span class="visually-hidden">: Déjà View: Looping Transformers for Multi-View 3D Reconstruction</span></a></div>
 </li><li class="ref" data-category="geometry-foundation" data-used="false">
@@ -780,7 +591,7 @@
     <p class="ref__meta"><span>최적화 기반 3DGS</span><span>CVPR 2026</span></p>
     <h3 class="ref__title"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wei_ParkGaussian_Surround-view_3D_Gaussian_Splatting_for_Autonomous_Parking_CVPR_2026_paper.html" rel="noopener">ParkGaussian: Surround-view 3D Gaussian Splatting for Autonomous Parking</a></h3>
     <p class="ref__authors">Xiaobao Wei et al.</p>
-    <p class="ref__desc">실제 주차장 어안 4대로 장면별 3DGS를 최적화하는 가장 가까운 선행 연구. feed-forward가 아니라 장면별 최적화</p>
+    <p class="ref__desc">실제 주차장 fisheye 4대로 장면별 3DGS를 최적화하는 선행 연구. feed-forward가 아니라 장면별 최적화 방식</p>
   </div>
   <div class="ref__side"><a class="ref__link" href="https://wm-research.github.io/ParkGaussian/" rel="noopener">코드<span class="visually-hidden">: ParkGaussian: Surround-view 3D Gaussian Splatting for Autonomous Parking</span></a></div>
 </li><li class="ref" data-category="feedforward-gs" data-used="false">
@@ -801,26 +612,34 @@
   <div class="ref__side"><a class="ref__link" href="https://github.com/xiaomi-research/dggt" rel="noopener">코드<span class="visually-hidden">: DGGT: Feedforward 4D Reconstruction of Dynamic Driving Scenes using Unposed Images</span></a></div>
 </li><li class="ref" data-category="fisheye-camera" data-used="false">
   <div class="ref__main">
-    <p class="ref__meta"><span>어안·서라운드 뷰</span><span>CVPR 2026</span></p>
+    <p class="ref__meta"><span>fisheye·서라운드 뷰</span><span>CVPR 2026</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2604.00648" rel="noopener">DirectFisheye-GS: Enabling Native Fisheye Input in Gaussian Splatting with Cross-View Joint Optimization</a></h3>
     <p class="ref__authors">Zhengxian Yang et al.</p>
-    <p class="ref__desc">왜곡 보정 없이 어안 원본으로 3DGS를 최적화함. 어안 가장자리 floater 처리 참고</p>
+    <p class="ref__desc">왜곡 보정 없이 fisheye 원본으로 3DGS를 최적화함. fisheye 가장자리 floater 처리 참고</p>
   </div>
   <div class="ref__side"><a class="ref__link" href="https://github.com/Metaverse-AI-Lab-THU/DirectFisheye-GS" rel="noopener">코드<span class="visually-hidden">: DirectFisheye-GS: Enabling Native Fisheye Input in Gaussian Splatting with Cross-View Joint Optimization</span></a></div>
 </li><li class="ref" data-category="fisheye-camera" data-used="false">
   <div class="ref__main">
-    <p class="ref__meta"><span>어안·서라운드 뷰</span><span>CVPR 2025</span></p>
+    <p class="ref__meta"><span>fisheye·서라운드 뷰</span><span>CVPR 2025</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2412.12507" rel="noopener">3DGUT: Enabling Distorted Cameras and Secondary Rays in Gaussian Splatting</a></h3>
     <p class="ref__authors">Qi Wu et al.</p>
-    <p class="ref__desc">unscented transform으로 왜곡 카메라를 render함. gsplat의 fisheye 경로가 이 방법을 따름</p>
+    <p class="ref__desc">unscented transform으로 왜곡 카메라를 render함. gsplat의 fisheye 경로가 이 방식을 따름</p>
   </div>
   <div class="ref__side"><a class="ref__link" href="https://github.com/nv-tlabs/3dgrut" rel="noopener">코드<span class="visually-hidden">: 3DGUT: Enabling Distorted Cameras and Secondary Rays in Gaussian Splatting</span></a></div>
 </li><li class="ref" data-category="geometry-foundation" data-used="false">
   <div class="ref__main">
     <p class="ref__meta"><span>3D 기하 모델</span><span>CVPR 2025</span></p>
+    <h3 class="ref__title"><a href="https://arxiv.org/abs/2503.16591" rel="noopener">UniK3D: Universal Camera Monocular 3D Estimation</a></h3>
+    <p class="ref__authors">Luigi Piccinelli et al.</p>
+    <p class="ref__desc">단안 fisheye depth 추정 모델</p>
+  </div>
+  <div class="ref__side"><a class="ref__link" href="https://github.com/lpiccinelli-eth/UniK3D" rel="noopener">코드<span class="visually-hidden">: UniK3D: Universal Camera Monocular 3D Estimation</span></a></div>
+</li><li class="ref" data-category="geometry-foundation" data-used="false">
+  <div class="ref__main">
+    <p class="ref__meta"><span>3D 기하 모델</span><span>CVPR 2025</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2503.11651" rel="noopener">VGGT: Visual Geometry Grounded Transformer</a></h3>
     <p class="ref__authors">Jianyuan Wang et al.</p>
-    <p class="ref__desc">feed-forward로 camera·depth·point map을 추론하는 기하 모델. 비교 후보</p>
+    <p class="ref__desc">feed-forward로 camera·depth·point map을 추론하는 기하 모델</p>
   </div>
   <div class="ref__side"><a class="ref__link" href="https://github.com/facebookresearch/vggt" rel="noopener">코드<span class="visually-hidden">: VGGT: Visual Geometry Grounded Transformer</span></a></div>
 </li><li class="ref" data-category="geometry-foundation" data-used="false">
@@ -828,7 +647,7 @@
     <p class="ref__meta"><span>3D 기하 모델</span><span>CVPR 2025</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2501.12387" rel="noopener">Continuous 3D Perception Model with Persistent State</a></h3>
     <p class="ref__authors">Qianqian Wang et al.</p>
-    <p class="ref__desc">지속 상태를 프레임마다 갱신하는 streaming 3D 모델. 주행 중 누적 방식 참고</p>
+    <p class="ref__desc">지속 상태를 프레임마다 갱신하는 streaming 3D 모델</p>
   </div>
   <div class="ref__side"><a class="ref__link" href="https://github.com/CUT3R/CUT3R" rel="noopener">코드<span class="visually-hidden">: Continuous 3D Perception Model with Persistent State</span></a></div>
 </li><li class="ref" data-category="feedforward-gs" data-used="false">
@@ -836,17 +655,57 @@
     <p class="ref__meta"><span>Feed-forward 3DGS</span><span>AAAI 2025</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2409.12753" rel="noopener">DrivingForward: Feed-forward 3D Gaussian Splatting for Driving Scene Reconstruction from Flexible Surround-view Input</a></h3>
     <p class="ref__authors">Qijian Tian et al.</p>
-    <p class="ref__desc">겹침이 적은 surround-view에서 feed-forward 3DGS를 예측함. 차량 카메라 배치 비교 대상</p>
+    <p class="ref__desc">겹침이 적은 surround-view에서 feed-forward 3DGS를 예측함</p>
   </div>
   <div class="ref__side"><a class="ref__link" href="https://github.com/fangzhou2000/DrivingForward" rel="noopener">코드<span class="visually-hidden">: DrivingForward: Feed-forward 3D Gaussian Splatting for Driving Scene Reconstruction from Flexible Surround-view Input</span></a></div>
+</li><li class="ref" data-category="matching" data-used="false">
+  <div class="ref__main">
+    <p class="ref__meta"><span>특징점 정합</span><span>CVPR 2024</span></p>
+    <h3 class="ref__title"><a href="https://arxiv.org/abs/2404.19174" rel="noopener">XFeat: Accelerated Features for Lightweight Image Matching</a></h3>
+    <p class="ref__authors">Guilherme Potje et al.</p>
+    <p class="ref__desc">경량 특징점 추출·정합 모델</p>
+  </div>
+  <div class="ref__side"><a class="ref__link" href="https://github.com/verlab/accelerated_features" rel="noopener">코드<span class="visually-hidden">: XFeat: Accelerated Features for Lightweight Image Matching</span></a></div>
 </li><li class="ref" data-category="optimization-gs" data-used="false">
   <div class="ref__main">
     <p class="ref__meta"><span>최적화 기반 3DGS</span><span>ACM Transactions on Graphics (SIGGRAPH Asia) 2024</span></p>
     <h3 class="ref__title"><a href="https://arxiv.org/abs/2404.09748" rel="noopener">LetsGo: Large-Scale Garage Modeling and Rendering via LiDAR-Assisted Gaussian Primitives</a></h3>
     <p class="ref__authors">Jiadi Cui et al.</p>
-    <p class="ref__desc">LiDAR + 어안 rig로 대형 주차장을 재구성함. 카메라만 쓰는 방식과의 품질 비교 대상</p>
+    <p class="ref__desc">LiDAR + fisheye rig로 대형 주차장을 재구성함</p>
   </div>
   <div class="ref__side"><a class="ref__link" href="https://github.com/zhaofuq/LOD-3DGS" rel="noopener">코드<span class="visually-hidden">: LetsGo: Large-Scale Garage Modeling and Rendering via LiDAR-Assisted Gaussian Primitives</span></a></div>
+</li><li class="ref" data-category="fisheye-camera" data-used="false">
+  <div class="ref__main">
+    <p class="ref__meta"><span>fisheye·서라운드 뷰</span><span>IEEE/RSJ IROS 2023</span></p>
+    <h3 class="ref__title"><a href="https://arxiv.org/abs/2303.03651" rel="noopener">F2BEV: Bird&#x27;s Eye View Generation from Surround-View Fisheye Camera Images</a></h3>
+    <p class="ref__authors">Ekta U. Samani et al.</p>
+    <p class="ref__desc">render 없이 fisheye 영상에서 BEV를 직접 예측하는 관련 연구</p>
+  </div>
+  <div class="ref__side"></div>
+</li><li class="ref" data-category="matching" data-used="false">
+  <div class="ref__main">
+    <p class="ref__meta"><span>특징점 정합</span><span>ICCV 2023</span></p>
+    <h3 class="ref__title"><a href="https://arxiv.org/abs/2306.13643" rel="noopener">LightGlue: Local Feature Matching at Light Speed</a></h3>
+    <p class="ref__authors">Philipp Lindenberger et al.</p>
+    <p class="ref__desc">고속 지역 특징점 정합 모델</p>
+  </div>
+  <div class="ref__side"><a class="ref__link" href="https://github.com/cvg/LightGlue" rel="noopener">코드<span class="visually-hidden">: LightGlue: Local Feature Matching at Light Speed</span></a></div>
+</li><li class="ref" data-category="matching" data-used="false">
+  <div class="ref__main">
+    <p class="ref__meta"><span>특징점 정합</span><span>IEEE Transactions on Instrumentation and Measurement 2023</span></p>
+    <h3 class="ref__title"><a href="https://arxiv.org/abs/2304.03608" rel="noopener">ALIKED: A Lighter Keypoint and Descriptor Extraction Network via Deformable Transformation</a></h3>
+    <p class="ref__authors">Xiaoming Zhao et al.</p>
+    <p class="ref__desc">변형 가능한 특징점·기술자 추출 네트워크</p>
+  </div>
+  <div class="ref__side"><a class="ref__link" href="https://github.com/Shiaoming/ALIKED" rel="noopener">코드<span class="visually-hidden">: ALIKED: A Lighter Keypoint and Descriptor Extraction Network via Deformable Transformation</span></a></div>
+</li><li class="ref" data-category="dataset" data-used="false">
+  <div class="ref__main">
+    <p class="ref__meta"><span>데이터셋</span><span>ICCV 2019</span></p>
+    <h3 class="ref__title"><a href="https://arxiv.org/abs/1905.01489" rel="noopener">WoodScape: A Multi-Task, Multi-Camera Fisheye Dataset for Autonomous Driving</a></h3>
+    <p class="ref__authors">Senthil Yogamani et al.</p>
+    <p class="ref__desc">자율주행 차량용 다중 카메라 fisheye 공개 데이터셋</p>
+  </div>
+  <div class="ref__side"><a class="ref__link" href="https://github.com/valeoai/WoodScape" rel="noopener">코드<span class="visually-hidden">: WoodScape: A Multi-Task, Multi-Camera Fisheye Dataset for Autonomous Driving</span></a></div>
 </li><li class="ref" data-category="sfm" data-used="false">
   <div class="ref__main">
     <p class="ref__meta"><span>SfM·SLAM</span><span>CVPR 2016</span></p>
@@ -857,23 +716,23 @@
   <div class="ref__side"><a class="ref__link" href="https://github.com/colmap/colmap" rel="noopener">코드<span class="visually-hidden">: Structure-From-Motion Revisited</span></a></div>
 </li><li class="ref" data-category="fisheye-camera" data-used="false">
   <div class="ref__main">
-    <p class="ref__meta"><span>어안·서라운드 뷰</span><span>CVPR Workshops 2014</span></p>
+    <p class="ref__meta"><span>fisheye·서라운드 뷰</span><span>CVPR Workshops 2014</span></p>
     <h3 class="ref__title"><a href="https://openaccess.thecvf.com/content_cvpr_workshops_2014/W17/html/Zhang_A_Surround_View_2014_CVPR_paper.html" rel="noopener">A Surround View Camera Solution for Embedded Systems</a></h3>
     <p class="ref__authors">Buyue Zhang et al.</p>
-    <p class="ref__desc">기하 정렬과 색 보정으로 만드는 고전 AVM 합성. 이 연구의 비교 기준(AVM)</p>
+    <p class="ref__desc">기하 정렬과 색 보정으로 만드는 고전 AVM 생성 방식</p>
   </div>
   <div class="ref__side"></div>
-</li></ul><p class="section__note">수집 2026-12-02 · Aside 브라우저 에이전트로 수집하고 링크·제목을 curl로 전수 확인함. 설명은 이 연구와의 관계만 적음 · 28건</p></div>
+</li></ul><nav class="pagination" aria-label="레퍼런스 페이지" data-pagination="refs" hidden></nav><p class="section__note">수집 2026-12-03 · 총 28건</p></div></div></div>
   </div>
 </section>
   </main>
   <dialog class="drawer" aria-labelledby="drawer-title">
-    <div class="drawer__head"><h2 class="drawer__title" id="drawer-title">자료</h2><button type="button" class="drawer__close" data-drawer-close>닫기</button></div>
+    <div class="drawer__head"><h2 class="drawer__title" id="drawer-title">Figure</h2><button type="button" class="drawer__close" data-drawer-close>닫기</button></div>
     <div class="drawer__body" data-drawer-body></div>
   </dialog>
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p>기준일 <time datetime="2026-12-02">2026-12-02</time>. 수치는 연구 기록(PLAN.md, CHANGES.md, evidence)의 실측값이다.</p><p>합성 데이터 영상은 자체 제작물이다. 실제 주차장 그림은 AVM-SLAM 공개 데이터셋(Li et al., IROS 2024)으로 만들었다. AI Hub와 FB-SSEM 원본 영상은 싣지 않는다.</p><p><a href="https://github.com/kyowon1108/parking-topview-research" rel="noopener">GitHub 저장소</a> · 갱신: <code>data/*.json</code> 수정 후 <code>python3 tools/build.py</code></p>
+      <p>기준일 <time datetime="2026-12-03">2026-12-03</time></p><p>실제 주차장 그림·영상은 AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)으로 만듦.</p><p><a href="https://github.com/kyowon1108/parking-topview-research" rel="noopener">GitHub 저장소</a></p>
     </div>
   </footer>
 </body>

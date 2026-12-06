@@ -1,154 +1,130 @@
 {
   "meta": {
-    "title": "카메라 4대로 주차장을 위에서 본 화면 만들기",
-    "lead": "차에 달린 카메라 4대의 영상만으로, 차 주변 가로·세로 12 m를 위에서 내려다본 화면을 만드는 연구다. 지금 차에 들어간 화면은 옆에 주차된 차를 바닥에 길게 늘려 그린다. 이 늘어짐을 없애는 것이 목표다."
+    "title": "fisheye 카메라 4대로 주차장 top view 만들기",
+    "lead": "차에 달린 fisheye 카메라 4대 영상으로 주차장을 위에서 내려다본 화면(top view)을 만드는 연구임. 지금 차에 들어간 화면(GT AVM)은 옆에 선 차를 바닥에 길게 늘려 그림."
   },
   "status": {
     "label": "진행 중",
-    "now": "AI 모델이 거리를 맞게 재도록 다시 학습시키는 단계",
+    "now": "실제 주차장 영상에서 top view 거리 어긋남 확인 단계",
     "step": 3,
-    "steps": 6,
-    "summary": "가상 주차장에서는 화면 점의 **93 %**가 실제 거리와 10 % 이내로 맞는다. 실제 주차장 영상에서는 아직 흐리게 그린다. 다음은 위에서 본 화면으로 그리기(4단계)와 실제 주차장 영상 학습(5단계)이다.",
+    "steps": 5,
+    "summary": "실외 도로 데이터(KITTI-360)로 다시 학습하자 거리 오차가 크게 줄고 지하주차장 주차선이 또렷해짐. 다만 카메라 4대를 합치면 같은 선이 두 겹으로 그려지는 한계가 남음.",
     "steps_general": [
       {
         "n": 1,
-        "title": "영상 연결",
+        "title": "데이터 연결",
         "status": "done"
       },
       {
         "n": 2,
-        "title": "기존 모델 평가",
+        "title": "KITTI-360 학습",
         "status": "done"
       },
       {
         "n": 3,
-        "title": "가상 주차장으로 다시 학습",
+        "title": "주차장 top view 확인",
         "status": "active"
       },
       {
         "n": 4,
-        "title": "위에서 본 화면 그리기",
+        "title": "축척 확인",
         "status": "todo"
       },
       {
         "n": 5,
-        "title": "실제 주차장 영상 학습",
-        "status": "todo"
-      },
-      {
-        "n": 6,
-        "title": "전체 계산 시간 측정",
+        "title": "전체 계산 시간",
         "status": "todo"
       }
     ]
   },
-  "kpis": [
+  "summary_lines": [
     {
-      "label": "거리를 10 % 이내로 맞힌 비율",
-      "before": "39",
-      "after": "93",
-      "unit": "%",
-      "context": "가상 주차장 · 학습에 쓰지 않은 장면",
-      "note": "실제 거리와 10 % 이내로 맞힌 화면 화소(점)의 비율이다. 높을수록 좋다.",
-      "tone": "done",
-      "tone_label": "개선됨",
-      "evidence": "g_storm",
-      "before_label": "학습 전"
+      "text": "실외 도로(KITTI-360) 거리 오차 val **57.3 % → 5.5 %**, test **8.9 %**(오차 10 % 이내 **54.1 %**)",
+      "drawer": "g-depth-chart",
+      "drawer_title": "KITTI-360 거리 오차"
     },
     {
-      "label": "한 장면 계산 시간",
-      "before": "1.5",
-      "after": "0.12",
-      "unit": "초",
-      "context": "11월 방식과 같은 그래픽카드(RTX 4070 Ti)",
-      "note": "새 값은 AI 모델 계산 시간만 잰 것이다. 영상을 읽고 화면을 그리는 시간까지 넣은 전체 시간은 6단계에서 잰다.",
-      "tone": "hold",
-      "tone_label": "전체 시간 측정 전",
-      "before_label": "11월 방식"
+      "text": "실제 주차장(AVM-SLAM) top view: 주차선은 또렷해짐, 카메라 4대를 합치면 같은 선·벽이 여러 겹으로 그려짐",
+      "drawer": "m-g-fig4,m-g-fig5",
+      "drawer_title": "실제 주차장 학습 전후 및 카메라 묶음 비교"
     },
     {
-      "label": "실제 주차장 영상 화질",
-      "before": "",
-      "after": "비교 기준보다 흐림",
-      "unit": "",
-      "context": "공개된 실제 주차장 영상 기준",
-      "note": "가장 가까운 순간의 실제 사진을 그대로 가져다 쓴 화면보다 흐리다. 실제 영상으로 학습하는 5단계에서 개선할 과제다.",
-      "tone": "risk",
-      "tone_label": "기준 미달"
+      "text": "같은 노란 연석이 학습 전 **2.0 m**, 학습 후 **3.5 m**. 정답 거리가 없어 어느 쪽이 실제 거리인지 모름",
+      "drawer": "m-g-fig6",
+      "drawer_title": "노란 연석 위치 변화"
     }
   ],
   "problem": {
-    "title": "지금 주차 화면은 높이가 있는 물체를 바닥에 늘려 그린다",
-    "lead": "지금 차에 들어간 화면(AVM)은 카메라 4대 영상을 바닥에 펼쳐 붙여 만든다. 영상 속 모든 것을 바닥에 붙은 그림으로 보기 때문에, 차 옆면처럼 높이가 있는 부분은 실제보다 먼 바닥에 그려진다.",
+    "title": "지금 주차 화면은 높이가 있는 물체를 바닥에 늘려 그림",
+    "lead": "지금 차에 들어간 화면(GT AVM)은 카메라 4대 영상을 바닥 평면에 펼쳐 붙여 만듦. 영상 속 모든 것을 바닥 그림으로 보기 때문에 차 옆면처럼 높이가 있는 부분은 실제보다 먼 바닥에 그려짐.",
     "points": [
-      "주차선과 바닥 글씨는 정확하게 나온다.",
-      "옆에 선 차, 기둥, 벽은 바깥으로 길게 늘어나 모양과 위치를 알 수 없다.",
-      "카메라가 낮게 달려 있을수록 더 많이 늘어난다."
+      "주차선과 바닥 표시는 정확하게 나옴",
+      "옆에 선 차·기둥·벽은 바깥으로 길게 늘어나 모양과 위치를 알 수 없음",
+      "카메라가 낮게 달릴수록 늘어짐이 커짐"
     ],
     "media": {
-      "src": "media/gt_vs_avm.mp4",
-      "poster": "media/gt_vs_avm.jpg",
-      "alt": "가상 주차장에서 실제 모습과 지금 화면을 나란히 놓은 영상. 지금 화면에서는 옆의 검은 차가 바닥에 길게 번진다.",
-      "caption": "왼쪽: 실제 모습(가상 주차장을 위에서 내려다본 정답). 오른쪽: 지금 주차 화면(AVM). 오른쪽 위의 검은 차가 길게 늘어난다.",
-      "source": "가상 주차장 · 자체 제작"
+      "src": "media/real_avm_660.jpg",
+      "label": "GT AVM",
+      "alt": "실제 실내 지하주차장의 GT AVM. 양옆에 주차된 차가 바닥에 길게 늘어져 보임.",
+      "caption": "실제 지하주차장 GT AVM. 주차선은 또렷하지만 양옆에 주차된 차가 바깥으로 길게 늘어짐.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
     }
   },
   "diagram": {
     "title": "지금 화면과 새 방식의 처리 순서",
-    "lead": "영상을 바닥에 펼쳐 붙이는 대신, 주변의 입체 모양을 먼저 만든 뒤 위에서 내려다본다.",
     "rows": [
       {
-        "label": "지금 화면 (AVM)",
+        "label": "지금 화면 (GT AVM)",
         "tone": "muted",
         "nodes": [
           {
             "tag": "1",
-            "title": "카메라 4대 영상",
+            "title": "fisheye 카메라 4대 영상",
             "lines": [
-              "차 앞·뒤·양옆, 180° 넘게 넓게 보는 어안 렌즈"
+              "차 앞·뒤·양옆 180° 이상 넓게 촬영"
             ]
           },
           {
             "tag": "2",
             "title": "영상을 바닥에 펼침",
             "lines": [
-              "모든 것을 바닥 그림으로 취급"
+              "모든 물체를 바닥 평면으로 가정"
             ]
           },
           {
             "tag": "3",
             "title": "위에서 본 화면",
             "lines": [
-              "높이가 있는 물체가 늘어남"
+              "높이가 있는 차·기둥이 늘어남"
             ],
             "mark": "risk"
           }
         ]
       },
       {
-        "label": "새 방식 (이 연구)",
+        "label": "새 방식 (STORM fisheye 적용)",
         "tone": "accent",
         "nodes": [
           {
             "tag": "1",
-            "title": "카메라 4대 영상",
+            "title": "fisheye 카메라 영상",
             "lines": [
-              "최근 몇 순간의 영상을 함께 씀"
+              "최근 4시점 영상을 함께 입력"
             ]
           },
           {
             "tag": "2",
             "title": "AI 모델이 주변을 3D로 만듦",
             "lines": [
-              "작은 색 점 수십만 개로 모양과 거리를 표현"
+              "작은 색 점(Gaussian)으로 모양과 거리 예측"
             ],
             "mark": "changed"
           },
           {
             "tag": "3",
-            "title": "위에서 내려다보고 그림",
+            "title": "위에서 정사영 render",
             "lines": [
-              "물체가 제자리, 제 모양으로 나옴"
+              "4시점 3D를 한 시각으로 모아 top view 생성"
             ],
             "mark": "changed"
           }
@@ -158,137 +134,239 @@
   },
   "journey": [
     {
-      "id": "P0",
-      "period": "8–9월",
-      "title": "가상 주차장 만들기",
-      "text": "3D 프로그램으로 지하주차장과 카메라 4대 달린 차를 만들었다. 정답(실제 거리, 위에서 본 모습)을 알 수 있어 이후 모든 시험의 기준이 된다.",
-      "status": "done"
-    },
-    {
       "id": "P1",
       "period": "10월",
-      "title": "주행하며 3D 지도 쌓기",
-      "text": "달리는 동안 3D 지도를 조금씩 고쳐 나가는 기존 기술을 시험했다. 지금 주차 화면보다 흐려서, 바닥은 다른 방법으로 그리기로 하고 중단했다.",
+      "title": "주행 중 3D 지도 고쳐 가기",
+      "text": "주행 중 Gaussian 지도를 고쳐 가는 방식 → top view가 AVM보다 흐려 종료함",
       "status": "closed"
     },
     {
       "id": "P2",
       "period": "10월",
-      "title": "바닥과 물체 나누기",
-      "text": "지나온 바닥을 사진처럼 이어 붙이고 물체만 따로 빼내자 늘어짐이 절반으로 줄었다.",
+      "title": "바닥 누적과 장애물 분리",
+      "text": "바닥을 시간에 따라 누적하고 장애물을 따로 분리함 → 장애물 모양을 알 수 없어 다음 방식으로 넘어감",
       "status": "done"
     },
     {
       "id": "P3",
       "period": "11월",
-      "title": "11월 방식: 실제 주차장 영상에 적용",
-      "text": "공개된 실제 주차장 영상에서 바닥 지도와 차가 선 자리를 표시했지만, 차 모양이 반쯤만 잡히고 한 장면에 1.5초가 걸렸다.",
+      "title": "실제 주차장 바닥 지도 + 장애물 영역",
+      "text": "실제 주차장(AVM-SLAM)에서 늘어진 차를 지우고 점유 영역을 표시함. 다만 외곽 누락과 느린 속도(1.5초) 때문에 새 방식으로 옮김",
       "status": "done"
     },
     {
       "id": "P4",
-      "period": "11월 말–",
-      "title": "3D를 한 번에 만드는 AI 모델",
-      "text": "영상을 넣으면 주변 3D를 한 번에 내놓는 공개 모델(STORM)을 우리 카메라에 맞게 고쳐 다시 학습하는 중이다. 이 연구의 측정으로 한 번에 0.12초가 걸린다.",
+      "period": "11월 말–12월",
+      "title": "3D를 한 번에 만드는 AI 모델(STORM)",
+      "text": "실외 도로 데이터(KITTI-360)로 다시 학습해 거리 오차를 val 5.5 %, test 8.9 %까지 낮춤. 실제 주차장 4대 입력에서 거리가 어긋나는 문제를 확인 중",
       "status": "active"
     }
   ],
+  "compare": {
+    "before": {
+      "src": "media/fig4_before.jpg",
+      "label": "KITTI-360 학습 전",
+      "alt": "KITTI-360 학습 전 모델의 AVM-SLAM top view. 주차선과 노란 연석이 흐리게 번짐."
+    },
+    "after": {
+      "src": "media/fig4_after.jpg",
+      "label": "KITTI-360 학습 후",
+      "alt": "KITTI-360 학습 후 모델의 AVM-SLAM top view. 주차선이 또렷하나 4대 합산 시 겹쳐 보임."
+    },
+    "caption": "같은 순간의 지하주차장 top view. 왼쪽 학습 전은 흐리게 번지고, 오른쪽 학습 후는 선이 또렷하지만 4대를 합치면 같은 선이 두 줄로 겹침.",
+    "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+  },
   "media": [
     {
-      "kind": "pair",
-      "items": [
+      "id": "g_groups",
+      "kind": "quad_zoom",
+      "panels": [
         {
-          "src": "media/real_avm_660.jpg",
-          "label": "지금 주차 화면(AVM)",
-          "alt": "실제 실내 주차장의 지금 화면. 옆에 주차된 차가 바닥에 길게 늘어져 있다."
+          "title": "양옆 2대만",
+          "verdict": "선 한 줄",
+          "warn": false,
+          "full": "media/fig5_side_full.jpg",
+          "zoom": "media/fig5_side_zoom.jpg",
+          "alt_full": "양옆 2대만 입력한 top view 전체",
+          "alt_zoom": "양옆 2대만 입력한 top view 확대: 흰 주차선 한 줄"
         },
         {
-          "src": "media/real_ours_660.jpg",
-          "label": "11월 방식",
-          "alt": "같은 순간의 바닥 지도. 늘어진 차가 사라지고 차가 선 자리가 보라색으로 표시된다."
+          "title": "앞·뒤 2대만",
+          "verdict": "선 한 줄",
+          "warn": false,
+          "full": "media/fig5_fb_full.jpg",
+          "zoom": "media/fig5_fb_zoom.jpg",
+          "alt_full": "앞·뒤 2대만 입력한 top view 전체",
+          "alt_zoom": "앞·뒤 2대만 입력한 top view 확대: 흰 주차선 한 줄"
+        },
+        {
+          "title": "4대를 한 번에",
+          "verdict": "선 두 줄",
+          "warn": true,
+          "full": "media/fig5_all4_full.jpg",
+          "zoom": "media/fig5_all4_zoom.jpg",
+          "alt_full": "4대를 한 번에 입력한 top view 전체",
+          "alt_zoom": "4대를 한 번에 입력한 top view 확대: 흰 주차선 두 줄"
+        },
+        {
+          "title": "2대씩 따로 예측해 합침",
+          "verdict": "똑같이 두 줄",
+          "warn": true,
+          "full": "media/fig5_split_full.jpg",
+          "zoom": "media/fig5_split_zoom.jpg",
+          "alt_full": "2대씩 따로 예측해 합친 top view 전체",
+          "alt_zoom": "2대씩 따로 예측해 합친 top view 확대: 흰 주차선 두 줄"
         }
       ],
-      "title": "실제 주차장, 같은 순간",
-      "caption": "오른쪽은 늘어진 차를 지우고 차가 선 자리만 보라색으로 표시했다. 비어 있던 바닥은 앞서 지나며 본 영상으로 채웠다.",
-      "source": "공개된 실제 주차장 영상 자료(AVM-SLAM, 2024년 발표)",
-      "id": "g_pair"
+      "title": "카메라 2대씩 넣을 때와 4대를 합칠 때 차이",
+      "caption": "양옆 2대만 또는 앞·뒤 2대만 넣으면 주차선이 한 줄이지만, 4대를 합치면 같은 흰 선이 0.5 m 떨어진 두 줄로 그려짐.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
+      "wide": true
     },
     {
-      "kind": "video",
-      "src": "media/ghv_map_grow.mp4",
-      "poster": "media/ghv_map_grow.jpg",
-      "alt": "실제 주차장 통로를 지나며 양쪽 주차칸 바닥이 채워지는 지도 영상",
-      "title": "11월 방식: 30초 동안 쌓이는 바닥 지도",
-      "caption": "노란 선은 지나온 길, 보라색은 차와 기둥이 선 자리, 회색은 아직 카메라에 들어오지 않은 곳이다.",
-      "source": "공개된 실제 주차장 영상 자료(AVM-SLAM, 2024년 발표)",
-      "wide": true,
-      "id": "g_map"
-    },
-    {
+      "id": "g_height",
       "kind": "image",
-      "src": "media/storm_before_after.jpg",
-      "alt": "어안 카메라 영상 한 장의 원본, 학습 전, 학습 후 모습과 각각의 거리 지도",
-      "title": "새 AI 모델: 학습 전과 후",
-      "caption": "위 줄은 모델이 다시 그린 영상, 아래 줄은 거리 지도다(파란색일수록 가깝고 빨간색일수록 멀다). 학습 전에는 바닥까지 멀게 쟀고, 학습 후에는 정답 거리에 가까워졌다.",
-      "source": "가상 주차장 · 자체 실험",
-      "id": "g_storm"
+      "src": "media/fig7_camera_height.png",
+      "title": "두 데이터의 fisheye 높이·기울기",
+      "caption": "학습에 쓴 KITTI-360 카메라는 2.0 m 높이에서 수평으로, 주차장 차량 카메라는 0.6–1.2 m 높이에서 아래로 기울어져 봄.",
+      "alt": "KITTI-360과 주차장 차량의 fisheye 카메라 높이와 기울기를 옆에서 비교한 그림",
+      "source": "",
+      "wide": true
     }
   ],
   "next": [
     {
-      "title": "위에서 본 화면으로 그리기",
-      "detail": "AI 모델이 만든 3D를 위에서 내려다본 화면으로 그려, 지금 주차 화면과 같은 순간끼리 비교한다."
+      "title": "축척 확인",
+      "detail": "주차장 차량의 보정된 카메라 높이와 AI 모델이 예측한 바닥 높이를 비교해 실제 거리 축척을 확인함"
     },
     {
-      "title": "실제 주차장 영상으로 학습",
-      "detail": "가상 주차장에서 익힌 거리 계산이 실제 영상에서도 맞도록 다시 학습한다."
-    },
-    {
-      "title": "전체 계산 시간 재기",
-      "detail": "영상을 읽는 순간부터 화면이 나올 때까지 걸리는 시간을 잰다."
+      "title": "전체 계산 시간 측정",
+      "detail": "영상 입력부터 top view 출력까지 전체 경로의 처리 시간을 측정함(현재 추론 181 ms, A100)"
     }
+  ],
+  "limits_title": "한계: 주차장 fisheye 4대에서 거리가 맞지 않음",
+  "limits": [
+    "학습 후 같은 연석이 2.0 m에서 3.5 m로 멀어짐(양옆 fisheye 2대만 넣어도 같음)",
+    "fisheye 4대를 함께 넣으면 양옆 묶음과 앞·뒤 묶음이 같은 주차선을 0.5 m 떨어진 두 줄로 그림",
+    "AVM-SLAM에는 정답 거리가 없어 어느 쪽이 실제 거리인지 모름",
+    "KITTI-360 fisheye는 2.0 m 높이에서 수평으로, 주차장 차량 fisheye는 0.6–1.2 m 높이에서 20–40° 아래로 봄"
   ],
   "glossary": [
     {
-      "term": "어안 렌즈",
-      "def": "물고기 눈처럼 180° 넘게 넓게 보는 렌즈. 화면 가장자리가 휘어 보인다."
+      "term": "fisheye",
+      "def": "물고기 눈처럼 180° 안팎을 넓게 찍는 렌즈. 화면 가장자리가 휘어 보임."
     },
     {
-      "term": "AVM",
-      "def": "카메라 4대 영상을 바닥에 펼쳐 붙여, 차를 위에서 본 것처럼 보여 주는 지금의 주차 보조 화면."
+      "term": "top view",
+      "def": "차를 중심으로 위에서 똑바로 내려다본 화면."
     },
     {
-      "term": "탑뷰",
-      "def": "위에서 똑바로 내려다본 화면."
+      "term": "GT AVM",
+      "def": "AVM-SLAM 데이터셋이 제공하는 기존 방식의 주차 보조 화면. 카메라 4대 영상을 바닥에 펼쳐 붙임."
     },
     {
-      "term": "가상 주차장",
-      "def": "3D 그래픽 프로그램(Blender)으로 만든 주차장과 주행 영상. 실제 거리와 모양을 정확히 알 수 있어 채점 기준으로 쓴다."
+      "term": "LiDAR",
+      "def": "레이저로 주변 물체까지의 실제 거리를 재는 센서. KITTI-360에서 정답 거리로 사용함."
     },
     {
-      "term": "AI 모델",
-      "def": "영상을 입력받아 계산을 거쳐 거리나 3D 모양 같은 결과를 내놓는 프로그램."
+      "term": "KITTI-360",
+      "def": "실외 도로에서 지붕 양옆 fisheye 2대와 LiDAR로 찍은 공개 데이터셋. 이 연구의 학습 데이터."
+    },
+    {
+      "term": "AVM-SLAM",
+      "def": "실내 지하주차장에서 fisheye 4대와 바퀴 속도·IMU로 찍은 공개 데이터셋. 정답 거리가 없으며 test 전용으로 사용함."
     },
     {
       "term": "STORM",
-      "def": "엔비디아(NVIDIA)가 2025년에 공개한 AI 모델. 여러 카메라 영상에서 주변 3D를 한 번에 만든다. 논문 기준 약 0.2초, 이 연구의 측정으로 약 0.12초가 걸린다."
-    },
-    {
-      "term": "학습 · 다시 학습",
-      "def": "정답이 있는 예제를 보여 주며 모델 내부의 계산 값을 조금씩 고치는 과정. 이미 학습된 모델을 우리 카메라에 맞게 더 고치는 것이 다시 학습이다."
-    },
-    {
-      "term": "거리를 10 % 이내로 맞힌 비율",
-      "def": "모델이 잰 거리가 실제 거리와 10 % 이내로 맞은 화면 점의 비율. 실제 10 m인 곳을 9–11 m로 재면 맞은 것으로 센다."
-    },
-    {
-      "term": "그래픽카드",
-      "def": "화면 처리와 AI 계산을 빠르게 하는 컴퓨터 부품. 계산 시간은 같은 부품으로 재야 비교할 수 있다."
+      "def": "여러 카메라 영상에서 주변 3D(Gaussian)를 한 번에 예측하는 공개 AI 모델(ICLR 2025)."
     }
   ],
-  "limits": [
-    "실제 주차장 영상에는 기준이 되는 실제 거리 값이 없어, 거리가 맞는지는 간접적으로만 확인한다.",
-    "학습에 쓴 가상 주차장 주행은 6개이고 대부분 같은 건물 안이다. 다른 주차장에서도 같은 결과가 나오는지는 확인하지 못했다.",
-    "조건마다 학습을 한 번씩만 실행해, 같은 조건으로 다시 학습했을 때 결과가 얼마나 달라지는지 확인하지 못했다."
+  "drawer_figures": [
+    {
+      "id": "g-fig4",
+      "kind": "compare_panel",
+      "aside": {
+        "src": "media/fig4_inputs.jpg",
+        "label": "입력: fisheye 4대 (앞·뒤·왼쪽·오른쪽)",
+        "alt": "AVM-SLAM 지하주차장 fisheye 4대 입력 영상"
+      },
+      "slider_label": "top view 비교 (위쪽 = 차 앞)",
+      "before": {
+        "src": "media/fig4_before.jpg",
+        "label": "학습 전",
+        "alt": "KITTI-360 학습 전 top view"
+      },
+      "after": {
+        "src": "media/fig4_after.jpg",
+        "label": "학습 후",
+        "alt": "KITTI-360 학습 후 top view"
+      },
+      "title": "AVM-SLAM 입력 4장과 학습 전후 top view",
+      "caption": "학습 전은 주차선과 노란 연석이 흐리게 번지고, 학습 후는 선이 또렷하지만 같은 선·벽이 여러 겹으로 그려짐.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+    },
+    {
+      "id": "g-fig5",
+      "kind": "quad_zoom",
+      "panels": [
+        {
+          "title": "양옆 2대만",
+          "verdict": "선 한 줄",
+          "warn": false,
+          "full": "media/fig5_side_full.jpg",
+          "zoom": "media/fig5_side_zoom.jpg",
+          "alt_full": "양옆 2대만 입력한 top view 전체",
+          "alt_zoom": "양옆 2대만 입력한 top view 확대"
+        },
+        {
+          "title": "앞·뒤 2대만",
+          "verdict": "선 한 줄",
+          "warn": false,
+          "full": "media/fig5_fb_full.jpg",
+          "zoom": "media/fig5_fb_zoom.jpg",
+          "alt_full": "앞·뒤 2대만 입력한 top view 전체",
+          "alt_zoom": "앞·뒤 2대만 입력한 top view 확대"
+        },
+        {
+          "title": "4대를 한 번에",
+          "verdict": "선 두 줄",
+          "warn": true,
+          "full": "media/fig5_all4_full.jpg",
+          "zoom": "media/fig5_all4_zoom.jpg",
+          "alt_full": "4대를 한 번에 입력한 top view 전체",
+          "alt_zoom": "4대를 한 번에 입력한 top view 확대"
+        },
+        {
+          "title": "2대씩 따로 예측해 합침",
+          "verdict": "똑같이 두 줄",
+          "warn": true,
+          "full": "media/fig5_split_full.jpg",
+          "zoom": "media/fig5_split_zoom.jpg",
+          "alt_full": "2대씩 따로 예측해 합친 top view 전체",
+          "alt_zoom": "2대씩 따로 예측해 합친 top view 확대"
+        }
+      ],
+      "title": "카메라 묶음별 AVM-SLAM top view 비교",
+      "caption": "양옆 2대만 또는 앞·뒤 2대만 넣으면 선이 한 줄, 4대를 합치면 같은 선이 0.5 m 떨어진 두 줄로 그려짐.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+    },
+    {
+      "id": "g-fig6",
+      "kind": "compare_panel",
+      "slider_label": "양옆 2대만 입력 · 흰 점선 = 차 중심, 노란 점선 = 노란 연석",
+      "before": {
+        "src": "media/fig6_curb_before.jpg",
+        "label": "학습 전 · 2.0 m",
+        "alt": "학습 전 양옆 2대 top view, 연석 2.0 m"
+      },
+      "after": {
+        "src": "media/fig6_curb_after.jpg",
+        "label": "학습 후 · 3.5 m",
+        "alt": "학습 후 양옆 2대 top view, 연석 3.5 m"
+      },
+      "title": "양옆 2대 입력 시 노란 연석 위치 변화",
+      "caption": "차 중심에서 노란 연석까지 거리가 학습 전 2.0 m에서 학습 후 3.5 m(1.7배)로 달라짐. 정답 거리가 없어 실제 거리 확인 불가.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+    }
   ]
 }

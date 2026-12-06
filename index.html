@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>카메라 4대로 주차장을 위에서 본 화면 만들기 · 연구 현황</title>
-  <meta name="description" content="차에 달린 카메라 4대의 영상만으로, 차 주변 가로·세로 12 m를 위에서 내려다본 화면을 만드는 연구다. 지금 차에 들어간 화면은 옆에 주차된 차를 바닥에 길게 늘려 그린다. 이 늘어짐을 없애는 것이 목표다.">
+  <title>fisheye 카메라 4대로 주차장 top view 만들기 · 연구 현황</title>
+  <meta name="description" content="차에 달린 fisheye 카메라 4대 영상으로 주차장을 위에서 내려다본 화면(top view)을 만드는 연구임. 지금 차에 들어간 화면(GT AVM)은 옆에 선 차를 바닥에 길게 늘려 그림.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -32,91 +32,70 @@
   <div class="container hero__grid">
     <div class="hero__text">
       <p class="eyebrow">연구 현황 · 일반용</p>
-      <h1 class="hero__title" id="hero-title">카메라 4대로 주차장을 위에서 본 화면 만들기</h1>
-      <p class="hero__lead">차에 달린 카메라 4대의 영상만으로, 차 주변 가로·세로 12 m를 위에서 내려다본 화면을 만드는 연구다. 지금 차에 들어간 화면은 옆에 주차된 차를 바닥에 길게 늘려 그린다. 이 늘어짐을 없애는 것이 목표다.</p>
+      <h1 class="hero__title" id="hero-title">fisheye 카메라 4대로 주차장 top view 만들기</h1>
+      <p class="hero__lead">차에 달린 fisheye 카메라 4대 영상으로 주차장을 위에서 내려다본 화면(top view)을 만드는 연구임. 지금 차에 들어간 화면(GT AVM)은 옆에 선 차를 바닥에 길게 늘려 그림.</p>
     </div>
     <div class="status-card">
-      <div class="status-card__head"><span class="badge badge--active">진행 중</span><p class="status-card__phase">지금 하는 일</p></div>
-      <p class="status-card__now">AI 모델이 거리를 맞게 재도록 다시 학습시키는 단계</p>
-      <p class="status-card__step"><strong>3</strong> / 6단계</p>
-      <ol class="progress" aria-label="6단계 진행 상황"><li class="progress__step progress__step--done" title="1단계 영상 연결"><span class="visually-hidden">1단계 영상 연결: 완료</span></li><li class="progress__step progress__step--done" title="2단계 기존 모델 평가"><span class="visually-hidden">2단계 기존 모델 평가: 완료</span></li><li class="progress__step progress__step--active" title="3단계 가상 주차장으로 다시 학습"><span class="visually-hidden">3단계 가상 주차장으로 다시 학습: 진행 중</span></li><li class="progress__step progress__step--todo" title="4단계 위에서 본 화면 그리기"><span class="visually-hidden">4단계 위에서 본 화면 그리기: 예정</span></li><li class="progress__step progress__step--todo" title="5단계 실제 주차장 영상 학습"><span class="visually-hidden">5단계 실제 주차장 영상 학습: 예정</span></li><li class="progress__step progress__step--todo" title="6단계 전체 계산 시간 측정"><span class="visually-hidden">6단계 전체 계산 시간 측정: 예정</span></li></ol>
-      <p class="status-card__summary">가상 주차장에서는 화면 점의 <strong>93 %</strong>가 실제 거리와 10 % 이내로 맞는다. 실제 주차장 영상에서는 아직 흐리게 그린다. 다음은 위에서 본 화면으로 그리기(4단계)와 실제 주차장 영상 학습(5단계)이다.</p>
+      <div class="status-card__head"><span class="badge badge--active">진행 중</span><p class="status-card__phase">현재 단계</p></div>
+      <p class="status-card__now">실제 주차장 영상에서 top view 거리 어긋남 확인 단계</p>
+      <p class="status-card__step"><strong>3</strong> / 5단계</p>
+      <ol class="progress" aria-label="5단계 진행 상황"><li class="progress__step progress__step--done" title="1단계 데이터 연결"><span class="visually-hidden">1단계 데이터 연결: 완료</span></li><li class="progress__step progress__step--done" title="2단계 KITTI-360 학습"><span class="visually-hidden">2단계 KITTI-360 학습: 완료</span></li><li class="progress__step progress__step--active" title="3단계 주차장 top view 확인"><span class="visually-hidden">3단계 주차장 top view 확인: 진행 중</span></li><li class="progress__step progress__step--todo" title="4단계 축척 확인"><span class="visually-hidden">4단계 축척 확인: 예정</span></li><li class="progress__step progress__step--todo" title="5단계 전체 계산 시간"><span class="visually-hidden">5단계 전체 계산 시간: 예정</span></li></ol>
+      <p class="status-card__summary">실외 도로 데이터(KITTI-360)로 다시 학습하자 거리 오차가 크게 줄고 지하주차장 주차선이 또렷해짐. 다만 카메라 4대를 합치면 같은 선이 두 겹으로 그려지는 한계가 남음.</p>
       <a class="button" href="#next">남은 과제 보기</a>
     </div>
   </div>
   <div class="container">
-    <h2 class="visually-hidden">숫자로 본 현황</h2>
-    <ul class="kpis kpis--3">
-<li class="kpi">
-  <div class="kpi__head">
-    <h3 class="kpi__label">거리를 10 % 이내로 맞힌 비율</h3>
-    <span class="badge badge--done">개선됨</span>
+    <h2 class="visually-hidden">현재 결과 요약</h2>
+    <ol class="summary-lines"><li class="summary-line">
+  <div class="summary-line__body">
+    <span class="summary-line__num" aria-hidden="true">1</span>
+    <p class="summary-line__text">실외 도로(KITTI-360) 거리 오차 val <strong>57.3 % → 5.5 %</strong>, test <strong>8.9 %</strong>(오차 10 % 이내 <strong>54.1 %</strong>)</p>
   </div>
-  <p class="kpi__value">
-    <span class="kpi__before"><span class="kpi__before-label">학습 전</span><span class="kpi__before-num">39</span></span><span class="kpi__arrow" aria-hidden="true">→</span>
-    <span class="kpi__after"><span class="visually-hidden">현재 값 </span>93</span><span class="kpi__unit">%</span>
-  </p>
-  <p class="kpi__context">가상 주차장 · 학습에 쓰지 않은 장면</p>
-  <p class="kpi__note">실제 거리와 10 % 이내로 맞힌 화면 화소(점)의 비율이다. 높을수록 좋다.</p>
-  <button type="button" class="kpi__more" data-drawer="m-g_storm" data-drawer-title="거리를 10 % 이내로 맞힌 비율: 근거">근거 그림 보기</button>
-</li>
-<li class="kpi">
-  <div class="kpi__head">
-    <h3 class="kpi__label">한 장면 계산 시간</h3>
-    <span class="badge badge--hold">전체 시간 측정 전</span>
+  <button type="button" class="summary-line__btn" data-drawer="g-depth-chart" data-drawer-title="KITTI-360 거리 오차">Figure</button>
+</li><li class="summary-line">
+  <div class="summary-line__body">
+    <span class="summary-line__num" aria-hidden="true">2</span>
+    <p class="summary-line__text">실제 주차장(AVM-SLAM) top view: 주차선은 또렷해짐, 카메라 4대를 합치면 같은 선·벽이 여러 겹으로 그려짐</p>
   </div>
-  <p class="kpi__value">
-    <span class="kpi__before"><span class="kpi__before-label">11월 방식</span><span class="kpi__before-num">1.5</span></span><span class="kpi__arrow" aria-hidden="true">→</span>
-    <span class="kpi__after"><span class="visually-hidden">현재 값 </span>0.12</span><span class="kpi__unit">초</span>
-  </p>
-  <p class="kpi__context">11월 방식과 같은 그래픽카드(RTX 4070 Ti)</p>
-  <p class="kpi__note">새 값은 AI 모델 계산 시간만 잰 것이다. 영상을 읽고 화면을 그리는 시간까지 넣은 전체 시간은 6단계에서 잰다.</p>
-  
-</li>
-<li class="kpi">
-  <div class="kpi__head">
-    <h3 class="kpi__label">실제 주차장 영상 화질</h3>
-    <span class="badge badge--risk">기준 미달</span>
+  <button type="button" class="summary-line__btn" data-drawer="m-g-fig4,m-g-fig5" data-drawer-title="실제 주차장 학습 전후 및 카메라 묶음 비교">Figure</button>
+</li><li class="summary-line">
+  <div class="summary-line__body">
+    <span class="summary-line__num" aria-hidden="true">3</span>
+    <p class="summary-line__text">같은 노란 연석이 학습 전 <strong>2.0 m</strong>, 학습 후 <strong>3.5 m</strong>. 정답 거리가 없어 어느 쪽이 실제 거리인지 모름</p>
   </div>
-  <p class="kpi__value">
-    
-    <span class="kpi__after"><span class="visually-hidden">현재 값 </span>비교 기준보다 흐림</span>
-  </p>
-  <p class="kpi__context">공개된 실제 주차장 영상 기준</p>
-  <p class="kpi__note">가장 가까운 순간의 실제 사진을 그대로 가져다 쓴 화면보다 흐리다. 실제 영상으로 학습하는 5단계에서 개선할 과제다.</p>
-  
-</li></ul>
+  <button type="button" class="summary-line__btn" data-drawer="m-g-fig6" data-drawer-title="노란 연석 위치 변화">Figure</button>
+</li></ol>
   </div>
 </section>
 <section class="section" id="problem" aria-labelledby="problem-title">
   <div class="container">
     <p class="eyebrow">문제</p>
-    <h2 class="section__title" id="problem-title">지금 주차 화면은 무엇이 문제인가</h2>
+    <h2 class="section__title" id="problem-title">지금 주차 화면의 문제</h2>
     
-    <div class="section__body"><p class="answer">지금 주차 화면은 높이가 있는 물체를 바닥에 늘려 그린다</p><div class="split">
-  <figure class="figure"><video class="media-frame" src="media/gt_vs_avm.mp4" poster="media/gt_vs_avm.jpg" aria-label="가상 주차장에서 실제 모습과 지금 화면을 나란히 놓은 영상. 지금 화면에서는 옆의 검은 차가 바닥에 길게 번진다." muted loop playsinline controls preload="none" data-autoplay></video>
-    <figcaption class="figure__caption">왼쪽: 실제 모습(가상 주차장을 위에서 내려다본 정답). 오른쪽: 지금 주차 화면(AVM). 오른쪽 위의 검은 차가 길게 늘어난다. <span class="figure__source">출처: 가상 주차장 · 자체 제작</span></figcaption></figure>
-  <div class="prose"><p class="lead">지금 차에 들어간 화면(AVM)은 카메라 4대 영상을 바닥에 펼쳐 붙여 만든다. 영상 속 모든 것을 바닥에 붙은 그림으로 보기 때문에, 차 옆면처럼 높이가 있는 부분은 실제보다 먼 바닥에 그려진다.</p><ul class="bullets"><li>주차선과 바닥 글씨는 정확하게 나온다.</li><li>옆에 선 차, 기둥, 벽은 바깥으로 길게 늘어나 모양과 위치를 알 수 없다.</li><li>카메라가 낮게 달려 있을수록 더 많이 늘어난다.</li></ul></div>
+    <div class="section__body"><p class="answer">지금 주차 화면은 높이가 있는 물체를 바닥에 늘려 그림</p><div class="split">
+  <figure class="figure"><a class="media-link" href="media/real_avm_660.jpg" aria-label="GT AVM: 원본 크기로 열기"><img class="media-frame" src="media/real_avm_660.jpg" width="700" height="844" alt="실제 실내 지하주차장의 GT AVM. 양옆에 주차된 차가 바닥에 길게 늘어져 보임." loading="lazy" decoding="async"></a>
+    <figcaption class="figure__caption">실제 지하주차장 GT AVM. 주차선은 또렷하지만 양옆에 주차된 차가 바깥으로 길게 늘어짐. <span class="figure__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</span></figcaption></figure>
+  <div class="prose"><p class="lead">지금 차에 들어간 화면(GT AVM)은 카메라 4대 영상을 바닥 평면에 펼쳐 붙여 만듦. 영상 속 모든 것을 바닥 그림으로 보기 때문에 차 옆면처럼 높이가 있는 부분은 실제보다 먼 바닥에 그려짐.</p><ul class="bullets"><li>주차선과 바닥 표시는 정확하게 나옴</li><li>옆에 선 차·기둥·벽은 바깥으로 길게 늘어나 모양과 위치를 알 수 없음</li><li>카메라가 낮게 달릴수록 늘어짐이 커짐</li></ul></div>
 </div></div>
   </div>
 </section>
 <section class="section section--subtle" id="try" aria-labelledby="try-title">
   <div class="container">
     <p class="eyebrow">직접 보기</p>
-    <h2 class="section__title" id="try-title">지금 화면에서는 얼마나 늘어나는가</h2>
-    <p class="section__lead">슬라이더를 움직이면 옆에서 본 그림과 숫자가 바로 바뀐다.</p>
+    <h2 class="section__title" id="try-title">물체 높이에 따른 늘어짐 계산</h2>
+    
     <div class="section__body">
 <div class="calc" data-calc>
   <div class="calc__controls">
     <div class="field">
-      <label for="calc-h">물체 높이 <output class="field__value" for="calc-h" data-out="h">0.5 m</output></label>
+      <label for="calc-h">물체 높이 <output class="field__value" for="calc-h" data-out="h">0.50 m</output></label>
       <input id="calc-h" type="range" min="0" max="1.2" step="0.05" value="0.5" data-in="h">
-      <p class="field__hint">0 m는 바닥 표시, 0.5 m는 차 문 아래쪽 정도다.</p>
+      <p class="field__hint">0 m는 바닥 표시, 0.5 m는 차 문 아래쪽 높이임.</p>
     </div>
     <div class="field">
-      <label for="calc-H">카메라 높이 <output class="field__value" for="calc-H" data-out="H">1.0 m</output></label>
+      <label for="calc-H">카메라 높이 <output class="field__value" for="calc-H" data-out="H">1.00 m</output></label>
       <input id="calc-H" type="range" min="0.6" max="1.4" step="0.05" value="1.0" data-in="H">
-      <p class="field__hint">실제 차량 기준 앞 카메라 약 0.66 m, 옆 카메라 약 1.0 m.</p>
+      <p class="field__hint">주차장 차량은 차체 높이에 fisheye 카메라가 달림.</p>
     </div>
     <div class="field">
       <label for="calc-d">실제 거리 <output class="field__value" for="calc-d" data-out="d">2.0 m</output></label>
@@ -125,7 +104,7 @@
   </div>
   <div class="calc__result">
     <svg class="calc__svg" viewBox="0 0 520 220" role="img" aria-labelledby="calc-svg-title" data-svg>
-      <title id="calc-svg-title">옆에서 본 그림: 카메라에서 물체의 한 점을 지나는 선이 바닥에 닿는 곳</title>
+      <title id="calc-svg-title">옆에서 본 그림: 카메라에서 물체의 한 점을 지나는 선이 바닥에 닿는 위치</title>
       <line class="calc__ground" x1="10" y1="190" x2="510" y2="190"/>
       <line class="calc__pole" data-el="pole" x1="40" y1="190" x2="40" y2="90"/>
       <circle class="calc__cam" data-el="cam" cx="40" cy="90" r="7"/>
@@ -138,106 +117,96 @@
     </svg>
     <p class="calc__readout" aria-live="polite" data-readout></p>
   </div>
-</div><aside class="explain" aria-label="계산식"><p class="explain__title">계산식</p><div class="explain__body"><p>지금 화면은 물체의 한 점을 아래 거리의 바닥에 그린다.</p><div class="math math--block" data-tex="\text{그려지는 거리} = \text{실제 거리} \times \frac{\text{카메라 높이}}{\text{카메라 높이} - \text{점의 높이}}" data-display="true">\text{그려지는 거리} = \text{실제 거리} \times \frac{\text{카메라 높이}}{\text{카메라 높이} - \text{점의 높이}}</div><p>점의 높이가 카메라 높이에 가까워질수록 아래쪽 빼기 값이 0에 가까워져, 그려지는 거리가 끝없이 멀어진다. 카메라보다 높은 부분은 바닥 어디에도 그려지지 않는다.</p></div></aside></div>
+</div><aside class="explain" aria-label="계산식"><p class="explain__title">계산식</p><div class="explain__body"><p>지금 화면은 물체의 한 점을 아래 거리의 바닥에 그림.</p><div class="math math--block" data-tex="\text{그려지는 거리} = \text{실제 거리} \times \frac{\text{카메라 높이}}{\text{카메라 높이} - \text{점의 높이}}" data-display="true">\text{그려지는 거리} = \text{실제 거리} \times \frac{\text{카메라 높이}}{\text{카메라 높이} - \text{점의 높이}}</div><p>점의 높이가 카메라 높이에 가까워질수록 분모가 0에 가까워져 그려지는 거리가 끝없이 멀어짐. 카메라보다 높은 부분은 바닥에 그려지지 않음.</p></div></aside></div>
   </div>
 </section>
 <section class="section" id="how" aria-labelledby="how-title">
   <div class="container">
     <p class="eyebrow">새 방식</p>
-    <h2 class="section__title" id="how-title">새 방식은 무엇이 다른가</h2>
-    <p class="section__lead">영상을 바닥에 펼쳐 붙이는 대신, 주변의 입체 모양을 먼저 만든 뒤 위에서 내려다본다.</p>
-    <div class="section__body"><p class="answer">지금 화면과 새 방식의 처리 순서</p><figure class="diagram"><ul class="legend legend--diagram" aria-label="구조도 범례"><li><span class="legend__box legend__box--changed" aria-hidden="true"></span>파란 테두리: 바꾼 부분</li></ul><div class="flow flow--muted"><h3 class="flow__label">지금 화면 (AVM)</h3><ol class="flow__nodes"><li class="node">
+    <h2 class="section__title" id="how-title">지금 화면과 새 방식의 처리 순서</h2>
+    
+    <div class="section__body"><figure class="diagram"><ul class="legend legend--diagram" aria-label="구조도 범례"><li><span class="legend__box legend__box--changed" aria-hidden="true"></span>바꾼 부분</li></ul><div class="flow flow--muted"><h3 class="flow__label">지금 화면 (GT AVM)</h3><ol class="flow__nodes"><li class="node">
   <p class="node__tag">1</p>
-  <h4 class="node__title">카메라 4대 영상</h4>
-  <ul class="node__lines"><li>차 앞·뒤·양옆, 180° 넘게 넓게 보는 어안 렌즈</li></ul>
-  
+  <h4 class="node__title">fisheye 카메라 4대 영상</h4>
+  <ul class="node__lines"><li>차 앞·뒤·양옆 180° 이상 넓게 촬영</li></ul>
 </li><li class="flow__arrow" aria-hidden="true"></li><li class="node">
   <p class="node__tag">2</p>
   <h4 class="node__title">영상을 바닥에 펼침</h4>
-  <ul class="node__lines"><li>모든 것을 바닥 그림으로 취급</li></ul>
-  
+  <ul class="node__lines"><li>모든 물체를 바닥 평면으로 가정</li></ul>
 </li><li class="flow__arrow" aria-hidden="true"></li><li class="node node--risk">
-  <p class="node__tag">3<span class="node__flag">문제</span></p>
+  <p class="node__tag">3</p>
   <h4 class="node__title">위에서 본 화면</h4>
-  <ul class="node__lines"><li>높이가 있는 물체가 늘어남</li></ul>
-  
-</li></ol></div><div class="flow flow--accent"><h3 class="flow__label">새 방식 (이 연구)</h3><ol class="flow__nodes"><li class="node">
+  <ul class="node__lines"><li>높이가 있는 차·기둥이 늘어남</li></ul>
+</li></ol></div><div class="flow flow--accent"><h3 class="flow__label">새 방식 (STORM fisheye 적용)</h3><ol class="flow__nodes"><li class="node">
   <p class="node__tag">1</p>
-  <h4 class="node__title">카메라 4대 영상</h4>
-  <ul class="node__lines"><li>최근 몇 순간의 영상을 함께 씀</li></ul>
-  
+  <h4 class="node__title">fisheye 카메라 영상</h4>
+  <ul class="node__lines"><li>최근 4시점 영상을 함께 입력</li></ul>
 </li><li class="flow__arrow" aria-hidden="true"></li><li class="node node--changed">
-  <p class="node__tag">2<span class="node__flag">바꾼 부분</span></p>
+  <p class="node__tag">2</p>
   <h4 class="node__title">AI 모델이 주변을 3D로 만듦</h4>
-  <ul class="node__lines"><li>작은 색 점 수십만 개로 모양과 거리를 표현</li></ul>
-  
+  <ul class="node__lines"><li>작은 색 점(Gaussian)으로 모양과 거리 예측</li></ul>
 </li><li class="flow__arrow" aria-hidden="true"></li><li class="node node--changed">
-  <p class="node__tag">3<span class="node__flag">바꾼 부분</span></p>
-  <h4 class="node__title">위에서 내려다보고 그림</h4>
-  <ul class="node__lines"><li>물체가 제자리, 제 모양으로 나옴</li></ul>
-  
-</li></ol></div></figure><aside class="explain" aria-label="3D를 왜 먼저 만드는가"><p class="explain__title">3D를 왜 먼저 만드는가</p><div class="explain__body"><p>주차 화면은 차와 벽까지의 <strong>거리가 정확해야</strong> 한다. 사진처럼 보이게 새로 그리는 방법도 있지만, 그러면 거리가 맞는지 확인할 수 없다. 3D 모양을 먼저 만들면 어느 방향에서 봐도 같은 거리가 나오고, 정답과의 오차를 숫자로 비교할 수 있다.</p></div></aside></div>
+  <p class="node__tag">3</p>
+  <h4 class="node__title">위에서 정사영 render</h4>
+  <ul class="node__lines"><li>4시점 3D를 한 시각으로 모아 top view 생성</li></ul>
+</li></ol></div></figure><aside class="explain" aria-label="3D를 먼저 만드는 이유"><p class="explain__title">3D를 먼저 만드는 이유</p><div class="explain__body"><p>주차 화면은 차와 벽까지의 <strong>거리 정확도</strong>가 중요함. 3D 모양을 먼저 만들면 위에서 내려다봐도 거리가 유지되고 정답 거리와 수치 비교가 가능함.</p></div></aside></div>
   </div>
 </section>
 <section class="section" id="journey" aria-labelledby="journey-title">
   <div class="container">
     <p class="eyebrow">지나온 길</p>
-    <h2 class="section__title" id="journey-title">어떤 방법을 거쳐 왔나</h2>
+    <h2 class="section__title" id="journey-title">거쳐 온 방법</h2>
     
-    <div class="section__body"><ol class="journey"><li class="journey__item journey__item--done">
-  <div class="journey__head"><span class="journey__period">8–9월</span><span class="badge badge--done">완료</span></div>
-  <h3 class="journey__title">가상 주차장 만들기</h3>
-  <p class="journey__text">3D 프로그램으로 지하주차장과 카메라 4대 달린 차를 만들었다. 정답(실제 거리, 위에서 본 모습)을 알 수 있어 이후 모든 시험의 기준이 된다.</p>
-</li><li class="journey__item journey__item--closed">
+    <div class="section__body"><ol class="journey"><li class="journey__item journey__item--closed">
   <div class="journey__head"><span class="journey__period">10월</span><span class="badge badge--closed">종료</span></div>
-  <h3 class="journey__title">주행하며 3D 지도 쌓기</h3>
-  <p class="journey__text">달리는 동안 3D 지도를 조금씩 고쳐 나가는 기존 기술을 시험했다. 지금 주차 화면보다 흐려서, 바닥은 다른 방법으로 그리기로 하고 중단했다.</p>
+  <h3 class="journey__title">주행 중 3D 지도 고쳐 가기</h3>
+  <p class="journey__text">주행 중 Gaussian 지도를 고쳐 가는 방식 → top view가 AVM보다 흐려 종료함</p>
 </li><li class="journey__item journey__item--done">
   <div class="journey__head"><span class="journey__period">10월</span><span class="badge badge--done">완료</span></div>
-  <h3 class="journey__title">바닥과 물체 나누기</h3>
-  <p class="journey__text">지나온 바닥을 사진처럼 이어 붙이고 물체만 따로 빼내자 늘어짐이 절반으로 줄었다.</p>
+  <h3 class="journey__title">바닥 누적과 장애물 분리</h3>
+  <p class="journey__text">바닥을 시간에 따라 누적하고 장애물을 따로 분리함 → 장애물 모양을 알 수 없어 다음 방식으로 넘어감</p>
 </li><li class="journey__item journey__item--done">
   <div class="journey__head"><span class="journey__period">11월</span><span class="badge badge--done">완료</span></div>
-  <h3 class="journey__title">11월 방식: 실제 주차장 영상에 적용</h3>
-  <p class="journey__text">공개된 실제 주차장 영상에서 바닥 지도와 차가 선 자리를 표시했지만, 차 모양이 반쯤만 잡히고 한 장면에 1.5초가 걸렸다.</p>
+  <h3 class="journey__title">실제 주차장 바닥 지도 + 장애물 영역</h3>
+  <p class="journey__text">실제 주차장(AVM-SLAM)에서 늘어진 차를 지우고 점유 영역을 표시함. 다만 외곽 누락과 느린 속도(1.5초) 때문에 새 방식으로 옮김</p>
 </li><li class="journey__item journey__item--active">
-  <div class="journey__head"><span class="journey__period">11월 말–</span><span class="badge badge--active">진행 중</span></div>
-  <h3 class="journey__title">3D를 한 번에 만드는 AI 모델</h3>
-  <p class="journey__text">영상을 넣으면 주변 3D를 한 번에 내놓는 공개 모델(STORM)을 우리 카메라에 맞게 고쳐 다시 학습하는 중이다. 이 연구의 측정으로 한 번에 0.12초가 걸린다.</p>
-</li></ol><aside class="explain" aria-label="왜 방법을 계속 바꿨나"><p class="explain__title">왜 방법을 계속 바꿨나</p><div class="explain__body"><p>단계마다 가상 주차장의 정답과 비교해 <strong>지금 화면보다 나은지</strong>를 숫자로 확인했다. 나아지지 않으면 원인을 찾아 다음 방법으로 넘어갔다. 10월 첫 방식은 지금 화면보다 흐렸고, 11월 방식은 차 모양을 반쯤만 잡았으며 계산도 느렸다.</p></div></aside></div>
+  <div class="journey__head"><span class="journey__period">11월 말–12월</span><span class="badge badge--active">진행 중</span></div>
+  <h3 class="journey__title">3D를 한 번에 만드는 AI 모델(STORM)</h3>
+  <p class="journey__text">실외 도로 데이터(KITTI-360)로 다시 학습해 거리 오차를 val 5.5 %, test 8.9 %까지 낮춤. 실제 주차장 4대 입력에서 거리가 어긋나는 문제를 확인 중</p>
+</li></ol></div>
   </div>
 </section>
 <section class="section section--subtle" id="results" aria-labelledby="results-title">
   <div class="container">
     <p class="eyebrow">결과</p>
-    <h2 class="section__title" id="results-title">지금까지 확인된 결과는 무엇인가</h2>
-    <p class="section__lead">가운데 손잡이를 좌우로 끌면 두 화면을 겹쳐 비교할 수 있다. 키보드의 왼쪽·오른쪽 화살표로도 움직일 수 있다.</p>
+    <h2 class="section__title" id="results-title">KITTI-360 학습 전후 비교</h2>
+    
     <div class="section__body">
 <div class="compare" data-compare style="--pos:50%">
-  <img class="compare__img" src="media/real_avm_660.jpg" alt="실제 실내 주차장의 지금 화면. 옆에 주차된 차가 바닥에 길게 늘어져 있다." loading="lazy" decoding="async">
-  <div class="compare__top"><img class="compare__img" src="media/real_ours_660.jpg" alt="같은 순간의 바닥 지도. 늘어진 차가 사라지고 차가 선 자리가 보라색으로 표시된다." loading="lazy" decoding="async"></div>
-  <span class="compare__tag compare__tag--start">지금 주차 화면(AVM)</span>
-  <span class="compare__tag compare__tag--end">11월 방식</span>
+  <img class="compare__img" src="media/fig4_before.jpg" width="420" height="420" alt="KITTI-360 학습 전 모델의 AVM-SLAM top view. 주차선과 노란 연석이 흐리게 번짐." loading="lazy" decoding="async">
+  <div class="compare__top"><img class="compare__img" src="media/fig4_after.jpg" width="420" height="420" alt="KITTI-360 학습 후 모델의 AVM-SLAM top view. 주차선이 또렷하나 4대 합산 시 겹쳐 보임." loading="lazy" decoding="async"></div>
+  <span class="compare__tag compare__tag--start">KITTI-360 학습 전</span>
+  <span class="compare__tag compare__tag--end">KITTI-360 학습 후</span>
   <span class="compare__handle" aria-hidden="true"></span>
   <label class="visually-hidden" for="compare-range">두 화면 경계 위치</label>
   <input id="compare-range" class="compare__range" type="range" min="0" max="100" value="50" data-compare-range>
-</div><p class="figure__caption">오른쪽은 늘어진 차를 지우고 차가 선 자리만 보라색으로 표시했다. 비어 있던 바닥은 앞서 지나며 본 영상으로 채웠다. <span class="figure__source">출처: 공개된 실제 주차장 영상 자료(AVM-SLAM, 2024년 발표)</span></p><div class="media-grid media-grid--2">
-<article class="media-card media-card--wide" id="m-g_map">
-  <div class="media-card__visual"><video class="media-frame" src="media/ghv_map_grow.mp4" poster="media/ghv_map_grow.jpg" aria-label="실제 주차장 통로를 지나며 양쪽 주차칸 바닥이 채워지는 지도 영상" muted loop playsinline controls preload="none" data-autoplay></video></div>
+</div><p class="figure__caption">같은 순간의 지하주차장 top view. 왼쪽 학습 전은 흐리게 번지고, 오른쪽 학습 후는 선이 또렷하지만 4대를 합치면 같은 선이 두 줄로 겹침. <span class="figure__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</span></p><div class="media-grid media-grid--2">
+<article class="media-card media-card--wide" id="m-g_groups">
+  <div class="media-card__visual"><div class="quad-zoom"><div class="quad-zoom__item"><div class="quad-zoom__head"><span>1. 양옆 2대만</span><span class="quad-zoom__verdict">선 한 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_side_full.jpg" aria-label="양옆 2대만 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_side_full.jpg" width="420" height="420" alt="양옆 2대만 입력한 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_side_zoom.jpg" aria-label="양옆 2대만 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_side_zoom.jpg" width="420" height="420" alt="양옆 2대만 입력한 top view 확대: 흰 주차선 한 줄" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div><div class="quad-zoom__item"><div class="quad-zoom__head"><span>2. 앞·뒤 2대만</span><span class="quad-zoom__verdict">선 한 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_fb_full.jpg" aria-label="앞·뒤 2대만 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_fb_full.jpg" width="420" height="420" alt="앞·뒤 2대만 입력한 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_fb_zoom.jpg" aria-label="앞·뒤 2대만 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_fb_zoom.jpg" width="420" height="420" alt="앞·뒤 2대만 입력한 top view 확대: 흰 주차선 한 줄" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div><div class="quad-zoom__item"><div class="quad-zoom__head"><span>3. 4대를 한 번에</span><span class="quad-zoom__verdict quad-zoom__verdict--warn">선 두 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_all4_full.jpg" aria-label="4대를 한 번에 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_all4_full.jpg" width="420" height="420" alt="4대를 한 번에 입력한 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_all4_zoom.jpg" aria-label="4대를 한 번에 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_all4_zoom.jpg" width="420" height="420" alt="4대를 한 번에 입력한 top view 확대: 흰 주차선 두 줄" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div><div class="quad-zoom__item"><div class="quad-zoom__head"><span>4. 2대씩 따로 예측해 합침</span><span class="quad-zoom__verdict quad-zoom__verdict--warn">똑같이 두 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_split_full.jpg" aria-label="2대씩 따로 예측해 합침 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_split_full.jpg" width="420" height="420" alt="2대씩 따로 예측해 합친 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_split_zoom.jpg" aria-label="2대씩 따로 예측해 합침 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_split_zoom.jpg" width="420" height="420" alt="2대씩 따로 예측해 합친 top view 확대: 흰 주차선 두 줄" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div></div></div>
   <div class="media-card__text">
     
-    <h3 class="media-card__title">11월 방식: 30초 동안 쌓이는 바닥 지도</h3>
-    <p class="media-card__caption">노란 선은 지나온 길, 보라색은 차와 기둥이 선 자리, 회색은 아직 카메라에 들어오지 않은 곳이다.</p>
-    <p class="media-card__source">출처: 공개된 실제 주차장 영상 자료(AVM-SLAM, 2024년 발표)</p>
+    <h3 class="media-card__title">카메라 2대씩 넣을 때와 4대를 합칠 때 차이</h3>
+    <p class="media-card__caption">양옆 2대만 또는 앞·뒤 2대만 넣으면 주차선이 한 줄이지만, 4대를 합치면 같은 흰 선이 0.5 m 떨어진 두 줄로 그려짐.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
   </div>
 </article>
-<article class="media-card" id="m-g_storm">
-  <div class="media-card__visual"><a class="media-link" href="media/storm_before_after.jpg" aria-label="새 AI 모델: 학습 전과 후: 원본 크기로 열기"><img class="media-frame" src="media/storm_before_after.jpg" alt="어안 카메라 영상 한 장의 원본, 학습 전, 학습 후 모습과 각각의 거리 지도" loading="lazy" decoding="async"></a></div>
+<article class="media-card media-card--wide" id="m-g_height">
+  <div class="media-card__visual"><a class="media-link" href="media/fig7_camera_height.png" aria-label="두 데이터의 fisheye 높이·기울기: 원본 크기로 열기"><img class="media-frame" src="media/fig7_camera_height.png" width="1600" height="766" alt="KITTI-360과 주차장 차량의 fisheye 카메라 높이와 기울기를 옆에서 비교한 그림" loading="lazy" decoding="async"></a></div>
   <div class="media-card__text">
     
-    <h3 class="media-card__title">새 AI 모델: 학습 전과 후</h3>
-    <p class="media-card__caption">위 줄은 모델이 다시 그린 영상, 아래 줄은 거리 지도다(파란색일수록 가깝고 빨간색일수록 멀다). 학습 전에는 바닥까지 멀게 쟀고, 학습 후에는 정답 거리에 가까워졌다.</p>
-    <p class="media-card__source">출처: 가상 주차장 · 자체 실험</p>
+    <h3 class="media-card__title">두 데이터의 fisheye 높이·기울기</h3>
+    <p class="media-card__caption">학습에 쓴 KITTI-360 카메라는 2.0 m 높이에서 수평으로, 주차장 차량 카메라는 0.6–1.2 m 높이에서 아래로 기울어져 봄.</p>
+    
   </div>
 </article></div></div>
   </div>
@@ -245,27 +214,86 @@
 <section class="section section--subtle" id="next" aria-labelledby="next-title">
   <div class="container">
     <p class="eyebrow">남은 과제</p>
-    <h2 class="section__title" id="next-title">남은 과제와 아직 확인하지 못한 것</h2>
+    <h2 class="section__title" id="next-title">한계와 남은 과제</h2>
     
-    <div class="section__body"><div class="two-col two-col--flush"><div class="panel"><h3 class="panel__title">다음 할 일</h3><ol class="tasks"><li class="task"><span class="task__n" aria-hidden="true">1</span><div><h3 class="task__title">위에서 본 화면으로 그리기</h3><p class="task__detail">AI 모델이 만든 3D를 위에서 내려다본 화면으로 그려, 지금 주차 화면과 같은 순간끼리 비교한다.</p></div></li><li class="task"><span class="task__n" aria-hidden="true">2</span><div><h3 class="task__title">실제 주차장 영상으로 학습</h3><p class="task__detail">가상 주차장에서 익힌 거리 계산이 실제 영상에서도 맞도록 다시 학습한다.</p></div></li><li class="task"><span class="task__n" aria-hidden="true">3</span><div><h3 class="task__title">전체 계산 시간 재기</h3><p class="task__detail">영상을 읽는 순간부터 화면이 나올 때까지 걸리는 시간을 잰다.</p></div></li></ol></div><div class="panel panel--muted"><h3 class="panel__title">아직 확인하지 못한 것</h3><ul class="bullets"><li>실제 주차장 영상에는 기준이 되는 실제 거리 값이 없어, 거리가 맞는지는 간접적으로만 확인한다.</li><li>학습에 쓴 가상 주차장 주행은 6개이고 대부분 같은 건물 안이다. 다른 주차장에서도 같은 결과가 나오는지는 확인하지 못했다.</li><li>조건마다 학습을 한 번씩만 실행해, 같은 조건으로 다시 학습했을 때 결과가 얼마나 달라지는지 확인하지 못했다.</li></ul></div></div></div>
+    <div class="section__body"><div class="two-col two-col--flush"><div class="panel"><h3 class="panel__title">다음 할 일</h3><ol class="tasks"><li class="task"><span class="task__n" aria-hidden="true">1</span><div><h3 class="task__title">축척 확인</h3><p class="task__detail">주차장 차량의 보정된 카메라 높이와 AI 모델이 예측한 바닥 높이를 비교해 실제 거리 축척을 확인함</p></div></li><li class="task"><span class="task__n" aria-hidden="true">2</span><div><h3 class="task__title">전체 계산 시간 측정</h3><p class="task__detail">영상 입력부터 top view 출력까지 전체 경로의 처리 시간을 측정함(현재 추론 181 ms, A100)</p></div></li></ol></div><div class="panel panel--muted"><h3 class="panel__title">한계: 주차장 fisheye 4대에서 거리가 맞지 않음</h3><ul class="bullets"><li>학습 후 같은 연석이 2.0 m에서 3.5 m로 멀어짐(양옆 fisheye 2대만 넣어도 같음)</li><li>fisheye 4대를 함께 넣으면 양옆 묶음과 앞·뒤 묶음이 같은 주차선을 0.5 m 떨어진 두 줄로 그림</li><li>AVM-SLAM에는 정답 거리가 없어 어느 쪽이 실제 거리인지 모름</li><li>KITTI-360 fisheye는 2.0 m 높이에서 수평으로, 주차장 차량 fisheye는 0.6–1.2 m 높이에서 20–40° 아래로 봄</li></ul></div></div></div>
   </div>
 </section>
 <section class="section" id="glossary" aria-labelledby="glossary-title">
   <div class="container">
     <p class="eyebrow">용어</p>
-    <h2 class="section__title" id="glossary-title">이 페이지에 나오는 말은 무슨 뜻인가</h2>
+    <h2 class="section__title" id="glossary-title">용어 풀이</h2>
     
-    <div class="section__body"><dl class="gloss" id="glossary-list"><div class="gloss__item" id="g-0"><dt>어안 렌즈</dt><dd>물고기 눈처럼 180° 넘게 넓게 보는 렌즈. 화면 가장자리가 휘어 보인다.</dd></div><div class="gloss__item" id="g-1"><dt>AVM</dt><dd>카메라 4대 영상을 바닥에 펼쳐 붙여, 차를 위에서 본 것처럼 보여 주는 지금의 주차 보조 화면.</dd></div><div class="gloss__item" id="g-2"><dt>탑뷰</dt><dd>위에서 똑바로 내려다본 화면.</dd></div><div class="gloss__item" id="g-3"><dt>가상 주차장</dt><dd>3D 그래픽 프로그램(Blender)으로 만든 주차장과 주행 영상. 실제 거리와 모양을 정확히 알 수 있어 채점 기준으로 쓴다.</dd></div><div class="gloss__item" id="g-4"><dt>AI 모델</dt><dd>영상을 입력받아 계산을 거쳐 거리나 3D 모양 같은 결과를 내놓는 프로그램.</dd></div><div class="gloss__item" id="g-5"><dt>STORM</dt><dd>엔비디아(NVIDIA)가 2025년에 공개한 AI 모델. 여러 카메라 영상에서 주변 3D를 한 번에 만든다. 논문 기준 약 0.2초, 이 연구의 측정으로 약 0.12초가 걸린다.</dd></div><div class="gloss__item" id="g-6"><dt>학습 · 다시 학습</dt><dd>정답이 있는 예제를 보여 주며 모델 내부의 계산 값을 조금씩 고치는 과정. 이미 학습된 모델을 우리 카메라에 맞게 더 고치는 것이 다시 학습이다.</dd></div><div class="gloss__item" id="g-7"><dt>거리를 10 % 이내로 맞힌 비율</dt><dd>모델이 잰 거리가 실제 거리와 10 % 이내로 맞은 화면 점의 비율. 실제 10 m인 곳을 9–11 m로 재면 맞은 것으로 센다.</dd></div><div class="gloss__item" id="g-8"><dt>그래픽카드</dt><dd>화면 처리와 AI 계산을 빠르게 하는 컴퓨터 부품. 계산 시간은 같은 부품으로 재야 비교할 수 있다.</dd></div></dl><p class="section__note">수치와 방법의 자세한 내용은 <a href="research.html">연구자용 페이지</a>에 있다.</p></div>
+    <div class="section__body"><dl class="gloss" id="glossary-list"><div class="gloss__item" id="g-0"><dt>fisheye</dt><dd>물고기 눈처럼 180° 안팎을 넓게 찍는 렌즈. 화면 가장자리가 휘어 보임.</dd></div><div class="gloss__item" id="g-1"><dt>top view</dt><dd>차를 중심으로 위에서 똑바로 내려다본 화면.</dd></div><div class="gloss__item" id="g-2"><dt>GT AVM</dt><dd>AVM-SLAM 데이터셋이 제공하는 기존 방식의 주차 보조 화면. 카메라 4대 영상을 바닥에 펼쳐 붙임.</dd></div><div class="gloss__item" id="g-3"><dt>LiDAR</dt><dd>레이저로 주변 물체까지의 실제 거리를 재는 센서. KITTI-360에서 정답 거리로 사용함.</dd></div><div class="gloss__item" id="g-4"><dt>KITTI-360</dt><dd>실외 도로에서 지붕 양옆 fisheye 2대와 LiDAR로 찍은 공개 데이터셋. 이 연구의 학습 데이터.</dd></div><div class="gloss__item" id="g-5"><dt>AVM-SLAM</dt><dd>실내 지하주차장에서 fisheye 4대와 바퀴 속도·IMU로 찍은 공개 데이터셋. 정답 거리가 없으며 test 전용으로 사용함.</dd></div><div class="gloss__item" id="g-6"><dt>STORM</dt><dd>여러 카메라 영상에서 주변 3D(Gaussian)를 한 번에 예측하는 공개 AI 모델(ICLR 2025).</dd></div></dl></div>
   </div>
-</section>
+</section><div hidden>
+<figure class="chart" id="g-depth-chart">
+  <figcaption><h3 class="chart__title">KITTI-360 거리 오차</h3><p class="chart__caption">낮을수록 좋음 · LiDAR 거리와 비교한 오차(중앙값)</p></figcaption>
+  <div class="bars"><h4 class="bars__title">val</h4><ul class="bars__list"><li class="bar">
+  <span class="bar__label">학습 전</span>
+  <span class="bar__track"><span class="bar__fill" style="--value:0.9550"></span></span>
+  <span class="bar__value">57.3 %</span>
+</li><li class="bar bar--highlight">
+  <span class="bar__label">학습 후</span>
+  <span class="bar__track"><span class="bar__fill" style="--value:0.0917"></span></span>
+  <span class="bar__value">5.5 %</span>
+</li></ul></div>
+  <p class="chart__test-line">test <strong>8.9 %</strong> (오차 10 % 이내 픽셀 <strong>54.1 %</strong>)</p>
+  
+</figure>
+<article class="media-card" id="m-g-fig4">
+  <div class="media-card__visual"><div class="compare-panel"><div class="compare-panel__aside"><p class="compare-panel__label">입력: fisheye 4대 (앞·뒤·왼쪽·오른쪽)</p><a class="media-link" href="media/fig4_inputs.jpg" aria-label="입력: fisheye 4대 (앞·뒤·왼쪽·오른쪽): 원본 크기로 열기"><img class="media-frame" src="media/fig4_inputs.jpg" width="560" height="420" alt="AVM-SLAM 지하주차장 fisheye 4대 입력 영상" loading="lazy" decoding="async"></a></div><div class="compare-panel__main"><p class="compare-panel__label">top view 비교 (위쪽 = 차 앞)</p>
+<div class="compare" data-compare style="--pos:50%">
+  <img class="compare__img" src="media/fig4_before.jpg" width="420" height="420" alt="KITTI-360 학습 전 top view" loading="lazy" decoding="async">
+  <div class="compare__top"><img class="compare__img" src="media/fig4_after.jpg" width="420" height="420" alt="KITTI-360 학습 후 top view" loading="lazy" decoding="async"></div>
+  <span class="compare__tag compare__tag--start">학습 전</span>
+  <span class="compare__tag compare__tag--end">학습 후</span>
+  <span class="compare__handle" aria-hidden="true"></span>
+  <label class="visually-hidden" for="cmp-g-fig4">두 화면 경계 위치</label>
+  <input id="cmp-g-fig4" class="compare__range" type="range" min="0" max="100" value="50" data-compare-range>
+</div></div></div></div>
+  <div class="media-card__text">
+    
+    <h3 class="media-card__title">AVM-SLAM 입력 4장과 학습 전후 top view</h3>
+    <p class="media-card__caption">학습 전은 주차선과 노란 연석이 흐리게 번지고, 학습 후는 선이 또렷하지만 같은 선·벽이 여러 겹으로 그려짐.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
+  </div>
+</article>
+<article class="media-card" id="m-g-fig5">
+  <div class="media-card__visual"><div class="quad-zoom"><div class="quad-zoom__item"><div class="quad-zoom__head"><span>1. 양옆 2대만</span><span class="quad-zoom__verdict">선 한 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_side_full.jpg" aria-label="양옆 2대만 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_side_full.jpg" width="420" height="420" alt="양옆 2대만 입력한 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_side_zoom.jpg" aria-label="양옆 2대만 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_side_zoom.jpg" width="420" height="420" alt="양옆 2대만 입력한 top view 확대" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div><div class="quad-zoom__item"><div class="quad-zoom__head"><span>2. 앞·뒤 2대만</span><span class="quad-zoom__verdict">선 한 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_fb_full.jpg" aria-label="앞·뒤 2대만 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_fb_full.jpg" width="420" height="420" alt="앞·뒤 2대만 입력한 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_fb_zoom.jpg" aria-label="앞·뒤 2대만 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_fb_zoom.jpg" width="420" height="420" alt="앞·뒤 2대만 입력한 top view 확대" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div><div class="quad-zoom__item"><div class="quad-zoom__head"><span>3. 4대를 한 번에</span><span class="quad-zoom__verdict quad-zoom__verdict--warn">선 두 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_all4_full.jpg" aria-label="4대를 한 번에 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_all4_full.jpg" width="420" height="420" alt="4대를 한 번에 입력한 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_all4_zoom.jpg" aria-label="4대를 한 번에 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_all4_zoom.jpg" width="420" height="420" alt="4대를 한 번에 입력한 top view 확대" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div><div class="quad-zoom__item"><div class="quad-zoom__head"><span>4. 2대씩 따로 예측해 합침</span><span class="quad-zoom__verdict quad-zoom__verdict--warn">똑같이 두 줄</span></div><div class="quad-zoom__imgs"><figure><a class="media-link" href="media/fig5_split_full.jpg" aria-label="2대씩 따로 예측해 합침 전체: 원본 크기로 열기"><img class="media-frame" src="media/fig5_split_full.jpg" width="420" height="420" alt="2대씩 따로 예측해 합친 top view 전체" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">전체 (점선 = 확대 구역)</figcaption></figure><figure><a class="media-link" href="media/fig5_split_zoom.jpg" aria-label="2대씩 따로 예측해 합침 확대: 원본 크기로 열기"><img class="media-frame" src="media/fig5_split_zoom.jpg" width="420" height="420" alt="2대씩 따로 예측해 합친 top view 확대" loading="lazy" decoding="async"></a><figcaption class="quad-zoom__sub">점선 구역 확대</figcaption></figure></div></div></div></div>
+  <div class="media-card__text">
+    
+    <h3 class="media-card__title">카메라 묶음별 AVM-SLAM top view 비교</h3>
+    <p class="media-card__caption">양옆 2대만 또는 앞·뒤 2대만 넣으면 선이 한 줄, 4대를 합치면 같은 선이 0.5 m 떨어진 두 줄로 그려짐.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
+  </div>
+</article>
+<article class="media-card" id="m-g-fig6">
+  <div class="media-card__visual"><div class="compare-panel compare-panel--solo"><div class="compare-panel__main"><p class="compare-panel__label">양옆 2대만 입력 · 흰 점선 = 차 중심, 노란 점선 = 노란 연석</p>
+<div class="compare" data-compare style="--pos:50%">
+  <img class="compare__img" src="media/fig6_curb_before.jpg" width="420" height="420" alt="학습 전 양옆 2대 top view, 연석 2.0 m" loading="lazy" decoding="async">
+  <div class="compare__top"><img class="compare__img" src="media/fig6_curb_after.jpg" width="420" height="420" alt="학습 후 양옆 2대 top view, 연석 3.5 m" loading="lazy" decoding="async"></div>
+  <span class="compare__tag compare__tag--start">학습 전 · 2.0 m</span>
+  <span class="compare__tag compare__tag--end">학습 후 · 3.5 m</span>
+  <span class="compare__handle" aria-hidden="true"></span>
+  <label class="visually-hidden" for="cmp-g-fig6">두 화면 경계 위치</label>
+  <input id="cmp-g-fig6" class="compare__range" type="range" min="0" max="100" value="50" data-compare-range>
+</div></div></div></div>
+  <div class="media-card__text">
+    
+    <h3 class="media-card__title">양옆 2대 입력 시 노란 연석 위치 변화</h3>
+    <p class="media-card__caption">차 중심에서 노란 연석까지 거리가 학습 전 2.0 m에서 학습 후 3.5 m(1.7배)로 달라짐. 정답 거리가 없어 실제 거리 확인 불가.</p>
+    <p class="media-card__source">출처: AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)</p>
+  </div>
+</article></div>
   </main>
   <dialog class="drawer" aria-labelledby="drawer-title">
-    <div class="drawer__head"><h2 class="drawer__title" id="drawer-title">자료</h2><button type="button" class="drawer__close" data-drawer-close>닫기</button></div>
+    <div class="drawer__head"><h2 class="drawer__title" id="drawer-title">Figure</h2><button type="button" class="drawer__close" data-drawer-close>닫기</button></div>
     <div class="drawer__body" data-drawer-body></div>
   </dialog>
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p>기준일 <time datetime="2026-12-02">2026-12-02</time>. 수치는 연구 기록의 실측값이다.</p><p>가상 주차장 영상은 직접 만들었다. 실제 주차장 그림은 공개된 영상 자료(AVM-SLAM, 2024년 발표)로 만들었다. 외부 영상 자료(AI Hub, FB-SSEM)의 원본은 싣지 않는다.</p><p>방법과 수치의 자세한 내용은 <a href="research.html">연구자용 페이지</a>에 있다.</p>
+      <p>기준일 <time datetime="2026-12-03">2026-12-03</time></p><p>실제 주차장 그림·영상은 AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)으로 만듦.</p><p>방법과 수치 상세: <a href="research.html">연구자용 페이지</a></p>
     </div>
   </footer>
 </body>
