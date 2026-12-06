@@ -1,18 +1,52 @@
-// app.js — 거르기·검색, 현재 섹션 표시, 보이는 영상만 재생, 늘어짐 계산기, 비교 슬라이더,
-// 결과 비교기, 그림 확대. 외부 라이브러리 없음. JS가 없어도 내용은 모두 읽힌다.
+// app.js — 거르기·검색·페이지네이션, 탭, 현재 섹션 표시, 보이는 영상만 재생,
+// 늘어짐 계산기, 비교 슬라이더, 결과 비교기, drawer, 그림 확대. 외부 라이브러리 없음.
 (() => {
   "use strict";
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-  const fmt = (v, d = 1) => (v == null ? "–" : Number(v).toFixed(d));
-  const pct = (v) => (v == null ? "–" : `${(v * 100).toFixed(1)} %`);
 
-  // ---------------------------------------------------------- filters + search
+  // ---------------------------------------------------------- tabs
+  for (const root of $$("[data-tabs]")) {
+    const tabs = $$('[role="tab"]', root);
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls"))).filter(Boolean);
+
+    const activate = (tab, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      }
+      for (const p of panels) {
+        const on = p.id === tab.getAttribute("aria-controls");
+        p.hidden = !on;
+        if (!on) $$("video", p).forEach((v) => v.pause());
+      }
+      if (focus) tab.focus();
+    };
+
+    for (const t of tabs) {
+      t.addEventListener("click", () => activate(t));
+      t.addEventListener("keydown", (e) => {
+        const i = tabs.indexOf(t);
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          activate(tabs[(i + 1) % tabs.length], true);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          activate(tabs[(i - 1 + tabs.length) % tabs.length], true);
+        }
+      });
+    }
+    const initial = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+    if (initial) activate(initial);
+  }
+
+  // ---------------------------------------------------------- filters + search + pagination
   const counters = {
-    media: (n) => `단계 ${n}개 표시`,
-    refs: (n) => `레퍼런스 ${n}건 표시`,
+    media: (n) => `${n}개`,
+    refs: (n) => `${n}건`,
   };
 
   for (const group of $$("[data-filter-group]")) {
@@ -20,8 +54,11 @@
     const target = $(`[data-filter-target="${name}"]`);
     const status = $(`[data-filter-status="${name}"]`);
     const search = $(`[data-search="${name}"]`);
-    const items = [...target.children];
+    const pager = $(`[data-pagination="${name}"]`);
+    const pageSize = Number(target?.dataset.pageSize || 0);
+    const items = target ? [...target.children] : [];
     let filter = "all";
+    let page = 1;
 
     const empty = document.createElement("div");
     empty.className = "empty";
@@ -34,9 +71,34 @@
       select(group.querySelector('[data-filter="all"]'));
     });
 
-    const apply = () => {
+    const renderPager = (totalPages) => {
+      if (!pager || !pageSize) return;
+      if (totalPages <= 1) {
+        pager.hidden = true;
+        pager.replaceChildren();
+        return;
+      }
+      pager.hidden = false;
+      pager.replaceChildren();
+      for (let p = 1; p <= totalPages; p += 1) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pagination__btn";
+        btn.textContent = String(p);
+        btn.setAttribute("aria-label", `${p}페이지`);
+        if (p === page) btn.setAttribute("aria-current", "page");
+        btn.addEventListener("click", () => {
+          page = p;
+          apply(false);
+        });
+        pager.append(btn);
+      }
+    };
+
+    const apply = (resetPage = true) => {
+      if (resetPage) page = 1;
       const q = (search?.value || "").trim().toLowerCase();
-      let shown = 0;
+      const matched = [];
       for (const el of items) {
         const byFilter =
           filter === "all" ||
@@ -44,31 +106,45 @@
           el.dataset.category === filter ||
           (filter === "used" && el.dataset.used === "true");
         const byText = !q || el.textContent.toLowerCase().includes(q);
-        const match = byFilter && byText;
-        el.hidden = !match;
-        if (match) shown += 1;
-        else $$("video", el).forEach((v) => v.pause());
+        if (byFilter && byText) matched.push(el);
+        else {
+          el.hidden = true;
+          $$("video", el).forEach((v) => v.pause());
+        }
       }
-      status.textContent = counters[name](shown);
-      empty.hidden = shown > 0;
-      if (!shown) {
+      const total = matched.length;
+      const totalPages = pageSize ? Math.max(1, Math.ceil(total / pageSize)) : 1;
+      if (page > totalPages) page = totalPages;
+      const start = pageSize ? (page - 1) * pageSize : 0;
+      const end = pageSize ? start + pageSize : total;
+
+      matched.forEach((el, idx) => {
+        const show = idx >= start && idx < end;
+        el.hidden = !show;
+        if (!show) $$("video", el).forEach((v) => v.pause());
+      });
+
+      if (status) status.textContent = counters[name] ? counters[name](total) : `${total}건`;
+      empty.hidden = total > 0;
+      if (!total) {
         const label = group.querySelector('[aria-pressed="true"]')?.textContent || "";
         empty.querySelector(".empty__body").textContent = q ? `검색어 “${q}”, 분류 “${label}”` : `분류 “${label}”`;
       }
+      renderPager(totalPages);
     };
 
     const select = (chip) => {
       for (const c of $$("[data-filter]", group)) c.setAttribute("aria-pressed", String(c === chip));
       filter = chip.dataset.filter;
-      apply();
+      apply(true);
     };
 
     group.addEventListener("click", (event) => {
       const chip = event.target.closest("[data-filter]");
       if (chip) select(chip);
     });
-    search?.addEventListener("input", apply);
-    apply();
+    search?.addEventListener("input", () => apply(true));
+    apply(true);
   }
 
   // ---------------------------------------------------------- current section in nav
@@ -142,7 +218,6 @@
       outs.H.textContent = `${H.toFixed(2)} m`;
       outs.d.textContent = `${d.toFixed(1)} m`;
 
-      // 그림 좌표: 바닥 y=190, 1 m = 70 px(가로), 1 m = 80 px(세로). 카메라 x=40.
       const gx = (m) => 40 + m * 70;
       const gy = (m) => 190 - m * 80;
       const camY = gy(H);
@@ -154,7 +229,6 @@
       const reach = h < H - 1e-6;
       const dPrime = reach ? (d * H) / (H - h) : Infinity;
       const xEnd = reach ? Math.min(gx(dPrime), 505) : 505;
-      // 광선: 카메라 → 점 → 바닥(또는 화면 끝)
       const t = reach ? 1 : (505 - 40) / (gx(d) - 40);
       const yEnd = reach ? 190 : camY + (gy(h) - camY) * t;
       set(el.ray, { y1: camY, x2: xEnd, y2: yEnd });
@@ -164,13 +238,13 @@
       el.labelAvm.style.display = reach && dPrime - d > 0.05 ? "" : "none";
 
       if (h === 0) {
-        readout.innerHTML = `바닥 위의 점이다. 지금 화면도 <strong>실제 위치(${d.toFixed(1)} m)</strong>에 정확히 그린다.`;
+        readout.innerHTML = `바닥 위의 점임. 지금 화면도 <strong>실제 위치(${d.toFixed(1)} m)</strong>에 그대로 그림.`;
       } else if (!reach) {
-        readout.innerHTML = `점이 카메라와 같거나 더 높다. 선이 바닥에 닿지 않아 <strong>지금 화면 어디에도 제자리가 없다</strong>.`;
+        readout.innerHTML = `점이 카메라와 같거나 높음. 선이 바닥에 닿지 않아 <strong>지금 화면 어디에도 제자리가 없음</strong>.`;
       } else if (dPrime > 13) {
-        readout.innerHTML = `실제 ${d.toFixed(1)} m에 있는 점이 <strong>${dPrime.toFixed(1)} m</strong>에 그려진다. 화면 범위(약 6 m)를 벗어날 만큼 늘어난다.`;
+        readout.innerHTML = `실제 ${d.toFixed(1)} m 위치가 <strong>${dPrime.toFixed(1)} m</strong>에 그려짐. 화면 밖으로 밀려남.`;
       } else {
-        readout.innerHTML = `실제 ${d.toFixed(1)} m에 있는 점이 <strong>${dPrime.toFixed(2)} m</strong>에 그려진다. ${(dPrime - d).toFixed(2)} m 바깥으로 밀린다(${(dPrime / d).toFixed(2)}배).`;
+        readout.innerHTML = `실제 ${d.toFixed(1)} m 위치가 <strong>${dPrime.toFixed(2)} m</strong>에 그려짐. ${(dPrime - d).toFixed(2)} m 바깥으로 밀림(${(dPrime / d).toFixed(2)}배).`;
       }
     };
     Object.values(inputs).forEach((i) => i.addEventListener("input", draw));
@@ -178,12 +252,17 @@
   }
 
   // ---------------------------------------------------------- compare slider
-  for (const cmp of $$("[data-compare]")) {
-    const range = $("[data-compare-range]", cmp);
-    const update = () => cmp.style.setProperty("--pos", `${range.value}%`);
-    range.addEventListener("input", update);
-    update();
-  }
+  const initCompares = (root = document) => {
+    for (const cmp of $$("[data-compare]", root)) {
+      const range = $("[data-compare-range]", cmp);
+      if (!range || range.dataset.bound === "1") continue;
+      range.dataset.bound = "1";
+      const update = () => cmp.style.setProperty("--pos", `${range.value}%`);
+      range.addEventListener("input", update);
+      update();
+    }
+  };
+  initCompares();
 
   // ---------------------------------------------------------- lightbox
   const dialog = document.createElement("dialog");
@@ -217,92 +296,46 @@
     if (openLightbox(link ? link.getAttribute("href") : img.currentSrc || img.src, img.alt, cap)) e.preventDefault();
   });
 
-  // ---------------------------------------------------------- explorer (checkpoint × scene)
+  // ---------------------------------------------------------- explorer (model × camera input)
   const ex = $("[data-explorer]");
   if (ex) {
     const X = JSON.parse($("[data-explorer-data]", ex).textContent);
-    const ckLabel = Object.fromEntries(X.checkpoints.map((c) => [c.id, c.label]));
-    const scLabel = Object.fromEntries(X.scenes.map((s) => [s.id, s.label]));
+    const modelLabel = Object.fromEntries(X.models.map((m) => [m.id, m.label]));
+    const inputLabel = Object.fromEntries(X.inputs.map((i) => [i.id, i.label]));
     const img = $("[data-ex-img]", ex);
-    const stats = $("[data-ex-stats]", ex);
-    let scene = "blender06";
-    let ck = "f2";
-
-    const deltaClass = (v, base, higherBetter = true) => {
-      if (v == null || base == null) return "";
-      return (higherBetter ? v >= base : v <= base) ? "stat__value--good" : "stat__value--bad";
-    };
+    const cap = $("[data-ex-caption]", ex);
+    const live = $("[data-ex-live]", ex);
+    let model = X.default_model || X.models[0].id;
+    let input = X.default_input || X.inputs[0].id;
 
     const render = () => {
-      for (const b of $$("[data-ex-scene]", ex)) b.setAttribute("aria-pressed", String(b.dataset.exScene === scene));
-      for (const b of $$("[data-ex-ck]", ex)) {
-        const has = Boolean(X.runs[`${scene}:${b.dataset.exCk}`]);
-        b.disabled = !has;
-        b.setAttribute("aria-pressed", String(b.dataset.exCk === ck));
-      }
-      const r = X.runs[`${scene}:${ck}`];
+      for (const b of $$("[data-ex-model]", ex)) b.setAttribute("aria-pressed", String(b.dataset.exModel === model));
+      for (const b of $$("[data-ex-input]", ex)) b.setAttribute("aria-pressed", String(b.dataset.exInput === input));
+      const r = X.runs[`${model}:${input}`];
       if (!r) return;
-      const cols = $("[data-ex-cols]", ex);
-      cols.style.gridTemplateColumns = `repeat(${r.cols}, 1fr)`;
-      cols.lastElementChild.hidden = r.cols < 4;
       img.src = r.img;
       img.width = r.w;
       img.height = r.h;
-      img.alt = `${scLabel[scene]}, ${ckLabel[ck]} 결과 격자: 입력 영상, render, render depth, GT depth`;
-
-      const hasDepth = r.depth_absrel_median != null;
-      const bands = [
-        ["0–45°", r.psnr_0_45, r.psnr_copy_0_45, r.depth_within10_0_45],
-        ["45–70°", r.psnr_45_70, r.psnr_copy_45_70, r.depth_within10_45_70],
-        ["70–90°", r.psnr_70_90, r.psnr_copy_70_90, r.depth_within10_70_90],
-      ];
-      const live = $("[data-ex-live]", ex);
-      if (live) live.textContent = `${scLabel[scene]}, ${ckLabel[ck]}: PSNR ${fmt(r.psnr, 2)} dB, copy baseline ${fmt(r.psnr_copy, 2)} dB${hasDepth ? `, depth AbsRel ${fmt(r.depth_absrel_median, 3)}` : ""}`;
-      stats.innerHTML = `
-        <p class="stat__label">${scLabel[scene]} · ${ckLabel[ck]}</p>
-        <div class="stat-big">
-          <div class="stat"><p class="stat__label">PSNR</p>
-            <p class="stat__value ${deltaClass(r.psnr, r.psnr_copy)}">${fmt(r.psnr, 2)} dB</p>
-            <p class="stat__sub">copy baseline ${fmt(r.psnr_copy, 2)} dB</p></div>
-          <div class="stat"><p class="stat__label">depth AbsRel (median)</p>
-            <p class="stat__value">${hasDepth ? fmt(r.depth_absrel_median, 3) : "GT 없음"}</p>
-            <p class="stat__sub">${hasDepth ? `10 % 이내 ${pct(r.depth_within10)}` : "실제 주차장 영상"}</p></div>
-          <div class="stat"><p class="stat__label">depth median (pred / GT)</p>
-            <p class="stat__value">${hasDepth ? `${fmt(r.depth_pred_median, 2)} / ${fmt(r.depth_gt_median, 2)} m` : "–"}</p></div>
-          <div class="stat"><p class="stat__label">추론 p50 · alpha 평균</p>
-            <p class="stat__value">${r.infer_ms_p50 == null ? "–" : `${fmt(r.infer_ms_p50, 0)} ms`}</p>
-            <p class="stat__sub">alpha ${fmt(r.alpha_mean, 2)}</p></div>
-        </div>
-        <table class="band-table">
-          <caption>시야각(θ) 구간별</caption>
-          <thead><tr><th scope="col">θ</th><th scope="col">PSNR</th><th scope="col">copy</th><th scope="col">depth 10 % 이내</th></tr></thead>
-          <tbody>${bands
-            .map(
-              ([n, p, c, w]) =>
-                `<tr><th scope="row">${n}</th><td>${fmt(p, 2)}</td><td>${fmt(c, 2)}</td><td>${hasDepth ? pct(w) : "–"}</td></tr>`
-            )
-            .join("")}</tbody>
-        </table>`;
+      img.alt = r.alt || `${modelLabel[model]}, ${inputLabel[input]} AVM-SLAM top view 정지 화면`;
+      if (cap && r.caption) cap.textContent = r.caption;
+      if (live) live.textContent = `${modelLabel[model]}, ${inputLabel[input]} 선택`;
     };
 
     ex.addEventListener("click", (e) => {
-      const s = e.target.closest("[data-ex-scene]");
-      const c = e.target.closest("[data-ex-ck]");
-      if (s) {
-        scene = s.dataset.exScene;
-        const lost = !X.runs[`${scene}:${ck}`];
-        if (lost) ck = "f2";
+      const m = e.target.closest("[data-ex-model]");
+      const i = e.target.closest("[data-ex-input]");
+      if (m) {
+        model = m.dataset.exModel;
         render();
-        if (lost && document.activeElement?.disabled) $('[data-ex-ck="f2"]', ex).focus();
-      } else if (c && !c.disabled) {
-        ck = c.dataset.exCk;
+      } else if (i) {
+        input = i.dataset.exInput;
         render();
       }
     });
     render();
   }
 
-  // ---------------------------------------------------------- drawer: 보던 위치를 지킨 채 자료를 옆에 띄움
+  // ---------------------------------------------------------- drawer
   const drawer = $(".drawer");
   if (drawer) {
     const body = $("[data-drawer-body]", drawer);
@@ -332,23 +365,33 @@
     document.addEventListener("click", (e) => {
       const trigger = e.target.closest("[data-drawer]");
       if (!trigger || typeof drawer.showModal !== "function") return;
-      const source = document.getElementById(trigger.dataset.drawer);
-      if (!source) return;
+      const ids = trigger.dataset.drawer.split(",").map((s) => s.trim()).filter(Boolean);
+      const sources = ids.map((id) => document.getElementById(id)).filter(Boolean);
+      if (!sources.length) return;
       e.preventDefault();
       opener = trigger;
-      const clone = source.cloneNode(true);
-      clone.removeAttribute("id");
-      clone.hidden = false;
-      $$("[id]", clone).forEach((n) => n.removeAttribute("id"));
-      $$("video", clone).forEach((v) => {
-        v.removeAttribute("data-autoplay");
-        v.preload = "auto";
-      });
-      body.replaceChildren(clone);
-      title.textContent = trigger.dataset.drawerTitle || "자료";
+      const wrap = document.createElement("div");
+      wrap.className = "drawer__stack";
+      for (const source of sources) {
+        const clone = source.cloneNode(true);
+        clone.removeAttribute("id");
+        clone.hidden = false;
+        $$("[id]", clone).forEach((n) => n.removeAttribute("id"));
+        $$("[data-bound]", clone).forEach((n) => delete n.dataset.bound);
+        $$("video", clone).forEach((v) => {
+          v.removeAttribute("data-autoplay");
+          v.preload = "auto";
+        });
+        wrap.append(clone);
+      }
+      body.replaceChildren(wrap);
+      const hasMedia = Boolean(wrap.querySelector("img, video, .compare"));
+      drawer.classList.toggle("drawer--wide", hasMedia);
+      initCompares(wrap);
+      title.textContent = trigger.dataset.drawerTitle || "Figure";
       drawer.showModal();
       body.scrollTop = 0;
-      const v = $("video", clone);
+      const v = $("video", wrap);
       if (v && !reduce.matches) v.play().catch(() => {});
     });
   }
@@ -362,11 +405,16 @@
         b.classList.toggle("is-active", on);
         if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", String(on));
       }
-      for (const li of $$("[data-pin-item]", paper)) li.classList.toggle("is-active", li.dataset.pinItem === n);
+      for (const el of $$("[data-pin-item]", paper)) el.classList.toggle("is-active", el.dataset.pinItem === n);
     };
     paper.addEventListener("click", (e) => {
       const b = e.target.closest("[data-pin]");
-      if (b) select(b.dataset.pin);
+      if (b) {
+        select(b.dataset.pin);
+        return;
+      }
+      const row = e.target.closest("[data-pin-item]");
+      if (row) select(row.dataset.pinItem);
     });
     paper.addEventListener("pointerover", (e) => {
       const b = e.target.closest(".pin");
@@ -382,7 +430,7 @@
       try {
         window.katex.render(node.dataset.tex, node, { displayMode: node.dataset.display === "true", throwOnError: false, strict: false, output: "htmlAndMathml" });
       } catch (_) {
-        /* 원문 LaTeX를 그대로 둔다 */
+        /* 원문 LaTeX 유지 */
       }
     }
     return true;

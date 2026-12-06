@@ -1,6 +1,5 @@
 {
-  "collected": "2026-12-02",
-  "method": "Aside 브라우저 에이전트로 수집하고 링크·제목을 curl로 전수 확인함. 설명은 이 연구와의 관계만 적음",
+  "collected": "2026-12-03",
   "categories": [
     {
       "id": "feedforward-gs",
@@ -12,7 +11,7 @@
     },
     {
       "id": "fisheye-camera",
-      "label": "어안·서라운드 뷰"
+      "label": "fisheye·서라운드 뷰"
     },
     {
       "id": "dataset",
@@ -45,8 +44,32 @@
       "url": "https://arxiv.org/abs/2501.00602",
       "code": "https://github.com/NVlabs/GaussianSTORM",
       "category": "feedforward-gs",
-      "relevance": "P4의 기반 모델. 문맥 프레임에서 픽셀별 3DGS와 scene flow를 한 번에 추론함. 공개 코드에 어안 카메라·rig 모듈을 추가해 사용 중",
+      "relevance": "P4의 기반 모델. 문맥 시점에서 픽셀별 3DGS와 scene flow를 한 번에 추론함. fisheye 카메라 계산을 더해 fine-tuning에 사용함",
       "used": "기반 모델"
+    },
+    {
+      "id": "kitti-360",
+      "title": "KITTI-360: A Novel Dataset and Benchmarks for Urban Scene Understanding in 2D and 3D",
+      "authors": "Yiyi Liao, Jun Xie, Andreas Geiger",
+      "venue": "IEEE TPAMI",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2109.13410",
+      "code": "https://www.cvlibs.net/datasets/kitti-360/",
+      "category": "dataset",
+      "relevance": "실외 도로 지붕 양옆 180° fisheye 2대와 LiDAR 거리 데이터셋. P4 fine-tuning 학습 데이터로 사용함",
+      "used": "학습 데이터"
+    },
+    {
+      "id": "avm-slam",
+      "title": "AVM-SLAM: Semantic Visual SLAM with Multi-Sensor Fusion in a Bird's Eye View for Automated Valet Parking",
+      "authors": "Ye Li et al.",
+      "venue": "IEEE/RSJ IROS",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2309.08180",
+      "code": "https://yale-cv.github.io/avm-slam_dataset/",
+      "category": "sfm",
+      "relevance": "실내 지하주차장 fisheye 4대 + 바퀴 속도 + IMU 공개 데이터셋. P3·P4 test 전용 데이터",
+      "used": "test 데이터"
     },
     {
       "id": "otf",
@@ -57,7 +80,7 @@
       "url": "https://arxiv.org/abs/2506.05558",
       "code": "https://github.com/graphdeco-inria/on-the-fly-nvs",
       "category": "optimization-gs",
-      "relevance": "P1에서 어안 4대 rig로 확장한 모델. 주행 중 pose와 Gaussian을 함께 갱신함. 탑뷰 SSIM이 AVM보다 낮아 방향을 바꿈",
+      "relevance": "P1에서 적용한 주행 중 Gaussian 지도 갱신 방식. top view가 AVM보다 흐려 종료함",
       "used": "P1 기반"
     },
     {
@@ -69,7 +92,7 @@
       "url": "https://arxiv.org/abs/2308.04079",
       "code": "https://github.com/graphdeco-inria/gaussian-splatting",
       "category": "optimization-gs",
-      "relevance": "Gaussian 표현과 실시간 rasterization의 원 논문",
+      "relevance": "Gaussian 표현과 실시간 rasterization 원 논문",
       "used": "표현 방식"
     },
     {
@@ -81,7 +104,7 @@
       "url": "https://jmlr.org/papers/v26/24-1476.html",
       "code": "https://github.com/nerfstudio-project/gsplat",
       "category": "optimization-gs",
-      "relevance": "어안 render(3DGUT 경로)와 정사영 탑뷰 render에 쓰는 rasterizer",
+      "relevance": "fisheye render(3DGUT 경로)와 정사영 top view render에 쓰는 rasterizer",
       "used": "렌더러"
     },
     {
@@ -93,20 +116,8 @@
       "url": "https://arxiv.org/abs/2412.12507",
       "code": "https://github.com/nv-tlabs/3dgrut",
       "category": "fisheye-camera",
-      "relevance": "unscented transform으로 왜곡 카메라를 render함. gsplat의 fisheye 경로가 이 방법을 따름",
+      "relevance": "unscented transform으로 왜곡 카메라를 render함. gsplat의 fisheye 경로가 이 방식을 따름",
       "used": null
-    },
-    {
-      "id": "avm-slam",
-      "title": "AVM-SLAM: Semantic Visual SLAM with Multi-Sensor Fusion in a Bird's Eye View for Automated Valet Parking",
-      "authors": "Ye Li et al.",
-      "venue": "IEEE/RSJ IROS",
-      "year": 2024,
-      "url": "https://arxiv.org/abs/2309.08180",
-      "code": "https://yale-cv.github.io/avm-slam_dataset/",
-      "category": "sfm",
-      "relevance": "실제 주차장 평가 데이터(어안 4대 + 바퀴 속도 + IMU). 3‑A, 4‑B, 2‑T 구간을 여기서 자름",
-      "used": "실데이터"
     },
     {
       "id": "parkrecon3d",
@@ -129,32 +140,20 @@
       "url": "https://arxiv.org/abs/1905.01489",
       "code": "https://github.com/valeoai/WoodScape",
       "category": "dataset",
-      "relevance": "Blender rig의 장착 높이·각도를 이 데이터셋 보정값의 중앙값으로 정함",
-      "used": "장착값 출처"
+      "relevance": "자율주행 차량용 다중 카메라 fisheye 공개 데이터셋",
+      "used": null
     },
     {
-      "id": "fb-ssem",
-      "title": "F2BEV: Bird's Eye View Generation from Surround-View Fisheye Camera Images (FB-SSEM 데이터셋)",
+      "id": "f2bev",
+      "title": "F2BEV: Bird's Eye View Generation from Surround-View Fisheye Camera Images",
       "authors": "Ekta U. Samani et al.",
       "venue": "IEEE/RSJ IROS",
       "year": 2023,
       "url": "https://arxiv.org/abs/2303.03651",
-      "code": "https://github.com/volvo-cars/FB-SSEM-dataset/tree/main/FB-SSEM_dataset",
-      "category": "dataset",
-      "relevance": "Unity 합성 주차장, 어안 4대 + 자세 + BEV 분할·높이. 학습 후보이며 전·후방 카메라 보정값을 고쳐야 함. F2BEV는 render 없이 BEV를 직접 예측하는 비교 기준",
-      "used": "학습 후보"
-    },
-    {
-      "id": "aihub-71576",
-      "title": "실내 자율주차용 데이터",
-      "authors": "강원대학교 외",
-      "venue": "AI Hub · 데이터셋 71576",
-      "year": 2023,
-      "url": "https://www.aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&aihubDataSe=data&dataSetSn=71576",
       "code": null,
-      "category": "dataset",
-      "relevance": "국내 실내 주차장, 전방 핀홀 + LiDAR + GT pose. r1 실험에 사용했으나 어안으로 depth가 전이되지 않음",
-      "used": "보조 학습"
+      "category": "fisheye-camera",
+      "relevance": "render 없이 fisheye 영상에서 BEV를 직접 예측하는 관련 연구",
+      "used": null
     },
     {
       "id": "unik3d",
@@ -165,8 +164,8 @@
       "url": "https://arxiv.org/abs/2503.16591",
       "code": "https://github.com/lpiccinelli-eth/UniK3D",
       "category": "geometry-foundation",
-      "relevance": "P1에서 어안 단안 depth로 사용. 비지면 영역 오차 14–23 %",
-      "used": "P1 depth"
+      "relevance": "단안 fisheye depth 추정 모델",
+      "used": null
     },
     {
       "id": "vggt",
@@ -177,7 +176,7 @@
       "url": "https://arxiv.org/abs/2503.11651",
       "code": "https://github.com/facebookresearch/vggt",
       "category": "geometry-foundation",
-      "relevance": "feed-forward로 camera·depth·point map을 추론하는 기하 모델. 비교 후보",
+      "relevance": "feed-forward로 camera·depth·point map을 추론하는 기하 모델",
       "used": null
     },
     {
@@ -189,8 +188,8 @@
       "url": "https://arxiv.org/abs/2611.02857",
       "code": "https://github.com/ubc-vision/solv3r",
       "category": "geometry-foundation",
-      "relevance": "반복 블록으로 기존 상태를 이어서 푸는 모델. 2026-11-29 랩 미팅에서 리뷰함",
-      "used": "논문 리뷰"
+      "relevance": "반복 블록으로 기존 상태를 이어서 푸는 3D 복원 모델",
+      "used": null
     },
     {
       "id": "dejaview",
@@ -201,7 +200,7 @@
       "url": "https://arxiv.org/abs/2605.30215",
       "code": "https://github.com/nv-tlabs/dvlt",
       "category": "geometry-foundation",
-      "relevance": "Solv3R의 출발점. 같은 블록을 반복하되 단계 정보를 함께 받음",
+      "relevance": "Solv3R의 출발점. 같은 블록을 반복하되 단계 정보를 함께 입력함",
       "used": null
     },
     {
@@ -225,7 +224,7 @@
       "url": "https://arxiv.org/abs/2501.12387",
       "code": "https://github.com/CUT3R/CUT3R",
       "category": "geometry-foundation",
-      "relevance": "지속 상태를 프레임마다 갱신하는 streaming 3D 모델. 주행 중 누적 방식 참고",
+      "relevance": "지속 상태를 프레임마다 갱신하는 streaming 3D 모델",
       "used": null
     },
     {
@@ -237,7 +236,7 @@
       "url": "https://arxiv.org/abs/2511.16719",
       "code": "https://github.com/facebookresearch/sam3",
       "category": "segmentation",
-      "relevance": "P3에서 바닥·장애물 분할에 사용. 키프레임 처리 시간의 절반 이상을 차지함",
+      "relevance": "P3에서 바닥·장애물 분할에 사용함. 키프레임 처리 시간의 절반 이상을 차지함",
       "used": "P3 분할"
     },
     {
@@ -249,8 +248,8 @@
       "url": "https://arxiv.org/abs/2404.19174",
       "code": "https://github.com/verlab/accelerated_features",
       "category": "matching",
-      "relevance": "P1 tracker의 특징점. 민무늬 아스팔트에서 정합 정확도 14 %",
-      "used": "P1 정합"
+      "relevance": "경량 특징점 추출·정합 모델",
+      "used": null
     },
     {
       "id": "lightglue",
@@ -261,8 +260,8 @@
       "url": "https://arxiv.org/abs/2306.13643",
       "code": "https://github.com/cvg/LightGlue",
       "category": "matching",
-      "relevance": "P1에서 특징점 정합에 사용",
-      "used": "P1 정합"
+      "relevance": "고속 지역 특징점 정합 모델",
+      "used": null
     },
     {
       "id": "aliked",
@@ -273,8 +272,8 @@
       "url": "https://arxiv.org/abs/2304.03608",
       "code": "https://github.com/Shiaoming/ALIKED",
       "category": "matching",
-      "relevance": "P1 비교 실험에서 정합 정확도 84–86 %로 XFeat(46–51 %)보다 높음",
-      "used": "P1 정합"
+      "relevance": "변형 가능한 특징점·기술자 추출 네트워크",
+      "used": null
     },
     {
       "id": "colmap-sfm",
@@ -297,7 +296,7 @@
       "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Wei_ParkGaussian_Surround-view_3D_Gaussian_Splatting_for_Autonomous_Parking_CVPR_2026_paper.html",
       "code": "https://wm-research.github.io/ParkGaussian/",
       "category": "optimization-gs",
-      "relevance": "실제 주차장 어안 4대로 장면별 3DGS를 최적화하는 가장 가까운 선행 연구. feed-forward가 아니라 장면별 최적화",
+      "relevance": "실제 주차장 fisheye 4대로 장면별 3DGS를 최적화하는 선행 연구. feed-forward가 아니라 장면별 최적화 방식",
       "used": null
     },
     {
@@ -309,7 +308,7 @@
       "url": "https://arxiv.org/abs/2409.12753",
       "code": "https://github.com/fangzhou2000/DrivingForward",
       "category": "feedforward-gs",
-      "relevance": "겹침이 적은 surround-view에서 feed-forward 3DGS를 예측함. 차량 카메라 배치 비교 대상",
+      "relevance": "겹침이 적은 surround-view에서 feed-forward 3DGS를 예측함",
       "used": null
     },
     {
@@ -345,7 +344,7 @@
       "url": "https://arxiv.org/abs/2604.00648",
       "code": "https://github.com/Metaverse-AI-Lab-THU/DirectFisheye-GS",
       "category": "fisheye-camera",
-      "relevance": "왜곡 보정 없이 어안 원본으로 3DGS를 최적화함. 어안 가장자리 floater 처리 참고",
+      "relevance": "왜곡 보정 없이 fisheye 원본으로 3DGS를 최적화함. fisheye 가장자리 floater 처리 참고",
       "used": null
     },
     {
@@ -357,7 +356,7 @@
       "url": "https://arxiv.org/abs/2404.09748",
       "code": "https://github.com/zhaofuq/LOD-3DGS",
       "category": "optimization-gs",
-      "relevance": "LiDAR + 어안 rig로 대형 주차장을 재구성함. 카메라만 쓰는 방식과의 품질 비교 대상",
+      "relevance": "LiDAR + fisheye rig로 대형 주차장을 재구성함",
       "used": null
     },
     {
@@ -369,7 +368,7 @@
       "url": "https://openaccess.thecvf.com/content_cvpr_workshops_2014/W17/html/Zhang_A_Surround_View_2014_CVPR_paper.html",
       "code": null,
       "category": "fisheye-camera",
-      "relevance": "기하 정렬과 색 보정으로 만드는 고전 AVM 합성. 이 연구의 비교 기준(AVM)",
+      "relevance": "기하 정렬과 색 보정으로 만드는 고전 AVM 생성 방식",
       "used": null
     }
   ]
