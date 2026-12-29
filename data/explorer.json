@@ -1,54 +1,47 @@
 {
-  "default_model": "after",
-  "default_input": "all4",
-  "models": [
+  "default": "d1223",
+  "inputs": {
+    "src": "media/scene_fisheye.jpg",
+    "label": "입력: fisheye 4대",
+    "alt": "실제 지하주차장에서 같은 순간에 찍은 왼쪽·앞·오른쪽·뒤 fisheye 사진 4장"
+  },
+  "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
+  "views": [
     {
-      "id": "before",
-      "label": "학습 전"
+      "src": "media/same_flat.jpg",
+      "label": "바닥에 펼친 화면",
+      "alt": "영상을 바닥에 펼친 top view. 왼쪽 차 두 대와 오른쪽 벽이 바깥으로 길게 늘어짐.",
+      "id": "flat",
+      "w": 960,
+      "h": 844,
+      "caption": "모든 화소를 바닥에 펼침. 주차선과 주차칸 번호는 반듯하지만 왼쪽 차 두 대와 오른쪽 벽이 바깥으로 길게 늘어짐."
     },
     {
-      "id": "after",
-      "label": "학습 후"
+      "id": "d1209",
+      "label": "12월 9일",
+      "src": "media/same_1209.jpg",
+      "w": 960,
+      "h": 844,
+      "alt": "12월 9일 방식의 top view. 차와 벽이 조각나 보이고 왼쪽 주차칸 번호가 없으며 오른쪽 노란 연석이 휘어짐.",
+      "caption": "Solv3R가 예측한 거리로 그림. 늘어짐은 사라졌지만 차와 벽이 조각나고, 왼쪽 주차칸이 비고, 오른쪽 노란 연석이 휘어짐."
+    },
+    {
+      "src": "media/same_1223.jpg",
+      "label": "12월 23일",
+      "alt": "바닥과 물체를 나눠 그린 top view. 주차선·주차칸 번호·노란 연석이 반듯하고 왼쪽 차 두 대의 앞모서리 윤곽이 보임.",
+      "id": "d1223",
+      "w": 960,
+      "h": 844,
+      "caption": "Solv3R 내부 값으로 바닥과 물체를 나눠 그림. 주차선·주차칸 번호·노란 연석이 반듯하고 왼쪽 두 차의 앞모서리 윤곽이 남음. 오른쪽 계단은 바닥에 번져 그려짐."
+    },
+    {
+      "id": "ids",
+      "label": "물체 번호",
+      "src": "media/same_ids.jpg",
+      "w": 960,
+      "h": 844,
+      "alt": "기억한 물체를 번호별로 칠한 top view. 왼쪽 두 차는 같은 보라색, 오른쪽 벽은 초록과 분홍으로 나뉨.",
+      "caption": "기억한 물체를 번호별로 칠함. 색이 같으면 같은 물체로 기억한 것. 왼쪽 두 차는 한 번호로 묶이고 오른쪽 벽은 두 번호로 나뉨."
     }
-  ],
-  "inputs": [
-    {
-      "id": "all4",
-      "label": "fisheye 4대"
-    },
-    {
-      "id": "side2",
-      "label": "양옆 2대만"
-    }
-  ],
-  "runs": {
-    "before:all4": {
-      "img": "media/avm_tv_before_all4.jpg",
-      "w": 980,
-      "h": 420,
-      "alt": "KITTI-360 학습 전 모델에 AVM-SLAM fisheye 4대를 넣은 입력 영상과 top view 정지 화면",
-      "caption": "학습 전 · fisheye 4대. 주차선과 노란 연석이 흐리게 번짐."
-    },
-    "before:side2": {
-      "img": "media/avm_tv_before_side2.jpg",
-      "w": 980,
-      "h": 420,
-      "alt": "KITTI-360 학습 전 모델에 AVM-SLAM 양옆 fisheye 2대만 넣은 입력 영상과 top view 정지 화면",
-      "caption": "학습 전 · 양옆 2대만. 차 중심에서 노란 연석까지 2.0 m 위치에 그려짐."
-    },
-    "after:all4": {
-      "img": "media/avm_tv_d2_384_all4.jpg",
-      "w": 980,
-      "h": 420,
-      "alt": "KITTI-360 학습 후 모델에 AVM-SLAM fisheye 4대를 넣은 입력 영상과 top view 정지 화면",
-      "caption": "학습 후 · fisheye 4대. 주차선은 또렷하지만 4대를 합치면 같은 선·벽이 여러 겹으로 그려짐."
-    },
-    "after:side2": {
-      "img": "media/avm_tv_d2_384_side2.jpg",
-      "w": 980,
-      "h": 420,
-      "alt": "KITTI-360 학습 후 모델에 AVM-SLAM 양옆 fisheye 2대만 넣은 입력 영상과 top view 정지 화면",
-      "caption": "학습 후 · 양옆 2대만. 주차선이 한 줄로 나오며 노란 연석은 차 중심에서 3.5 m 위치에 그려짐."
-    }
-  }
+  ]
 }

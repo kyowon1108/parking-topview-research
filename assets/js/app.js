@@ -1,5 +1,5 @@
 // app.js — 거르기·검색·페이지네이션, 탭, 현재 섹션 표시, 보이는 영상만 재생,
-// 늘어짐 계산기, 비교 슬라이더, 결과 비교기, drawer, 그림 확대. 외부 라이브러리 없음.
+// 늘어짐 계산기, 비교 슬라이더, 같은 순간 비교, drawer, 그림 확대. 외부 라이브러리 없음.
 (() => {
   "use strict";
 
@@ -238,9 +238,9 @@
       el.labelAvm.style.display = reach && dPrime - d > 0.05 ? "" : "none";
 
       if (h === 0) {
-        readout.innerHTML = `바닥 위의 점임. 지금 화면도 <strong>실제 위치(${d.toFixed(1)} m)</strong>에 그대로 그림.`;
+        readout.innerHTML = `바닥 위의 점임. 기존 화면도 <strong>실제 위치(${d.toFixed(1)} m)</strong>에 그대로 그림.`;
       } else if (!reach) {
-        readout.innerHTML = `점이 카메라와 같거나 높음. 선이 바닥에 닿지 않아 <strong>지금 화면 어디에도 제자리가 없음</strong>.`;
+        readout.innerHTML = `점이 카메라와 같거나 높음. 선이 바닥에 닿지 않아 <strong>기존 화면 어디에도 제자리가 없음</strong>.`;
       } else if (dPrime > 13) {
         readout.innerHTML = `실제 ${d.toFixed(1)} m 위치가 <strong>${dPrime.toFixed(1)} m</strong>에 그려짐. 화면 밖으로 밀려남.`;
       } else {
@@ -296,43 +296,31 @@
     if (openLightbox(link ? link.getAttribute("href") : img.currentSrc || img.src, img.alt, cap)) e.preventDefault();
   });
 
-  // ---------------------------------------------------------- explorer (model × camera input)
-  const ex = $("[data-explorer]");
-  if (ex) {
-    const X = JSON.parse($("[data-explorer-data]", ex).textContent);
-    const modelLabel = Object.fromEntries(X.models.map((m) => [m.id, m.label]));
-    const inputLabel = Object.fromEntries(X.inputs.map((i) => [i.id, i.label]));
-    const img = $("[data-ex-img]", ex);
-    const cap = $("[data-ex-caption]", ex);
-    const live = $("[data-ex-live]", ex);
-    let model = X.default_model || X.models[0].id;
-    let input = X.default_input || X.inputs[0].id;
-
-    const render = () => {
-      for (const b of $$("[data-ex-model]", ex)) b.setAttribute("aria-pressed", String(b.dataset.exModel === model));
-      for (const b of $$("[data-ex-input]", ex)) b.setAttribute("aria-pressed", String(b.dataset.exInput === input));
-      const r = X.runs[`${model}:${input}`];
-      if (!r) return;
-      img.src = r.img;
-      img.width = r.w;
-      img.height = r.h;
-      img.alt = r.alt || `${modelLabel[model]}, ${inputLabel[input]} AVM-SLAM top view 정지 화면`;
-      if (cap && r.caption) cap.textContent = r.caption;
-      if (live) live.textContent = `${modelLabel[model]}, ${inputLabel[input]} 선택`;
-    };
-
-    ex.addEventListener("click", (e) => {
-      const m = e.target.closest("[data-ex-model]");
-      const i = e.target.closest("[data-ex-input]");
-      if (m) {
-        model = m.dataset.exModel;
-        render();
-      } else if (i) {
-        input = i.dataset.exInput;
-        render();
-      }
+  // ---------------------------------------------------------- same-moment viewer
+  const viewer = $("[data-viewer]");
+  if (viewer) {
+    const views = JSON.parse($("[data-viewer-data]", viewer).textContent).views;
+    const img = $("[data-view-img]", viewer);
+    const cap = $("[data-view-caption]", viewer);
+    // 바꿔 볼 때 깜박이지 않도록, 보기 직전에 나머지 그림을 받아 둠
+    const preload = () => views.forEach((v) => (new Image().src = v.src));
+    if ("IntersectionObserver" in window) {
+      const pio = new IntersectionObserver((entries) => {
+        if (!entries.some((en) => en.isIntersecting)) return;
+        pio.disconnect();
+        preload();
+      }, { rootMargin: "400px" });
+      pio.observe(viewer);
+    }
+    viewer.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-view]");
+      const v = btn && views.find((x) => x.id === btn.dataset.view);
+      if (!v) return;
+      for (const b of $$("[data-view]", viewer)) b.setAttribute("aria-pressed", String(b === btn));
+      img.src = v.src;
+      img.alt = v.alt;
+      cap.textContent = v.caption;
     });
-    render();
   }
 
   // ---------------------------------------------------------- drawer
@@ -394,33 +382,6 @@
       const v = $("video", wrap);
       if (v && !reduce.matches) v.play().catch(() => {});
     });
-  }
-
-  // ---------------------------------------------------------- paper figure pins
-  const paper = $("[data-paper]");
-  if (paper) {
-    const select = (n) => {
-      for (const b of $$("[data-pin]", paper)) {
-        const on = b.dataset.pin === n;
-        b.classList.toggle("is-active", on);
-        if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", String(on));
-      }
-      for (const el of $$("[data-pin-item]", paper)) el.classList.toggle("is-active", el.dataset.pinItem === n);
-    };
-    paper.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-pin]");
-      if (b) {
-        select(b.dataset.pin);
-        return;
-      }
-      const row = e.target.closest("[data-pin-item]");
-      if (row) select(row.dataset.pinItem);
-    });
-    paper.addEventListener("pointerover", (e) => {
-      const b = e.target.closest(".pin");
-      if (b) select(b.dataset.pin);
-    });
-    select("1");
   }
 
   // ---------------------------------------------------------- KaTeX

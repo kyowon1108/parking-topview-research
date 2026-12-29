@@ -1,62 +1,15 @@
 {
   "meta": {
     "title": "fisheye 카메라 4대로 주차장 top view 만들기",
-    "lead": "차에 달린 fisheye 카메라 4대 영상으로 주차장을 위에서 내려다본 화면(top view)을 만드는 연구임. 지금 차에 들어간 화면(GT AVM)은 옆에 선 차를 바닥에 길게 늘려 그림."
+    "lead": "차에 달린 fisheye 카메라 4대 영상으로 주차장을 위에서 내려다본 화면(top view)을 만드는 연구임. 지금 차에 들어간 화면은 옆에 선 차를 바닥에 길게 늘려 그림."
   },
   "status": {
     "label": "진행 중",
-    "now": "실제 주차장 영상에서 top view 거리 어긋남 확인 단계",
-    "step": 3,
-    "steps": 5,
-    "summary": "실외 도로 데이터(KITTI-360)로 다시 학습하자 거리 오차가 크게 줄고 지하주차장 주차선이 또렷해짐. 다만 카메라 4대를 합치면 같은 선이 두 겹으로 그려지는 한계가 남음.",
-    "steps_general": [
-      {
-        "n": 1,
-        "title": "데이터 연결",
-        "status": "done"
-      },
-      {
-        "n": 2,
-        "title": "KITTI-360 학습",
-        "status": "done"
-      },
-      {
-        "n": 3,
-        "title": "주차장 top view 확인",
-        "status": "active"
-      },
-      {
-        "n": 4,
-        "title": "축척 확인",
-        "status": "todo"
-      },
-      {
-        "n": 5,
-        "title": "전체 계산 시간",
-        "status": "todo"
-      }
-    ]
+    "now": "먼저 본 위치가 틀렸을 때 나중 영상으로 고치는 방법을 시험 중"
   },
-  "summary_lines": [
-    {
-      "text": "실외 도로(KITTI-360) 거리 오차 val **57.3 % → 5.5 %**, test **8.9 %**(오차 10 % 이내 **54.1 %**)",
-      "drawer": "g-depth-chart",
-      "drawer_title": "KITTI-360 거리 오차"
-    },
-    {
-      "text": "실제 주차장(AVM-SLAM) top view: 주차선은 또렷해짐, 카메라 4대를 합치면 같은 선·벽이 여러 겹으로 그려짐",
-      "drawer": "m-g-fig4,m-g-fig5",
-      "drawer_title": "실제 주차장 학습 전후 및 카메라 묶음 비교"
-    },
-    {
-      "text": "같은 노란 연석이 학습 전 **2.0 m**, 학습 후 **3.5 m**. 정답 거리가 없어 어느 쪽이 실제 거리인지 모름",
-      "drawer": "m-g-fig6",
-      "drawer_title": "노란 연석 위치 변화"
-    }
-  ],
   "problem": {
-    "title": "지금 주차 화면은 높이가 있는 물체를 바닥에 늘려 그림",
-    "lead": "지금 차에 들어간 화면(GT AVM)은 카메라 4대 영상을 바닥 평면에 펼쳐 붙여 만듦. 영상 속 모든 것을 바닥 그림으로 보기 때문에 차 옆면처럼 높이가 있는 부분은 실제보다 먼 바닥에 그려짐.",
+    "title": "기존 주차 화면은 높이가 있는 물체를 바닥에 늘려 그림",
+    "lead": "기존 화면(GT AVM)은 카메라 4대 영상을 바닥 평면에 펼쳐 붙여 만듦. 영상 속 모든 것을 바닥 그림으로 보기 때문에 차 옆면처럼 높이가 있는 부분은 실제보다 먼 바닥에 그려짐.",
     "points": [
       "주차선과 바닥 표시는 정확하게 나옴",
       "옆에 선 차·기둥·벽은 바깥으로 길게 늘어나 모양과 위치를 알 수 없음",
@@ -69,68 +22,6 @@
       "caption": "실제 지하주차장 GT AVM. 주차선은 또렷하지만 양옆에 주차된 차가 바깥으로 길게 늘어짐.",
       "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
     }
-  },
-  "diagram": {
-    "title": "지금 화면과 새 방식의 처리 순서",
-    "rows": [
-      {
-        "label": "지금 화면 (GT AVM)",
-        "tone": "muted",
-        "nodes": [
-          {
-            "tag": "1",
-            "title": "fisheye 카메라 4대 영상",
-            "lines": [
-              "차 앞·뒤·양옆 180° 이상 넓게 촬영"
-            ]
-          },
-          {
-            "tag": "2",
-            "title": "영상을 바닥에 펼침",
-            "lines": [
-              "모든 물체를 바닥 평면으로 가정"
-            ]
-          },
-          {
-            "tag": "3",
-            "title": "위에서 본 화면",
-            "lines": [
-              "높이가 있는 차·기둥이 늘어남"
-            ],
-            "mark": "risk"
-          }
-        ]
-      },
-      {
-        "label": "새 방식 (STORM fisheye 적용)",
-        "tone": "accent",
-        "nodes": [
-          {
-            "tag": "1",
-            "title": "fisheye 카메라 영상",
-            "lines": [
-              "최근 4시점 영상을 함께 입력"
-            ]
-          },
-          {
-            "tag": "2",
-            "title": "AI 모델이 주변을 3D로 만듦",
-            "lines": [
-              "작은 색 점(Gaussian)으로 모양과 거리 예측"
-            ],
-            "mark": "changed"
-          },
-          {
-            "tag": "3",
-            "title": "위에서 정사영 render",
-            "lines": [
-              "4시점 3D를 한 시각으로 모아 top view 생성"
-            ],
-            "mark": "changed"
-          }
-        ]
-      }
-    ]
   },
   "journey": [
     {
@@ -151,106 +42,124 @@
       "id": "P3",
       "period": "11월",
       "title": "실제 주차장 바닥 지도 + 장애물 영역",
-      "text": "실제 주차장(AVM-SLAM)에서 늘어진 차를 지우고 점유 영역을 표시함. 다만 외곽 누락과 느린 속도(1.5초) 때문에 새 방식으로 옮김",
+      "text": "실제 주차장(AVM-SLAM)에서 늘어진 차를 지우고 점유 영역을 표시함. 다만 영상 한 번 처리에 약 2초가 걸려 새 방식으로 옮김",
       "status": "done"
     },
     {
       "id": "P4",
-      "period": "11월 말–12월",
+      "period": "11월 말–12월 초",
       "title": "3D를 한 번에 만드는 AI 모델(STORM)",
-      "text": "실외 도로 데이터(KITTI-360)로 다시 학습해 거리 오차를 val 5.5 %, test 8.9 %까지 낮춤. 실제 주차장 4대 입력에서 거리가 어긋나는 문제를 확인 중",
+      "text": "실외 도로 영상으로 다시 학습해 그림. 주차선은 또렷해졌지만 카메라 4대를 합치면 같은 선이 두 줄로 나옴",
+      "status": "done"
+    },
+    {
+      "id": "P5",
+      "period": "12월",
+      "title": "바닥과 물체를 나눠 기억하기(Solv3R)",
+      "text": "추가 학습 없이 쓰는 AI 모델로 거리를 구하고, 바닥과 물체를 나눠 기억하며 그림",
       "status": "active"
     }
   ],
-  "compare": {
-    "before": {
-      "src": "media/fig4_before.jpg",
-      "label": "KITTI-360 학습 전",
-      "alt": "KITTI-360 학습 전 모델의 AVM-SLAM top view. 주차선과 노란 연석이 흐리게 번짐."
-    },
-    "after": {
-      "src": "media/fig4_after.jpg",
-      "label": "KITTI-360 학습 후",
-      "alt": "KITTI-360 학습 후 모델의 AVM-SLAM top view. 주차선이 또렷하나 4대 합산 시 겹쳐 보임."
-    },
-    "caption": "같은 순간의 지하주차장 top view. 왼쪽 학습 전은 흐리게 번지고, 오른쪽 학습 후는 선이 또렷하지만 4대를 합치면 같은 선이 두 줄로 겹침.",
-    "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
-  },
   "media": [
     {
-      "id": "g_groups",
-      "kind": "quad_zoom",
-      "panels": [
-        {
-          "title": "양옆 2대만",
-          "verdict": "선 한 줄",
-          "warn": false,
-          "full": "media/fig5_side_full.jpg",
-          "zoom": "media/fig5_side_zoom.jpg",
-          "alt_full": "양옆 2대만 입력한 top view 전체",
-          "alt_zoom": "양옆 2대만 입력한 top view 확대: 흰 주차선 한 줄"
-        },
-        {
-          "title": "앞·뒤 2대만",
-          "verdict": "선 한 줄",
-          "warn": false,
-          "full": "media/fig5_fb_full.jpg",
-          "zoom": "media/fig5_fb_zoom.jpg",
-          "alt_full": "앞·뒤 2대만 입력한 top view 전체",
-          "alt_zoom": "앞·뒤 2대만 입력한 top view 확대: 흰 주차선 한 줄"
-        },
-        {
-          "title": "4대를 한 번에",
-          "verdict": "선 두 줄",
-          "warn": true,
-          "full": "media/fig5_all4_full.jpg",
-          "zoom": "media/fig5_all4_zoom.jpg",
-          "alt_full": "4대를 한 번에 입력한 top view 전체",
-          "alt_zoom": "4대를 한 번에 입력한 top view 확대: 흰 주차선 두 줄"
-        },
-        {
-          "title": "2대씩 따로 예측해 합침",
-          "verdict": "똑같이 두 줄",
-          "warn": true,
-          "full": "media/fig5_split_full.jpg",
-          "zoom": "media/fig5_split_zoom.jpg",
-          "alt_full": "2대씩 따로 예측해 합친 top view 전체",
-          "alt_zoom": "2대씩 따로 예측해 합친 top view 확대: 흰 주차선 두 줄"
-        }
-      ],
-      "title": "카메라 2대씩 넣을 때와 4대를 합칠 때 차이",
-      "caption": "양옆 2대만 또는 앞·뒤 2대만 넣으면 주차선이 한 줄이지만, 4대를 합치면 같은 흰 선이 0.5 m 떨어진 두 줄로 그려짐.",
+      "id": "same",
+      "kind": "compare_panel",
+      "aside": {
+        "src": "media/scene_fisheye.jpg",
+        "label": "입력: fisheye 4대",
+        "alt": "실제 지하주차장에서 같은 순간에 찍은 왼쪽·앞·오른쪽·뒤 fisheye 사진 4장"
+      },
+      "slider_label": "경계를 밀어 비교 (위쪽 = 차 앞, 하늘색 상자 = 자차)",
+      "before": {
+        "src": "media/same_flat.jpg",
+        "label": "기존 방식",
+        "alt": "영상을 바닥에 펼친 top view. 왼쪽 차 두 대와 오른쪽 벽이 바깥으로 길게 늘어짐."
+      },
+      "after": {
+        "src": "media/same_1223.jpg",
+        "label": "새 방식",
+        "alt": "바닥과 물체를 나눠 그린 top view. 주차선·주차칸 번호·노란 연석이 반듯하고 왼쪽 차 두 대의 앞모서리 윤곽이 보임."
+      },
+      "title": "옆에 선 차와 벽이 늘어지지 않음",
+      "caption": "기존 방식은 왼쪽 차 두 대와 오른쪽 벽을 바깥으로 길게 늘림. 새 방식은 주차선과 주차칸 번호를 그대로 두고 차는 앞모서리 윤곽만 그림. 오른쪽 계단은 바닥에 번짐. 검은 곳은 카메라가 보지 못한 곳임.",
       "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
       "wide": true
     },
     {
-      "id": "g_height",
-      "kind": "image",
-      "src": "media/fig7_camera_height.png",
-      "title": "두 데이터의 fisheye 높이·기울기",
-      "caption": "학습에 쓴 KITTI-360 카메라는 2.0 m 높이에서 수평으로, 주차장 차량 카메라는 0.6–1.2 m 높이에서 아래로 기울어져 봄.",
-      "alt": "KITTI-360과 주차장 차량의 fisheye 카메라 높이와 기울기를 옆에서 비교한 그림",
-      "source": "",
+      "id": "split",
+      "kind": "slider_grid",
+      "title": "사진에서 바닥과 물체 나누기",
+      "before_label": "사진",
+      "after_label": "판정",
+      "items": [
+        {
+          "id": "left",
+          "name": "왼쪽",
+          "verdict": "차 위쪽 일부를 바닥으로 착각",
+          "warn": true,
+          "before": "media/split_left_photo.jpg",
+          "after": "media/split_left_mask.jpg",
+          "alt_before": "왼쪽 카메라 사진: 주차된 차 두 대와 기둥",
+          "alt_after": "왼쪽 카메라 판정: 바닥은 초록, 물체는 파랑. 차 위쪽 일부를 바닥으로 착각."
+        },
+        {
+          "id": "front",
+          "name": "앞",
+          "verdict": "대체로 맞음",
+          "warn": false,
+          "before": "media/split_front_photo.jpg",
+          "after": "media/split_front_mask.jpg",
+          "alt_before": "앞 카메라 사진: 통로와 양옆 주차된 차",
+          "alt_after": "앞 카메라 판정: 바닥은 초록, 물체는 파랑. 대체로 맞음."
+        },
+        {
+          "id": "right",
+          "name": "오른쪽",
+          "verdict": "계단 일부를 바닥으로 착각",
+          "warn": true,
+          "before": "media/split_right_photo.jpg",
+          "after": "media/split_right_mask.jpg",
+          "alt_before": "오른쪽 카메라 사진: 파란 벽과 노란 연석, 계단",
+          "alt_after": "오른쪽 카메라 판정: 바닥은 초록, 물체는 파랑. 계단 일부를 바닥으로 착각."
+        },
+        {
+          "id": "back",
+          "name": "뒤",
+          "verdict": "바닥에 비친 조명을 물체로 착각",
+          "warn": true,
+          "before": "media/split_back_photo.jpg",
+          "after": "media/split_back_mask.jpg",
+          "alt_before": "뒤 카메라 사진: 횡단보도와 통로",
+          "alt_after": "뒤 카메라 판정: 바닥은 초록, 물체는 파랑. 바닥에 비친 조명을 물체로 착각."
+        }
+      ],
+      "caption": "초록 = 바닥, 파랑 = 물체. 경계를 밀면 사진과 판정이 바뀜.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
       "wide": true
+    },
+    {
+      "id": "drive2",
+      "kind": "video",
+      "src": "media/drive2_solv3r.mp4",
+      "poster": "media/drive2_solv3r.jpg",
+      "title": "왼쪽으로 90° 도는 구간",
+      "alt": "실제 지하주차장에서 직진 후 왼쪽으로 90도 돌고 다시 직진하는 86 m 주행 영상",
+      "caption": "직진, 90° 좌회전, 직진으로 이어지는 86 m 주행을 12월 9일 방식으로 그림. 차 밑으로 들어간 바닥 표시가 지도에 계속 남음.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
+      "side": true
     }
   ],
   "next": [
     {
-      "title": "축척 확인",
-      "detail": "주차장 차량의 보정된 카메라 높이와 AI 모델이 예측한 바닥 높이를 비교해 실제 거리 축척을 확인함"
+      "title": "사진 단위로 위치 고치기",
+      "detail": "한 사진에서 구한 거리는 함께 틀리는 경우가 많음. 조각마다 고치는 대신 사진 단위로 옮기는 방식을 검토 중"
     },
     {
-      "title": "전체 계산 시간 측정",
-      "detail": "영상 입력부터 top view 출력까지 전체 경로의 처리 시간을 측정함(현재 추론 181 ms, A100)"
+      "title": "fisheye 4대로 확인",
+      "detail": "방법을 정한 뒤 새 장면에서 fisheye 카메라 4대로 확인"
     }
   ],
-  "limits_title": "한계: 주차장 fisheye 4대에서 거리가 맞지 않음",
-  "limits": [
-    "학습 후 같은 연석이 2.0 m에서 3.5 m로 멀어짐(양옆 fisheye 2대만 넣어도 같음)",
-    "fisheye 4대를 함께 넣으면 양옆 묶음과 앞·뒤 묶음이 같은 주차선을 0.5 m 떨어진 두 줄로 그림",
-    "AVM-SLAM에는 정답 거리가 없어 어느 쪽이 실제 거리인지 모름",
-    "KITTI-360 fisheye는 2.0 m 높이에서 수평으로, 주차장 차량 fisheye는 0.6–1.2 m 높이에서 20–40° 아래로 봄"
-  ],
+  "limits_title": "남은 문제가 보이는 장면",
   "glossary": [
     {
       "term": "fisheye",
@@ -265,108 +174,87 @@
       "def": "AVM-SLAM 데이터셋이 제공하는 기존 방식의 주차 보조 화면. 카메라 4대 영상을 바닥에 펼쳐 붙임."
     },
     {
-      "term": "LiDAR",
-      "def": "레이저로 주변 물체까지의 실제 거리를 재는 센서. KITTI-360에서 정답 거리로 사용함."
-    },
-    {
-      "term": "KITTI-360",
-      "def": "실외 도로에서 지붕 양옆 fisheye 2대와 LiDAR로 찍은 공개 데이터셋. 이 연구의 학습 데이터."
-    },
-    {
-      "term": "AVM-SLAM",
-      "def": "실내 지하주차장에서 fisheye 4대와 바퀴 속도·IMU로 찍은 공개 데이터셋. 정답 거리가 없으며 test 전용으로 사용함."
+      "term": "Solv3R",
+      "def": "여러 장의 사진에서 거리와 3D 모양을 한 번에 예측하는 공개 AI 모델(2026). 지금 사용 중임."
     },
     {
       "term": "STORM",
       "def": "여러 카메라 영상에서 주변 3D(Gaussian)를 한 번에 예측하는 공개 AI 모델(ICLR 2025)."
+    },
+    {
+      "term": "AVM-SLAM",
+      "def": "실제 지하주차장에서 fisheye 4대와 바퀴 속도·IMU로 찍은 공개 데이터셋. 이 페이지의 주차장 그림과 영상에 사용함."
     }
   ],
-  "drawer_figures": [
+  "hero": {
+    "id": "drive1",
+    "kind": "video",
+    "src": "media/drive1_solv3r.mp4",
+    "poster": "media/drive1_solv3r.jpg",
+    "title": "실제 지하주차장 74 m 주행",
+    "alt": "실제 지하주차장 74 m 주행 영상. fisheye 입력 4장, 기존 화면, Solv3R top view, 차 뒤 위에서 본 3D가 함께 바뀜.",
+    "caption": "예측한 거리로 바닥과 물체를 나누는 12월 9일 방식. 아래 왼쪽 = 만든 top view, 아래 오른쪽 = 같은 3D를 차 뒤 위에서 본 모습. 하늘색 상자 = 자차.",
+    "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+  },
+  "results_title": "같은 순간, 기존 화면과 새 화면",
+  "limits": [
     {
-      "id": "g-fig4",
-      "kind": "compare_panel",
-      "aside": {
-        "src": "media/fig4_inputs.jpg",
-        "label": "입력: fisheye 4대 (앞·뒤·왼쪽·오른쪽)",
-        "alt": "AVM-SLAM 지하주차장 fisheye 4대 입력 영상"
-      },
-      "slider_label": "top view 비교 (위쪽 = 차 앞)",
-      "before": {
-        "src": "media/fig4_before.jpg",
-        "label": "학습 전",
-        "alt": "KITTI-360 학습 전 top view"
-      },
-      "after": {
-        "src": "media/fig4_after.jpg",
-        "label": "학습 후",
-        "alt": "KITTI-360 학습 후 top view"
-      },
-      "title": "AVM-SLAM 입력 4장과 학습 전후 top view",
-      "caption": "학습 전은 주차선과 노란 연석이 흐리게 번지고, 학습 후는 선이 또렷하지만 같은 선·벽이 여러 겹으로 그려짐.",
-      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+      "id": "fix_worse",
+      "kind": "video",
+      "src": "media/real_fix_worse.mp4",
+      "poster": "media/real_fix_worse.jpg",
+      "title": "위치를 다시 고치려다 나빠진 경우",
+      "alt": "같은 실제 주행을 두 방식으로 그린 top view 영상. 오른쪽 방식은 바닥에 구멍이 많고 벽 색이 넓게 번짐.",
+      "caption": "먼저 본 위치를 나중 영상으로 고친 결과. 오히려 바닥에 구멍이 많아지고 벽 색이 번짐.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
+      "wide": true
     },
     {
-      "id": "g-fig5",
-      "kind": "quad_zoom",
-      "panels": [
+      "id": "merge",
+      "kind": "pair",
+      "ratio": "840 / 920",
+      "title": "나란히 선 두 차를 한 물체로 기억함",
+      "items": [
         {
-          "title": "양옆 2대만",
-          "verdict": "선 한 줄",
-          "warn": false,
-          "full": "media/fig5_side_full.jpg",
-          "zoom": "media/fig5_side_zoom.jpg",
-          "alt_full": "양옆 2대만 입력한 top view 전체",
-          "alt_zoom": "양옆 2대만 입력한 top view 확대"
+          "src": "media/merge_map.jpg",
+          "label": "top view",
+          "alt": "주차칸 829와 828에 나란히 선 차 두 대의 앞모서리"
         },
         {
-          "title": "앞·뒤 2대만",
-          "verdict": "선 한 줄",
-          "warn": false,
-          "full": "media/fig5_fb_full.jpg",
-          "zoom": "media/fig5_fb_zoom.jpg",
-          "alt_full": "앞·뒤 2대만 입력한 top view 전체",
-          "alt_zoom": "앞·뒤 2대만 입력한 top view 확대"
-        },
-        {
-          "title": "4대를 한 번에",
-          "verdict": "선 두 줄",
-          "warn": true,
-          "full": "media/fig5_all4_full.jpg",
-          "zoom": "media/fig5_all4_zoom.jpg",
-          "alt_full": "4대를 한 번에 입력한 top view 전체",
-          "alt_zoom": "4대를 한 번에 입력한 top view 확대"
-        },
-        {
-          "title": "2대씩 따로 예측해 합침",
-          "verdict": "똑같이 두 줄",
-          "warn": true,
-          "full": "media/fig5_split_full.jpg",
-          "zoom": "media/fig5_split_zoom.jpg",
-          "alt_full": "2대씩 따로 예측해 합친 top view 전체",
-          "alt_zoom": "2대씩 따로 예측해 합친 top view 확대"
+          "src": "media/merge_ids.jpg",
+          "label": "물체 번호",
+          "alt": "같은 두 차가 모두 보라색 한 번호로 칠해짐"
         }
       ],
-      "title": "카메라 묶음별 AVM-SLAM top view 비교",
-      "caption": "양옆 2대만 또는 앞·뒤 2대만 넣으면 선이 한 줄, 4대를 합치면 같은 선이 0.5 m 떨어진 두 줄로 그려짐.",
+      "caption": "오른쪽은 기억한 물체를 번호별로 칠한 그림. 829칸 차와 828칸 차가 같은 색, 곧 한 물체로 묶임.",
       "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+    }
+  ],
+  "limits_note": "실제 주차장 데이터에는 정답 거리가 없어 몇 cm 틀렸는지는 재지 못함.",
+  "steps": [
+    {
+      "title": "fisheye 4대",
+      "text": "같은 순간의 왼쪽·앞·오른쪽·뒤 영상",
+      "src": "media/scene_fisheye.jpg",
+      "alt": "실제 지하주차장에서 같은 순간에 찍은 왼쪽·앞·오른쪽·뒤 fisheye 사진 4장"
     },
     {
-      "id": "g-fig6",
-      "kind": "compare_panel",
-      "slider_label": "양옆 2대만 입력 · 흰 점선 = 차 중심, 노란 점선 = 노란 연석",
-      "before": {
-        "src": "media/fig6_curb_before.jpg",
-        "label": "학습 전 · 2.0 m",
-        "alt": "학습 전 양옆 2대 top view, 연석 2.0 m"
-      },
-      "after": {
-        "src": "media/fig6_curb_after.jpg",
-        "label": "학습 후 · 3.5 m",
-        "alt": "학습 후 양옆 2대 top view, 연석 3.5 m"
-      },
-      "title": "양옆 2대 입력 시 노란 연석 위치 변화",
-      "caption": "차 중심에서 노란 연석까지 거리가 학습 전 2.0 m에서 학습 후 3.5 m(1.7배)로 달라짐. 정답 거리가 없어 실제 거리 확인 불가.",
-      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+      "title": "사진 펴기",
+      "text": "휘어진 영상을 카메라마다 한 장씩 폄",
+      "src": "media/scene_flat4.jpg",
+      "alt": "같은 순간의 영상을 곧게 편 사진 4장"
+    },
+    {
+      "title": "바닥과 물체 나누기",
+      "text": "초록 = 바닥, 파랑 = 물체",
+      "src": "media/scene_split4.jpg",
+      "alt": "사진 4장에 바닥은 초록, 물체는 파랑으로 칠한 판정"
+    },
+    {
+      "title": "top view",
+      "text": "바닥은 평면에 칠하고 물체는 거리를 고쳐 기억함",
+      "src": "media/same_1223.jpg",
+      "alt": "바닥과 물체를 나눠 그린 top view. 주차선·주차칸 번호·노란 연석이 반듯하고 왼쪽 차 두 대의 앞모서리 윤곽이 보임."
     }
   ]
 }

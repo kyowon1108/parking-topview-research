@@ -45,7 +45,7 @@
       "code": "https://github.com/NVlabs/GaussianSTORM",
       "category": "feedforward-gs",
       "relevance": "P4의 기반 모델. 문맥 시점에서 픽셀별 3DGS와 scene flow를 한 번에 추론함. fisheye 카메라 계산을 더해 fine-tuning에 사용함",
-      "used": "기반 모델"
+      "used": "P4 모델"
     },
     {
       "id": "kitti-360",
@@ -57,7 +57,7 @@
       "code": "https://www.cvlibs.net/datasets/kitti-360/",
       "category": "dataset",
       "relevance": "실외 도로 지붕 양옆 180° fisheye 2대와 LiDAR 거리 데이터셋. P4 fine-tuning 학습 데이터로 사용함",
-      "used": "학습 데이터"
+      "used": "P4 학습 데이터"
     },
     {
       "id": "avm-slam",
@@ -68,7 +68,7 @@
       "url": "https://arxiv.org/abs/2309.08180",
       "code": "https://yale-cv.github.io/avm-slam_dataset/",
       "category": "sfm",
-      "relevance": "실내 지하주차장 fisheye 4대 + 바퀴 속도 + IMU 공개 데이터셋. P3·P4 test 전용 데이터",
+      "relevance": "실내 지하주차장 fisheye 4대 + 바퀴 속도 + IMU 공개 데이터셋. P3–P5의 실제 주차장 데이터",
       "used": "test 데이터"
     },
     {
@@ -188,8 +188,8 @@
       "url": "https://arxiv.org/abs/2611.02857",
       "code": "https://github.com/ubc-vision/solv3r",
       "category": "geometry-foundation",
-      "relevance": "반복 블록으로 기존 상태를 이어서 푸는 3D 복원 모델",
-      "used": null
+      "relevance": "P5의 기반 모델. 같은 블록을 반복해 여러 사진의 거리를 한 번에 예측함. 가중치를 고정하고 사용함",
+      "used": "기반 모델"
     },
     {
       "id": "dejaview",

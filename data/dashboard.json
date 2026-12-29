@@ -2,33 +2,13 @@
   "meta": {
     "title": "fisheye 카메라 4대 기반 parking topview reconstruction",
     "subtitle": "주차장 fisheye 카메라 4대 영상으로 위에서 내려다본 top view를 복원하는 연구",
-    "updated": "2026-12-03",
+    "updated": "2026-12-29",
     "repo": "https://github.com/kyowon1108/parking-topview-research"
   },
   "status": {
     "label": "진행 중",
-    "phase": "P4 · STORM fisheye 적용",
-    "step": 3,
-    "steps": 5,
-    "summary": "KITTI-360 fine-tuning 후 AVM-SLAM top view에서 주차선은 또렷해졌으나, 4대 입력 시 앞·뒤와 양옆 묶음의 예측 거리가 어긋나는 한계를 확인함"
+    "now": "먼저 본 위치가 틀렸을 때 나중 영상으로 고치는 방법을 시험 중"
   },
-  "summary_lines": [
-    {
-      "text": "KITTI-360 거리 오차 val **57.3 % → 5.5 %**, test **8.9 %**(오차 10 % 이내 픽셀 **54.1 %**)",
-      "drawer": "m-depth-chart",
-      "drawer_title": "KITTI-360 거리 오차"
-    },
-    {
-      "text": "AVM-SLAM top view: 주차선은 또렷해짐, 4대를 합치면 같은 선·벽이 여러 겹으로 그려짐",
-      "drawer": "m-fig4,m-fig5",
-      "drawer_title": "AVM-SLAM 학습 전후 및 카메라 묶음 비교"
-    },
-    {
-      "text": "같은 연석이 학습 전 **2.0 m**, 학습 후 **3.5 m**. 정답 거리가 없어 어느 쪽이 맞는지 모름",
-      "drawer": "m-fig6",
-      "drawer_title": "AVM-SLAM 연석 위치 변화"
-    }
-  ],
   "problem": {
     "title": "AVM은 높이가 있는 장애물을 바닥에 늘려 그림",
     "lead": "AVM은 fisheye 영상의 모든 화소를 바닥 평면(z = 0)에 투영해 펼침. 카메라 높이 H, 점의 높이 h, 실제 거리 d일 때 그 점은 아래 거리에 그려짐.",
@@ -49,7 +29,7 @@
     ],
     "tex": "d' = d\\cdot\\frac{H}{H-h}"
   },
-  "phases_title": "네 단계를 거쳐 feed-forward 방식으로 옮겨 옴",
+  "phases_title": "지나온 다섯 단계",
   "phases": [
     {
       "id": "P1",
@@ -69,7 +49,7 @@
     },
     {
       "id": "P3",
-      "title": "실제 주차장 하이브리드(ghv)",
+      "title": "실제 주차장 바닥 지도 + 장애물 영역",
       "period": "2026-11",
       "status": "done",
       "question": "실제 주차장 영상에서 바닥 지도 + 장애물 영역 방식이 동작하는지 확인",
@@ -79,7 +59,7 @@
         "이동 전후 시차로 장애물 높이를 추정해 접지 영역만 표시함"
       ],
       "result": "늘어지던 주차차가 실제 점유 영역에만 표시되고, 차 뒤 바닥은 이전 프레임 영상으로 채워짐.",
-      "decision": "장애물 외곽이 절반가량 빠지고, 키프레임 처리 p50이 1,521 ms(절반 이상이 SAM 3)이며 조명 반사 줄무늬가 남음. 영상에서 3D 장면을 한 번에 추론하는 feed-forward 방식으로 옮김",
+      "decision": "키프레임 하나를 처리하는 데 약 2.0초가 걸림(절반 이상이 SAM 3). 영상에서 3D 장면을 한 번에 추론하는 feed-forward 방식으로 옮김",
       "media": [
         "real_avm_vs_ours",
         "ghv_map_grow",
@@ -90,145 +70,167 @@
       "id": "P4",
       "title": "STORM fisheye 적용",
       "period": "2026-11 – 2026-12",
-      "status": "active",
-      "question": "KITTI-360으로 fine-tuning한 feed-forward 3DGS 모델이 주차장 fisheye 4대에서 정확한 top view를 내는지 확인",
+      "status": "done",
+      "question": "실외 도로 영상(KITTI-360)으로 fine-tuning한 feed-forward 3DGS 모델이 주차장 fisheye 4대에서 top view를 내는지 확인",
       "did": [
-        "STORM(ICLR 2025)에 fisheye 광선·픽셀별 3DGS·fisheye render·영상 + LiDAR 거리 loss 추가",
-        "미세조정에는 KITTI-360만 씀(fisheye 2대 × 4시점, 시점 사이 이동 2 m 이상, 학습 주행 2개 모델)",
-        "AVM-SLAM 지하주차장(test 전용)에서 4대·양옆 2대·앞뒤 2대 입력으로 top view 비교"
+        "STORM(ICLR 2025)에 fisheye 광선과 fisheye render를 넣고 KITTI-360으로 fine-tuning",
+        "AVM-SLAM 지하주차장에서 4대·양옆 2대·앞뒤 2대 입력으로 top view 비교"
       ],
-      "result": "KITTI-360 거리 오차 val **57.3 % → 5.5 %**, test **8.9 %**(오차 10 % 이내 픽셀 **54.1 %**). AVM-SLAM top view는 주차선이 또렷해졌으나 4대 합산 시 같은 선이 0.5 m 떨어진 두 줄로 그려짐.",
-      "decision": "양옆 2대만 또는 앞·뒤 2대만 넣으면 선이 한 줄이나 4대를 합치면 어긋남. 같은 연석 위치도 학습 전 2.0 m에서 학습 후 3.5 m로 달라지며 정답 거리가 없어 확인 불가",
+      "result": "주차선은 또렷해짐. 양옆 2대만 또는 앞·뒤 2대만 넣으면 선이 한 줄로 나옴.",
+      "decision": "4대를 합치면 같은 주차선이 두 줄로 그려짐. 추가 학습 없이 쓰는 Solv3R로 옮김",
       "media": [
         "fig4",
-        "fig5",
-        "fig6"
+        "fig5"
+      ]
+    },
+    {
+      "id": "P5",
+      "title": "Solv3R top view",
+      "period": "2026-12 –",
+      "status": "active",
+      "question": "가중치를 고정한 Solv3R와 주행 중 다시 본 영상으로 주차선과 장애물을 함께 그리는지 확인",
+      "did": [
+        "실제 지하주차장 두 구간(160 m)을 이어서 그림",
+        "Solv3R 내부 값으로 바닥과 물체를 나누고 물체에 번호를 붙여 기억함",
+        "먼저 본 위치를 지우거나 옮겨 고치는 방법을 합성 장면 3곳에서 비교함"
+      ],
+      "result": "주차선·주차칸 번호·노란 연석이 반듯해지고 주차된 차의 앞모서리 윤곽이 남음.",
+      "decision": "먼저 본 위치를 고치면 바닥을 잘못 덮는 곳이 줄지만 합성 장면 3곳 모두 목표에 못 미침. 옮기기가 지우기보다 낫다는 점은 확인되지 않음",
+      "media": [
+        "drive2",
+        "split",
+        "synth_move"
       ]
     }
   ],
-  "current_title": "STORM fisheye 적용: 5단계 중 3단계",
-  "storm_stages": [
-    {
-      "n": 0,
-      "title": "준비",
-      "status": "done",
-      "date": "11-27",
-      "detail": "STORM에 fisheye 카메라 계산 추가"
-    },
-    {
-      "n": 1,
-      "title": "데이터 연결",
-      "status": "done",
-      "date": "12-01",
-      "detail": "KITTI-360(train 2개 · val 1개 · test 1개), AVM-SLAM(test 전용) 연결"
-    },
-    {
-      "n": 2,
-      "title": "KITTI-360 학습",
-      "status": "done",
-      "date": "12-02",
-      "detail": "미세조정에는 KITTI-360만 씀(Colab A100 1장, 약 2시간). 거리 오차 val 57.3 % → 5.5 %, test 8.9 %(오차 10 % 이내 54.1 %)"
-    },
-    {
-      "n": 3,
-      "title": "AVM-SLAM top view",
-      "status": "active",
-      "date": "12-03",
-      "detail": "정사영 top view 생성 및 카메라 묶음별 거리 어긋남 확인. 양옆·앞뒤 각 2대는 선이 한 줄, 4대 합산 시 0.5 m 떨어진 두 줄. 연석 거리 학습 전 2.0 m → 학습 후 3.5 m"
-    },
-    {
-      "n": 4,
-      "title": "축척 확인",
-      "status": "todo",
-      "date": "",
-      "detail": "AVM-SLAM에서 보정된 카메라 높이와 예측한 바닥 높이를 비교해 축척 확인"
-    },
-    {
-      "n": 5,
-      "title": "처리 시간",
-      "status": "todo",
-      "date": "",
-      "detail": "전체 처리 시간 측정(현재 추론 181 ms, A100)"
-    }
-  ],
-  "charts": {
-    "depth": {
-      "title": "KITTI-360 거리 오차",
-      "caption": "낮을수록 좋음 · LiDAR 거리와 비교한 오차(중앙값)",
-      "unit": "%",
-      "max": 60,
-      "groups": [
-        {
-          "name": "val",
-          "max": 60,
-          "bars": [
-            {
-              "label": "학습 전",
-              "value": 57.3
-            },
-            {
-              "label": "학습 후",
-              "value": 5.5,
-              "highlight": true
-            }
-          ]
-        }
-      ],
-      "test_line": "test **8.9 %** (오차 10 % 이내 픽셀 **54.1 %**)"
-    }
-  },
-  "limits_block": {
-    "title": "한계: 주차장 fisheye 4대에서 거리가 맞지 않음",
-    "items": [
-      {
-        "text": "학습 후 같은 연석이 **2.0 m**에서 **3.5 m**로 멀어짐(양옆 fisheye 2대만 넣어도 같음)",
-        "drawer": "m-fig6",
-        "drawer_title": "양옆 2대 입력 시 노란 연석 위치 변화"
-      },
-      {
-        "text": "fisheye 4대를 함께 넣으면 양옆 묶음과 앞·뒤 묶음이 같은 주차선을 **0.5 m** 떨어진 두 줄로 그림",
-        "drawer": "m-fig5",
-        "drawer_title": "카메라 묶음별 AVM-SLAM top view 비교"
-      },
-      {
-        "text": "AVM-SLAM에는 정답 거리가 없어 어느 쪽이 실제 거리인지 모름"
-      },
-      {
-        "text": "KITTI-360 fisheye는 **2.0 m** 높이에서 수평으로, 주차장 차량 fisheye는 **0.6–1.2 m** 높이에서 **20–40°** 아래로 봄",
-        "drawer": "m-fig7",
-        "drawer_title": "두 데이터의 fisheye 높이·기울기"
-      }
-    ]
-  },
   "media": [
     {
-      "id": "fig1",
-      "group": "data",
-      "phase": "P4",
-      "kind": "image",
-      "src": "media/fig1_camera_layout.png",
-      "title": "KITTI-360과 주차장 차량 카메라 배치 비교",
-      "caption": "학습 데이터(KITTI-360, 지붕 위 양옆 fisheye 2대 + LiDAR)와 test 데이터(AVM-SLAM, 차체 앞뒤양옆 fisheye 4대)의 카메라 배치 도식.",
-      "alt": "왼쪽 KITTI-360 지붕 양옆 fisheye 2대와 LiDAR 배치, 오른쪽 AVM-SLAM 주차장 차량 차체 앞뒤양옆 fisheye 4대 배치 도식",
-      "source": "",
+      "id": "drive2",
+      "kind": "video",
+      "src": "media/drive2_solv3r.mp4",
+      "poster": "media/drive2_solv3r.jpg",
+      "title": "왼쪽으로 90° 도는 구간",
+      "alt": "실제 지하주차장에서 직진 후 왼쪽으로 90도 돌고 다시 직진하는 86 m 주행 영상",
+      "caption": "직진, 90° 좌회전, 직진으로 이어지는 86 m 주행을 12월 9일 방식으로 그림. 차 밑으로 들어간 바닥 표시가 지도에 계속 남음. top view 한 장에 걸린 시간은 중앙값 **127.1 ms**(RTX 4070 Ti).",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
+      "side": true
+    },
+    {
+      "id": "split",
+      "kind": "slider_grid",
+      "title": "사진에서 바닥과 물체 나누기",
+      "before_label": "사진",
+      "after_label": "판정",
+      "items": [
+        {
+          "id": "left",
+          "name": "왼쪽",
+          "verdict": "차 위쪽 일부를 바닥으로 착각",
+          "warn": true,
+          "before": "media/split_left_photo.jpg",
+          "after": "media/split_left_mask.jpg",
+          "alt_before": "왼쪽 카메라 사진: 주차된 차 두 대와 기둥",
+          "alt_after": "왼쪽 카메라 판정: 바닥은 초록, 물체는 파랑. 차 위쪽 일부를 바닥으로 착각."
+        },
+        {
+          "id": "front",
+          "name": "앞",
+          "verdict": "대체로 맞음",
+          "warn": false,
+          "before": "media/split_front_photo.jpg",
+          "after": "media/split_front_mask.jpg",
+          "alt_before": "앞 카메라 사진: 통로와 양옆 주차된 차",
+          "alt_after": "앞 카메라 판정: 바닥은 초록, 물체는 파랑. 대체로 맞음."
+        },
+        {
+          "id": "right",
+          "name": "오른쪽",
+          "verdict": "계단 일부를 바닥으로 착각",
+          "warn": true,
+          "before": "media/split_right_photo.jpg",
+          "after": "media/split_right_mask.jpg",
+          "alt_before": "오른쪽 카메라 사진: 파란 벽과 노란 연석, 계단",
+          "alt_after": "오른쪽 카메라 판정: 바닥은 초록, 물체는 파랑. 계단 일부를 바닥으로 착각."
+        },
+        {
+          "id": "back",
+          "name": "뒤",
+          "verdict": "바닥에 비친 조명을 물체로 착각",
+          "warn": true,
+          "before": "media/split_back_photo.jpg",
+          "after": "media/split_back_mask.jpg",
+          "alt_before": "뒤 카메라 사진: 횡단보도와 통로",
+          "alt_after": "뒤 카메라 판정: 바닥은 초록, 물체는 파랑. 바닥에 비친 조명을 물체로 착각."
+        }
+      ],
+      "caption": "초록 = 바닥, 파랑 = 물체. 경계를 밀면 사진과 판정이 바뀜. 분류기는 합성 주차장에서만 학습함.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
       "wide": true
     },
     {
-      "id": "fig7",
-      "group": "data",
-      "phase": "P4",
-      "kind": "image",
-      "src": "media/fig7_camera_height.png",
-      "title": "두 데이터의 fisheye 높이·기울기",
-      "caption": "KITTI-360 높이는 LiDAR로 찾은 바닥 기준, 주차장 차량은 AVM-SLAM 보정값 기준",
-      "alt": "KITTI-360 fisheye 높이 2.00·2.01 m 수평과 주차장 차량 fisheye 높이 0.61–1.17 m 아래로 20–40도 기울기를 옆에서 비교한 그림",
-      "source": "",
+      "id": "fix_worse",
+      "kind": "video",
+      "src": "media/real_fix_worse.mp4",
+      "poster": "media/real_fix_worse.jpg",
+      "title": "위치를 다시 고치려다 나빠진 경우",
+      "alt": "같은 실제 주행을 두 방식으로 그린 top view 영상. 오른쪽 방식은 바닥에 구멍이 많고 벽 색이 넓게 번짐.",
+      "caption": "다시 본 점을 자동으로 이어 위치를 고친 결과. 바닥에 빈 곳이 많아지고 벽 색이 더 넓게 번짐.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
+      "wide": true
+    },
+    {
+      "id": "merge",
+      "kind": "pair",
+      "ratio": "840 / 920",
+      "title": "나란히 선 두 차를 한 물체로 기억함",
+      "items": [
+        {
+          "src": "media/merge_map.jpg",
+          "label": "top view",
+          "alt": "주차칸 829와 828에 나란히 선 차 두 대의 앞모서리"
+        },
+        {
+          "src": "media/merge_ids.jpg",
+          "label": "물체 번호",
+          "alt": "같은 두 차가 모두 보라색 한 번호로 칠해짐"
+        }
+      ],
+      "caption": "오른쪽은 기억한 물체를 번호별로 칠한 그림. 829칸 차와 828칸 차가 같은 색, 곧 한 물체로 묶임.",
+      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+    },
+    {
+      "id": "synth_depth",
+      "kind": "pair",
+      "ratio": "1 / 1",
+      "title": "합성 장면 · 주차선이 겹치는 원인은 거리 오차",
+      "items": [
+        {
+          "src": "media/synth_depth_pred.jpg",
+          "label": "예측한 거리",
+          "alt": "합성 장면. 예측한 거리로 그린 기둥 옆 주차선이 두 줄로 갈라지고 기둥 색이 번짐."
+        },
+        {
+          "src": "media/synth_depth_ref.jpg",
+          "label": "정답 거리",
+          "alt": "합성 장면. 정답 거리로 그린 같은 주차선이 한 줄로 곧게 나옴."
+        }
+      ],
+      "caption": "같은 영상에서 거리만 정답으로 바꾸자 두 줄로 갈라진 주차선이 한 줄이 됨. 초록 삼각형 = 정답 선.",
+      "source": "자체 제작한 합성 주차장"
+    },
+    {
+      "id": "synth_move",
+      "kind": "video",
+      "src": "media/synth_past_move.mp4",
+      "poster": "media/synth_past_move.jpg",
+      "title": "합성 장면 · 먼저 본 위치를 옮겨 고치기",
+      "alt": "합성 주차장 후진 주차 구간. 정답 영상, 그대로 둔 결과, 과거 관측을 옮긴 결과를 카메라 두 대에서 비교. 옮긴 쪽의 빨간 영역이 더 작음.",
+      "caption": "빨강을 덧칠한 곳 = 빈 바닥을 물체가 잘못 덮은 곳(빨간 차는 원래 색), 파랑 = 사라진 물체. 옮기면 빨강이 줄지만 기둥 둘레에는 남고 낮은 턱 일부가 사라짐. 장면 3곳 중 목표를 넘은 곳은 **0곳**.",
+      "source": "자체 제작한 합성 주차장",
       "wide": true
     },
     {
       "id": "fig4",
-      "group": "figs",
-      "phase": "P4",
       "kind": "compare_panel",
       "aside": {
         "src": "media/fig4_inputs.jpg",
@@ -253,8 +255,6 @@
     },
     {
       "id": "fig5",
-      "group": "figs",
-      "phase": "P4",
       "kind": "quad_zoom",
       "panels": [
         {
@@ -300,78 +300,7 @@
       "wide": true
     },
     {
-      "id": "fig6",
-      "group": "figs",
-      "phase": "P4",
-      "kind": "compare_panel",
-      "slider_label": "양옆 2대만 입력 · 흰 점선 = 차 중심, 노란 점선 = 노란 연석",
-      "before": {
-        "src": "media/fig6_curb_before.jpg",
-        "label": "학습 전 · 2.0 m",
-        "alt": "KITTI-360 학습 전 양옆 2대 top view. 차 중심에서 노란 연석까지 2.0 m."
-      },
-      "after": {
-        "src": "media/fig6_curb_after.jpg",
-        "label": "학습 후 · 3.5 m",
-        "alt": "KITTI-360 학습 후 양옆 2대 top view. 차 중심에서 노란 연석까지 3.5 m."
-      },
-      "title": "양옆 2대 입력 시 노란 연석 위치 변화",
-      "caption": "같은 순간 양옆 2대만 입력한 top view. 차 중심에서 노란 연석까지 거리가 학습 전 2.0 m에서 학습 후 3.5 m(1.7배)로 달라짐. 정답 거리가 없어 실제 거리 확인 불가.",
-      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)",
-      "wide": true
-    },
-    {
-      "id": "vid_before_all4",
-      "group": "videos",
-      "phase": "P4",
-      "kind": "video",
-      "src": "media/avm_tv_before_all4.mp4",
-      "poster": "media/avm_tv_before_all4.jpg",
-      "title": "학습 전 · fisheye 4대",
-      "caption": "왼쪽 AVM-SLAM 입력 fisheye 4장, 오른쪽 학습 전 모델 top view. 주차선과 노란 연석이 흐리게 번짐.",
-      "alt": "KITTI-360 학습 전 모델에 fisheye 4대를 넣은 주행 top view 영상",
-      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
-    },
-    {
-      "id": "vid_before_side2",
-      "group": "videos",
-      "phase": "P4",
-      "kind": "video",
-      "src": "media/avm_tv_before_side2.mp4",
-      "poster": "media/avm_tv_before_side2.jpg",
-      "title": "학습 전 · 양옆 2대만",
-      "caption": "양옆 카메라 2대만 입력한 학습 전 top view. 연석이 차 중심에서 2.0 m 위치에 그려짐.",
-      "alt": "KITTI-360 학습 전 모델에 양옆 2대만 넣은 주행 top view 영상",
-      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
-    },
-    {
-      "id": "vid_d2_all4",
-      "group": "videos",
-      "phase": "P4",
-      "kind": "video",
-      "src": "media/avm_tv_d2_384_all4.mp4",
-      "poster": "media/avm_tv_d2_384_all4.jpg",
-      "title": "학습 후 · fisheye 4대",
-      "caption": "KITTI-360 학습 후 모델의 4대 입력 top view. 선은 또렷하나 앞·뒤와 양옆 묶음의 거리가 어긋나 겹쳐 보임.",
-      "alt": "KITTI-360 학습 후 모델에 fisheye 4대를 넣은 주행 top view 영상",
-      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
-    },
-    {
-      "id": "vid_d2_side2",
-      "group": "videos",
-      "phase": "P4",
-      "kind": "video",
-      "src": "media/avm_tv_d2_384_side2.mp4",
-      "poster": "media/avm_tv_d2_384_side2.jpg",
-      "title": "학습 후 · 양옆 2대만",
-      "caption": "KITTI-360 학습 후 모델에 양옆 2대만 입력한 top view. 주차선이 한 줄로 정렬되며 연석은 3.5 m 위치에 그려짐.",
-      "alt": "KITTI-360 학습 후 모델에 양옆 2대만 넣은 주행 top view 영상",
-      "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
-    },
-    {
       "id": "real_avm_vs_ours",
-      "group": "p3",
-      "phase": "P3",
       "kind": "pair",
       "items": [
         {
@@ -391,8 +320,6 @@
     },
     {
       "id": "ghv_map_grow",
-      "group": "p3",
-      "phase": "P3",
       "kind": "video",
       "src": "media/ghv_map_grow.mp4",
       "poster": "media/ghv_map_grow.jpg",
@@ -404,8 +331,6 @@
     },
     {
       "id": "ghv_rgb_3A",
-      "group": "p3",
-      "phase": "P3",
       "kind": "video",
       "src": "media/ghv_rgb_3A.mp4",
       "poster": "media/ghv_rgb_3A.jpg",
@@ -417,223 +342,176 @@
   ],
   "datasets": [
     {
+      "name": "AVM-SLAM",
+      "kind": "실제 지하주차장",
+      "cameras": "차체 앞·뒤·양옆 fisheye 4대 + 바퀴 속도 + IMU",
+      "truth": "정답 거리 없음",
+      "use": "실제 주차장 그림과 영상에 사용",
+      "status": "active",
+      "status_label": "실제 결과"
+    },
+    {
+      "name": "합성 주차장",
+      "kind": "Blender로 자체 제작한 지하·야외 주차장",
+      "cameras": "",
+      "truth": "정답 거리 있음",
+      "use": "바닥·물체 분류기 학습과 정답 비교에 사용",
+      "status": "active",
+      "status_label": "정답 비교"
+    },
+    {
       "name": "KITTI-360",
       "kind": "실외 도로",
-      "cameras": "지붕 위 양옆 180° fisheye 2대 + LiDAR",
+      "cameras": "지붕 위 양옆 fisheye 2대 + LiDAR",
       "truth": "",
-      "use": "주행 단위로 train 2개 · val 1개 · test 1개로 나눔. 미세조정 학습 전용",
+      "use": "P4 STORM fine-tuning에만 사용",
       "status": "done",
-      "status_label": "train / val / test"
-    },
-    {
-      "name": "AVM-SLAM",
-      "kind": "실내 지하주차장",
-      "cameras": "차체 앞·뒤·양옆 fisheye 4대 + 바퀴 속도 + IMU",
-      "truth": "GT depth 없음 (fisheye = GT view, 제공 AVM = GT AVM)",
-      "use": "실제 주차장 top view test 전용. 학습에는 쓰지 않음",
-      "status": "active",
-      "status_label": "test 전용"
-    }
-  ],
-  "next": [
-    {
-      "title": "축척 확인",
-      "detail": "AVM-SLAM에서 보정된 카메라 높이와 예측한 바닥 높이를 비교해 축척 확인"
-    },
-    {
-      "title": "전체 처리 시간 측정",
-      "detail": "영상 입력부터 top view render까지 전체 경로 시간 측정"
+      "status_label": "P4 학습"
     }
   ],
   "diagram": {
-    "title": "현재 시스템 구조: STORM fisheye 적용",
+    "title": "현재 시스템 구조",
     "rows": [
       {
-        "label": "추론 181 ms (A100)",
+        "label": "한 시각의 영상 처리",
         "nodes": [
           {
             "tag": "입력",
-            "title": "train: KITTI-360 fisheye 2대 × 4시점 / test: AVM-SLAM fisheye 4대 × 4시점",
+            "title": "fisheye 4대",
             "lines": [
-              "시점 사이 이동 2 m 이상",
-              "카메라 영상 + rig 보정값"
+              "카메라 영상 + 보정값 + 차량 이동량"
             ]
           },
           {
-            "tag": "광선",
-            "title": "픽셀별 Plücker 광선",
+            "tag": "펴기",
+            "title": "카메라마다 한 장",
             "lines": [
-              "fisheye 렌즈 식으로 계산",
-              "렌즈 가장자리까지 단위 방향 유지"
+              "504 × 378, 가로 126°"
             ],
             "mark": "changed"
           },
           {
             "tag": "모델",
-            "title": "STORM-B/8 Transformer",
+            "title": "Solv3R (가중치 고정)",
             "lines": [
-              "약 1억 파라미터",
-              "시작 가중치에서 KITTI-360으로 fine-tuning"
+              "같은 블록을 16번 반복",
+              "약 0.5 m·1.0 m 전 사진을 함께 참고"
             ]
+          },
+          {
+            "tag": "판정",
+            "title": "바닥 / 물체 분류",
+            "lines": [
+              "Solv3R token에 선형 분류기를 붙임"
+            ],
+            "mark": "changed"
+          }
+        ]
+      },
+      {
+        "label": "바닥",
+        "nodes": [
+          {
+            "tag": "바닥 지도",
+            "title": "차가 놓인 평면에 색칠",
+            "lines": [
+              "예측 거리를 쓰지 않아 선이 휘지 않음"
+            ],
+            "mark": "changed"
           },
           {
             "tag": "출력",
-            "title": "픽셀별 3D Gaussian",
+            "title": "top view 바닥",
             "lines": [
-              "광선 방향 거리·크기·회전·색·불투명도·속도",
-              "렌즈 밖·자차 픽셀 제외"
-            ],
-            "mark": "changed"
-          }
-        ]
-      },
-      {
-        "label": "학습 · KITTI-360, Colab A100 1장, 약 2시간",
-        "nodes": [
-          {
-            "tag": "이동",
-            "title": "목표 시각으로 이동",
-            "lines": [
-              "속도 × 시간차",
-              "문맥 시점 Gaussian을 목표 시각으로 합침"
+              "차 밑은 먼저 본 영상으로 채움"
             ]
-          },
-          {
-            "tag": "render",
-            "title": "fisheye render (gsplat 3DGUT)",
-            "lines": [
-              "광선 거리 순서 정렬"
-            ],
-            "mark": "changed"
-          },
-          {
-            "tag": "loss",
-            "title": "영상 + LiDAR 거리",
-            "lines": [
-              "영상 L2 + 0.5·LPIPS",
-              "목표·문맥 시점 LiDAR 거리(LiDAR가 닿은 픽셀만)"
-            ],
-            "mark": "changed"
           }
         ]
       },
       {
-        "label": "top view 출력",
+        "label": "물체",
         "nodes": [
           {
-            "tag": "정사영",
-            "title": "4시점 Gaussian을 한 시각으로 모아 위에서 정사영 render",
-            "lines": []
+            "tag": "거리 고치기",
+            "title": "이동 전후 사진 비교",
+            "lines": [
+              "시차로 물체까지 거리를 다시 잼"
+            ],
+            "mark": "changed"
+          },
+          {
+            "tag": "물체 기억",
+            "title": "번호를 붙여 이어 감",
+            "lines": [
+              "찾기 → 맞추기 → 합치기 → 지우기"
+            ],
+            "mark": "changed"
+          },
+          {
+            "tag": "출력",
+            "title": "top view 물체",
+            "lines": [
+              "기억한 물체를 바닥 위에 그림"
+            ]
           }
         ]
-      }
-    ],
-    "sources_title": "데이터",
-    "sources": [
-      {
-        "name": "KITTI-360",
-        "role": "train / val / test (실외 도로 fisheye 2대 + LiDAR)"
-      },
-      {
-        "name": "AVM-SLAM",
-        "role": "test 전용 (실내 지하주차장 fisheye 4대)"
-      }
-    ],
-    "loss_tex": "\\mathcal{L}=\\mathcal{L}_{\\text{RGB}}+0.5\\,\\mathcal{L}_{\\text{LPIPS}}+0.2\\,\\mathcal{L}^{\\text{target}}_{\\text{LiDAR}}+0.2\\,\\mathcal{L}^{\\text{context}}_{\\text{LiDAR}}",
-    "loss_tex_mobile": "\\begin{aligned}\\mathcal{L}&=\\mathcal{L}_{\\text{RGB}}+0.5\\,\\mathcal{L}_{\\text{LPIPS}}\\\\&\\quad+0.2\\,\\mathcal{L}^{\\text{target}}_{\\text{LiDAR}}+0.2\\,\\mathcal{L}^{\\text{context}}_{\\text{LiDAR}}\\end{aligned}",
-    "loss_note": "LiDAR 거리 항은 LiDAR가 닿은 픽셀만 계산함"
-  },
-  "paper": {
-    "title": "STORM 원본 구조와 바꾼 위치",
-    "figure": {
-      "src": "media/paper/storm_fig1.jpg",
-      "w": 2000,
-      "h": 434,
-      "alt": "STORM 개요 그림. 왼쪽 카메라 영상 입력, 가운데 Transformer, 오른쪽 위 motion token, 오른쪽 아래 시점별 3DGS와 aggregation 과정.",
-      "cite": "Yang et al., STORM, ICLR 2025, Fig. 1",
-      "url": "https://arxiv.org/abs/2501.00602"
-    },
-    "markers": [
-      {
-        "n": 1,
-        "x": 3.0,
-        "y": 20,
-        "title": "입력 영상",
-        "changed": true,
-        "orig": "Waymo 핀홀 카메라 3대 × 4시점",
-        "ours": "train KITTI-360 fisheye 2대 × 4시점, test AVM-SLAM fisheye 4대 × 4시점"
-      },
-      {
-        "n": 2,
-        "x": 45.7,
-        "y": 60,
-        "title": "광선 계산",
-        "changed": true,
-        "orig": "핀홀 식으로 픽셀 방향 계산",
-        "ours": "fisheye 렌즈 식으로 계산, 렌즈 가장자리까지 방향 유지"
-      },
-      {
-        "n": 3,
-        "x": 52.3,
-        "y": 30,
-        "title": "Transformer",
-        "changed": false,
-        "orig": "ViT-B/8 transformer, 약 1억 파라미터",
-        "ours": "그대로"
-      },
-      {
-        "n": 4,
-        "x": 66.0,
-        "y": 43,
-        "title": "Motion tokens",
-        "changed": false,
-        "orig": "motion token으로 픽셀별 이동 속도 예측",
-        "ours": "그대로"
-      },
-      {
-        "n": 5,
-        "x": 63.0,
-        "y": 77,
-        "title": "픽셀별 3DGS",
-        "changed": true,
-        "orig": "카메라 정면 방향 거리",
-        "ours": "광선 방향 거리, 렌즈 밖·자차 픽셀 제외"
-      },
-      {
-        "n": 6,
-        "x": 86.8,
-        "y": 62,
-        "title": "Aggregation",
-        "changed": false,
-        "orig": "모든 시점의 Gaussian을 목표 시각으로 옮겨 합침",
-        "ours": "그대로. 합친 Gaussian을 위에서 정사영 render해 top view를 만듦"
-      },
-      {
-        "n": 7,
-        "x": 97.3,
-        "y": 62,
-        "title": "학습 비교",
-        "changed": true,
-        "orig": "핀홀 render와 영상 비교",
-        "ours": "fisheye render와 영상 + LiDAR 거리 비교"
-      }
-    ],
-    "equations": [
-      {
-        "label": "(1) Gaussian 이동",
-        "tex": "\\mu_{t\\to t'}=\\begin{cases}\\mu_t-(t'-t)\\,v_t^- & t'<t\\\\ \\mu_t+(t'-t)\\,v_t^+ & t'>t\\end{cases}",
-        "note": "문맥 시점 t의 Gaussian을 예측 속도로 목표 시각 t′까지 등속 이동함"
-      },
-      {
-        "label": "(2) Amodal aggregation",
-        "tex": "G_{t'}=\\bigcup_{t} G_{t\\to t'}",
-        "note": "여러 시점의 Gaussian을 한 시각으로 합쳐 가려진 바닥 영역을 채움"
-      },
-      {
-        "label": "광선 위의 Gaussian 중심",
-        "tex": "\\mu = o + r\\,\\hat d,\\qquad \\lVert \\hat d \\rVert = 1",
-        "note": "fisheye 시야각 90° 이상에서도 음수가 생기지 않도록 단위 방향 광선 거리로 정의함"
       }
     ]
-  }
+  },
+  "hero": {
+    "id": "drive1",
+    "kind": "video",
+    "src": "media/drive1_solv3r.mp4",
+    "poster": "media/drive1_solv3r.jpg",
+    "title": "실제 지하주차장 74 m 주행",
+    "alt": "실제 지하주차장 74 m 주행 영상. fisheye 입력 4장, 기존 화면, Solv3R top view, 차 뒤 위에서 본 3D가 함께 바뀜.",
+    "caption": "예측한 거리로 바닥과 물체를 나누는 12월 9일 방식. 아래 왼쪽 = 만든 top view, 아래 오른쪽 = 같은 3D를 차 뒤 위에서 본 모습. 하늘색 상자 = 자차.",
+    "source": "AVM-SLAM 공개 데이터셋 (Li et al., IROS 2024)"
+  },
+  "scene": {
+    "title": "같은 순간의 top view",
+    "note": "네 그림 모두 같은 시각, 같은 범위(가로 12 m)이며 밝기를 맞춤. 위쪽 = 차 앞, 하늘색 상자 = 자차."
+  },
+  "limits_title": "실제 주차장에서 남은 문제",
+  "limits_note": "AVM-SLAM에는 정답 거리가 없어 몇 cm 틀렸는지는 재지 못함.",
+  "next": [
+    {
+      "title": "사진 단위로 위치 고치기",
+      "detail": "한 사진에서 나온 거리는 함께 틀리는 경우가 많음. 조각마다 고치는 대신 사진 단위로 옮기는 방식을 검토 중"
+    },
+    {
+      "title": "fisheye 4대로 확인",
+      "detail": "방법을 정한 뒤 새 장면에서 fisheye 입력으로 확인"
+    }
+  ],
+  "synth": {
+    "title": "정답이 있는 합성 장면에서 본 원인과 시험",
+    "lead": "실제 주차장에는 정답 거리가 없어, 정답이 필요한 두 가지만 합성 장면으로 확인함."
+  },
+  "steps": [
+    {
+      "title": "fisheye 4대",
+      "text": "같은 순간의 왼쪽·앞·오른쪽·뒤 영상",
+      "src": "media/scene_fisheye.jpg",
+      "alt": "실제 지하주차장에서 같은 순간에 찍은 왼쪽·앞·오른쪽·뒤 fisheye 사진 4장"
+    },
+    {
+      "title": "사진 펴기",
+      "text": "휘어진 영상을 카메라마다 한 장씩 폄",
+      "src": "media/scene_flat4.jpg",
+      "alt": "같은 순간의 영상을 곧게 편 사진 4장"
+    },
+    {
+      "title": "바닥과 물체 나누기",
+      "text": "초록 = 바닥, 파랑 = 물체",
+      "src": "media/scene_split4.jpg",
+      "alt": "사진 4장에 바닥은 초록, 물체는 파랑으로 칠한 판정"
+    },
+    {
+      "title": "top view",
+      "text": "바닥은 평면에 칠하고 물체는 거리를 고쳐 기억함",
+      "src": "media/same_1223.jpg",
+      "alt": "바닥과 물체를 나눠 그린 top view. 주차선·주차칸 번호·노란 연석이 반듯하고 왼쪽 차 두 대의 앞모서리 윤곽이 보임."
+    }
+  ]
 }
